@@ -1,0 +1,122 @@
+[
+  {
+    "so": 1,
+    "tep": "01.wav",
+    "batDau": 0.1,
+    "dai": 3.2,
+    "ketThucCanh": 4.2,
+    "loi": "Đi núi Mắt Thần mà không về được? Đừng như anh Nam."
+  },
+  {
+    "so": 2,
+    "tep": "02.wav",
+    "batDau": 4.35,
+    "dai": 3.87,
+    "ketThucCanh": 9.05,
+    "loi": "Đầu dốc có bãi để xe. Nhưng thấy người ta chạy xuống, Nam chạy theo."
+  },
+  {
+    "so": 3,
+    "tep": "03.wav",
+    "batDau": 9.25,
+    "dai": 0.94,
+    "ketThucCanh": 10.75,
+    "loi": "Xuống thì được thật."
+  },
+  {
+    "so": 4,
+    "tep": "04.wav",
+    "batDau": 10.9,
+    "dai": 1.75,
+    "ketThucCanh": 13.45,
+    "loi": "Chụp ảnh, check-in đủ kiểu."
+  },
+  {
+    "so": 5,
+    "tep": "05.wav",
+    "batDau": 13.55,
+    "dai": 2.83,
+    "ketThucCanh": 16.55,
+    "loi": "Nhưng lúc chạy lên, dốc toàn sỏi, bánh quay tại chỗ."
+  },
+  {
+    "so": 6,
+    "tep": "06.wav",
+    "batDau": 16.65,
+    "dai": 1.63,
+    "ketThucCanh": 18.5,
+    "loi": "Xe đổ, chết máy luôn."
+  },
+  {
+    "so": 7,
+    "tep": "07.wav",
+    "batDau": 18.95,
+    "dai": 5.23,
+    "ketThucCanh": 24.85,
+    "loi": "Nam gọi homestay. Homestay gọi thợ, mà chưa ai nghe máy. Nam lên quán cà phê nhờ giúp."
+  },
+  {
+    "so": "bla",
+    "tep": "bla.wav",
+    "batDau": 24.96,
+    "dai": 2.36,
+    "ketThucCanh": 27.6,
+    "loi": "Bla bla bla, bla bla bla! Giúp em với!"
+  },
+  {
+    "so": 8,
+    "tep": "08.wav",
+    "batDau": 28.55,
+    "dai": 3.61,
+    "ketThucCanh": 32.4,
+    "loi": "Mất bốn mươi lăm phút. Xuống được, mà không lên nổi."
+  },
+  {
+    "so": 9,
+    "tep": "09.wav",
+    "batDau": 32.52,
+    "dai": 3.23,
+    "ketThucCanh": 35.85,
+    "loi": "Còn video trên mạng? Có cả ekip, xe chuyên dụng."
+  },
+  {
+    "so": 10,
+    "tep": "10.wav",
+    "batDau": 36.75,
+    "dai": 2.45,
+    "ketThucCanh": 39.6,
+    "loi": "Tới đầu dốc, để xe ở bãi. Miễn phí."
+  },
+  {
+    "so": 11,
+    "tep": "11.wav",
+    "batDau": 39.72,
+    "dai": 1.73,
+    "ketThucCanh": 41.6,
+    "loi": "Rồi đi bộ xuống, chỉ năm phút."
+  },
+  {
+    "so": 13,
+    "tep": "13.wav",
+    "batDau": 43.05,
+    "dai": 2.48,
+    "ketThucCanh": 45.65,
+    "loi": "Chỉ có hai ba ngày? Đừng mất thời gian giữa dốc."
+  },
+  {
+    "so": 14,
+    "tep": "14.wav",
+    "batDau": 45.72,
+    "dai": 3.32,
+    "ketThucCanh": 49.15,
+    "loi": "Đi vui, về an toàn. Cần chỗ nghỉ, gọi Sen's Homestay."
+  },
+  {
+    "so": 15,
+    "tep": "15.wav",
+    "batDau": 49.25,
+    "dai": 2.01,
+    "ketThucCanh": 51.4,
+    "loi": "Tập sau, Nam ăn gì ở Cao Bằng?"
+  }
+]

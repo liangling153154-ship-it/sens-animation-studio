@@ -1,0 +1,219 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}#lop{position:absolute;inset:0;width:1080px;height:1920px;pointer-events:none}#khung{position:absolute;inset:0;border:44px solid #fbfaf5;border-bottom-width:190px;box-sizing:border-box;display:none}</style>
+<script type="importmap">{"imports":{"three":"/tap-3-mat-than/node_modules/three/build/three.module.js"}}</script>
+<div id="san"></div><div id="lop"><div id="khung"></div></div>
+<script type="module">
+import * as THREE from 'three';
+import { taoSanKhau, DEN, LO_MAT_THAN } from '/tap-3-mat-than/src/san-khau.mjs';
+import { taoNam, taoXe, taoTrau, datXe, haXuong, khoangHo, taoPhanChieu, ganPhanChieu } from '/tap-3-mat-than/src/nhan-vat.mjs';
+import { taoNguoi, taoXeCon, taoMayQuay, taoDienThoai, manHinhGoi, lopVideo } from '/tap-3-mat-than/src/do-phu.mjs';
+import { napPhong, taoDongHo } from '/tap-3-mat-than/src/dong-ho.mjs';
+
+await napPhong();
+const S = taoSanKhau();
+document.getElementById('san').append(S.renderer.domElement);
+const { scene, gy, renderer } = S;
+const env = taoPhanChieu(THREE, renderer);
+const dongHo = taoDongHo(document.getElementById('lop')), khung = document.getElementById('khung');
+
+const nam = taoNam(THREE), xe = taoXe(THREE), trau = taoTrau(THREE);
+const con1 = taoXeCon(THREE, { than: 0xd65a1f, name: 'XeCon1' }), con2 = taoXeCon(THREE, { than: 0x2f6f8f, name: 'XeCon2' });
+const lai1 = taoNguoi(THREE, { ao: 0x3a3f47, quan: 0x2a2d33, helmet: 0xe9e6dc, giap: 0xd65a1f, name: 'NguoiLai1' });
+const lai2 = taoNguoi(THREE, { ao: 0x55605f, quan: 0x33363c, helmet: 0x2b2f36, giap: 0x2f6f8f, name: 'NguoiLai2' });
+const quay = taoNguoi(THREE, { ao: 0x4d5561, quan: 0x5c5648, non: 0x2d3138, name: 'EkipQuay' });
+const giu = taoNguoi(THREE, { ao: 0xb7a27a, quan: 0x3b4250, non: 0x8a3b2e, name: 'EkipGiuXe' });
+const cho = taoNguoi(THREE, { ao: 0x5f7a5c, quan: 0x3a3a3d, non: 0x555c50, name: 'EkipCho' });
+const dan1 = taoNguoi(THREE, { ao: 0xd9d2c0, quan: 0x4a4e57, dep: true, name: 'NguoiQuan1' });
+const dan2 = taoNguoi(THREE, { ao: 0x7d5f52, quan: 0x2f3440, dep: true, toc: 0x2a2320, cao: 0.95, name: 'NguoiQuan2' });
+const may = taoMayQuay(THREE), dt1 = taoDienThoai(THREE), dt2 = taoDienThoai(THREE), dt3 = taoDienThoai(THREE);
+const actors = [nam, xe, trau, con1, con2, lai1, lai2, quay, giu, cho, dan1, dan2, dt1, dt2, dt3].map((a) => a.group);
+scene.add(...actors, may);
+for (const a of [nam, xe, trau]) ganPhanChieu(a.group, env);
+const show = (...l) => { for (const a of [...actors, may]) a.visible = false; for (const a of l) (a.group ?? a).visible = true; };
+
+const denCan = new THREE.PointLight(0xfff1dc, 0, 3, 1.6); // đèn phụ cho cảnh cận ổ khóa
+scene.add(denCan);
+const cam = new THREE.PerspectiveCamera(50, S.W / S.H, 0.03, 900);
+const look = (c, pos, target, fov) => { c.fov = fov; c.position.set(...pos); c.lookAt(...target); c.updateProjectionMatrix(); c.updateMatrixWorld(true); };
+const phai = (x, z, yaw, d) => [x - Math.cos(yaw) * d, z + Math.sin(yaw) * d];
+const rt = new THREE.WebGLRenderTarget(720, 1590, { type: THREE.HalfFloatType, samples: 4 });
+const cam2 = new THREE.PerspectiveCamera(50, dt1.ty, 0.05, 900);
+
+/** Nam ngã: xe nằm kẹt rãnh, Nam ngồi bệt, trâu nhai cỏ nhìn. */
+function canhNga() {
+  datXe(xe, gy, 4.7, 12, 1.25, { roll: 1.22 });
+  xe.set({ keyState: 'on', kickstand: 0, steer: 0.35, wheelSpin: 1 });
+  haXuong(THREE, xe.group, gy, 0.09);
+  nam.dat(gy, 6.15, 13.0, 0.2);
+  nam.ngoi({ expression: 'wince' });
+  haXuong(THREE, nam.group, gy, 0.02);
+  trau.group.position.set(1.7, 0, 8.4);
+  trau.group.rotation.set(0, 0.75, 0);
+  trau.dang({ t: 0.3, yaw: 0.25 });
+  haXuong(THREE, trau.group, gy, 0.05);
+}
+const camNga = (ngua = 0) => look(cam, [5.8, gy(5.8, 20.4) + 1.55, 20.4], [4.45, gy(5.8, 20.4) - 1.3 + ngua, 8], 60);
+/** Ê kíp ba người quanh xe bánh gai. */
+function canhEkip() {
+  const x = 6.9, z = 19.4, yaw = Math.PI + 0.32;
+  datXe(con1, gy, x, z, yaw, { half: 0.68 });
+  con1.group.position.y += 0.02;
+  lai1.cuoi(con1, { lean: 0.2, dung: 0.5 });
+  const f = [Math.sin(yaw), Math.cos(yaw)];
+  const at = (a, r) => [x + f[0] * a - Math.cos(yaw) * r, z + f[1] * a + Math.sin(yaw) * r];
+  const [gx, gz] = at(-1.2, -0.72), [tx, tz] = at(-0.86, -0.06); // đứng chếch bên, hai tay ghì đuôi xe
+  giu.dat(gy, gx, gz, Math.atan2(tx - gx, tz - gz));
+  const tail = gy(tx, tz) + 0.98 - gy(gx, gz);
+  giu.dung({ pelvis: [0, 0.8, -0.14], lean: 0.36, hands: { L: [0.09, tail, 0.68], R: [-0.09, tail, 0.68] }, feet: { L: [0.16, 0, 0.3, 0], R: [-0.16, 0, -0.3, 0] } });
+  const [qx, qz] = at(1.7, -2.1);
+  const qy = Math.atan2(x - qx, z - qz);
+  quay.dat(gy, qx, qz, qy);
+  quay.dung({ pelvis: [0, 0.78, 0], lean: 0.1, hands: { L: [0.23, 1.24, 0.36], R: [-0.23, 1.24, 0.36] }, feet: { L: [0.2, 0, 0.12, 0], R: [-0.2, 0, -0.14, 0] } });
+  may.position.set(0, 1.31, 0.36).applyAxisAngle(new THREE.Vector3(0, 1, 0), qy).add(quay.group.position);
+  may.rotation.set(-0.12, qy, 0, 'YXZ');
+  const [cx, cz] = at(3.3, 0.75);
+  cho.dat(gy, cx, cz, yaw + Math.PI - 0.15);
+  cho.dung({ pelvis: [0, 0.84, 0], lean: 0.14, hands: { L: [0.42, 1.2, 0.3], R: [-0.42, 1.2, 0.3] }, elbows: { L: [0.4, -0.9, -0.2], R: [-0.4, -0.9, -0.2] }, feet: { L: [0.2, 0, 0.12, 0], R: [-0.2, 0, -0.06, 0] } });
+}
+
+const SHOTS = {
+  B1_NAM_NGA() {
+    canhNga(); show(nam, xe, trau);
+    camNga();
+    return { den: DEN.xam, r: 14, f: [5, 3, 12] };
+  },
+  B2_NAM_CUOI() {
+    datXe(xe, gy, 8.6, 26.4, Math.PI + 0.3);
+    xe.set({ keyState: 'on', kickstand: 0, steer: 0, speed: 14 });
+    nam.cuoi(xe, { expression: 'focused', leanPitch: -0.12 });
+    show(nam, xe);
+    look(cam, [6.0, gy(6.0, 21.6) + 1.1, 21.6], [8.5, gy(8.6, 26.4) + 0.95, 26.4], 44);
+    return { den: DEN.xam, r: 12, f: [8, 7, 25] };
+  },
+  B3_DANG_NAM() {
+    const z = -3.4;
+    nam.dat(gy, -0.1, z, 0.35);
+    nam.goi({ expression: 'wince' });
+    show(nam);
+    look(cam, [1.0, gy(1, z + 2.6) + 1.35, z + 2.7], [-0.1, 1.02, z], 46);
+    return { den: DEN.nang, r: 9, f: [0, 0, z] };
+  },
+  B4_DAT_XE() {
+    const x = 0.9, z = -3.6, yaw = -0.75;
+    datXe(xe, gy, x, z, yaw);
+    xe.set({ keyState: 'off', kickstand: 0, steer: 0.05, speed: 0 });
+    const [nx, nz] = phai(x + Math.sin(yaw) * 0.06, z + Math.cos(yaw) * 0.06, yaw, -0.44);
+    nam.dat(gy, nx, nz, yaw);
+    nam.di(0.14, { arm: 0, lean: -0.16, expression: 'smiling', headYaw: 0.1, hands: { left: [0.18, 0.985, 0.16], right: [-0.2, 0.82, 0.4] }, elbows: { left: [-0.5, -0.7, -0.4], right: [-0.7, -0.3, 0.2] } });
+    show(nam, xe);
+    look(cam, [-2.0, 1.55, 0.3], [0.7, 0.85, -3.5], 38);
+    return { den: DEN.nang, r: 9, f: [1, 0, z] };
+  },
+  B5_HAI_XE_CON() {
+    const yaw = Math.PI + 0.33;
+    datXe(con1, gy, 8.3, 24.2, yaw, { half: 0.68, roll: 0.06 });
+    lai1.cuoi(con1, { lean: 0.3, dung: 0.7 });
+    datXe(con2, gy, 9.5, 27.4, yaw - 0.05, { half: 0.68, roll: -0.05 });
+    lai2.cuoi(con2, { lean: 0.36, dung: 0.4 });
+    show(con1, con2, lai1, lai2);
+    look(cam, [5.4, gy(5.4, 19.2) + 0.9, 19.0], [8.5, gy(8.6, 25.5) + 0.75, 25.4], 48);
+    return { den: DEN.xam, r: 13, f: [8, 7, 24] };
+  },
+  B6_EKIP() {
+    canhEkip(); show(con1, lai1, quay, giu, cho, may);
+    look(cam, [4.5, gy(4.5, 10.6) + 2.7, 10.6], [6.15, gy(6.6, 19) + 0.35, 19], 50);
+    return { den: DEN.xam, r: 13, f: [6.5, 5, 18] };
+  },
+  B7_DIEN_THOAI() {
+    canhEkip(); show(con1, lai1);
+    S.chieu(DEN.nang, new THREE.Vector3(6.5, 5, 18), 13);
+    look(cam2, [5.3, gy(5.3, 16.2) + 0.75, 15.9], [6.85, gy(6.9, 19.4) + 0.95, 19.4], 50);
+    S.sky.position.copy(cam2.position);
+    renderer.setRenderTarget(rt); renderer.render(scene, cam2); renderer.setRenderTarget(null);
+    dt1.video(rt.texture, lopVideo(THREE, 0.42));
+    dt2.goi(manHinhGoi(THREE, { ten: 'Homestay', loai: 'nha', nhip: 0.2 }));
+    dt3.goi(manHinhGoi(THREE, { ten: 'Thợ sửa xe', loai: 'tho', nhip: 0.5 }));
+    show(dt1, dt2, dt3);
+    look(cam, [0.2, 1.5, -5], [0.2, 1.9, -30], 38);
+    const place = (d, x, y, z, ry, rz, s = 1) => { d.group.position.set(x, y, z).applyMatrix4(cam.matrixWorld); d.group.quaternion.copy(cam.quaternion).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(0, ry, rz))); d.group.scale.setScalar(s); };
+    place(dt1, 0, 0.066, -0.5, 0.12, 0.02);
+    place(dt2, -0.05, -0.095, -0.5, 0.14, 0.03);
+    place(dt3, 0.048, -0.098, -0.5, -0.14, -0.03);
+    return { den: DEN.nang, r: 6, f: [0, 1, -5.5] };
+  },
+  B8_O_KHOA() {
+    datXe(xe, gy, 0.9, -3.6, 0.5);
+    xe.set({ keyState: 'off', kickstand: 1, steer: 0 });
+    xe.hongKhoa(1);
+    show(xe);
+    xe.group.updateWorldMatrix(true, true);
+    const w = (x, y, z) => new THREE.Vector3(x, y, z).applyMatrix4(xe.bike.root.matrixWorld).toArray();
+    look(cam, w(-0.03, 0.86, 0.085), w(0.244, 0.735, 0.08), 40);
+    denCan.position.set(...w(-0.02, 1.02, -0.14)); denCan.intensity = 1.1;
+    return { den: DEN.nang, r: 4, f: [1, 0, -3.6] };
+  },
+  B9_HAI_NGUOI_QUAN() {
+    dan1.dat(gy, 9.0, 27.6, Math.PI + 0.25);
+    dan1.di(0.2, {});
+    dan2.dat(gy, 8.0, 28.6, Math.PI + 0.2);
+    dan2.di(0.62, {});
+    show(dan1, dan2);
+    look(cam, [6.9, gy(6.9, 23) + 1.15, 22.9], [8.5, gy(8.6, 28) + 0.9, 28], 42);
+    return { den: DEN.xam, r: 11, f: [8, 8, 27] };
+  },
+  B10_DONG_HO() {
+    canhNga();
+    trau.group.position.set(1.0, 0, 7.4);
+    trau.group.rotation.y = 0.35;
+    trau.dang({ t: 0.5, mode: 'ngu' });
+    haXuong(THREE, trau.group, gy, 0.14);
+    nam.dat(gy, 6.2, 12.6, 0.15);
+    nam.dung({ expression: 'sheepish', headPitch: -0.12, lean: -0.1 });
+    xe.hongKhoa(1);
+    show(nam, xe, trau);
+    dongHo.hien(45);
+    camNga(0.75);
+    return { den: DEN.xam, r: 14, f: [5, 3, 12] };
+  },
+  B11_ANH_NAM_CHUP() {
+    const z = -14, x = 0.35;
+    trau.group.position.set(x, gy(x, z) - 0.02, z);
+    trau.group.rotation.set(0, 0.04, 0);
+    trau.dang({ t: 0.3, mode: 'nhin', pitch: -0.1 });
+    show(trau);
+    trau.group.updateWorldMatrix(true, true);
+    const h = new THREE.Vector3(0, 0.03, 0.2).applyMatrix4(trau.rig.headPivot.matrixWorld), e = new THREE.Vector3(...LO_MAT_THAN);
+    const p = h.clone().add(h.clone().sub(e).normalize().multiplyScalar(3.0));
+    look(cam, p.toArray(), [e.x, e.y - 3.2, e.z], 47);
+    khung.style.display = 'block';
+    return { den: DEN.matThan, r: 12, f: [0, 1, z] };
+  },
+};
+window.dsShot = Object.keys(SHOTS);
+window.shot = (name) => {
+  denCan.intensity = 0; dongHo.an(); khung.style.display = 'none'; xe.hongKhoa(0);
+  const o = SHOTS[name]();
+  S.chieu(o.den, new THREE.Vector3(...o.f), o.r);
+  S.sky.position.copy(cam.position);
+  renderer.render(scene, cam);
+};
+window.audit = () => {
+  const tri = (g) => { let t = 0; g.traverseVisible((o) => { if (o.isMesh) t += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; }); return Math.round(t); };
+  const r = {};
+  const kiem = {
+    B1_NAM_NGA: [nam, xe, trau], B2_NAM_CUOI: [xe], B3_DANG_NAM: [nam], B4_DAT_XE: [nam, xe], B5_HAI_XE_CON: [con1, con2],
+    B6_EKIP: [con1, quay, giu, cho], B9_HAI_NGUOI_QUAN: [dan1, dan2], B10_DONG_HO: [nam, xe, trau], B11_ANH_NAM_CHUP: [trau],
+  };
+  for (const [n, l] of Object.entries(kiem)) {
+    window.shot(n);
+    const g = gy(cam.position.x, cam.position.z);
+    r[n] = { cam_cao: +(cam.position.y - g).toFixed(2), ...Object.fromEntries(l.map((a) => [a.group.name, { ho: +khoangHo(THREE, a.group, gy).toFixed(3), tris: tri(a.group) }])) };
+  }
+  // Khung hình phim phải dựng lại giống hệt nhau
+  const px = () => renderer.domElement.toDataURL('image/png').length + renderer.domElement.toDataURL('image/png').slice(-4000);
+  window.shot('B6_EKIP'); const a = px(); window.shot('B9_HAI_NGUOI_QUAN'); window.shot('B6_EKIP');
+  return { ...r, veLaiGiongHet: a === px(), triMoiKhung: renderer.info.render.triangles };
+};
+window.ready = true;
+</script>

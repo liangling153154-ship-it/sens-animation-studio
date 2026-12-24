@@ -1,0 +1,198 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* Thẻ chương toàn màn hình 1.2s — MẸO 09 · LUẬT ĐƯỜNG (Royal Blue #2563EB) */
+    .cc-slot { position: absolute; inset: 0; }
+    .cc-screen {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(37, 99, 235, 0.45) 0%, rgba(29, 78, 216, 0.22) 44%, rgba(8, 18, 38, 0.98) 82%),
+        linear-gradient(170deg, #0b214d 0%, #081226 55%, #07193d 100%);
+    }
+    .cc-karst { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 520px; opacity: 0.18; }
+    .cc-top-rule { position: absolute; top: 294px; left: 320px; width: 440px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent, #2563eb, transparent); }
+    .cc-tag { position: absolute; top: 322px; left: 360px; width: 360px; display: flex; justify-content: center; }
+    .cc-tag-pill {
+      padding: 8px 28px; border-radius: 99px; background: rgba(8, 18, 38, 0.84);
+      border: 3px solid #60a5fa; color: #bfdbfe; font-size: 32px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .cc-num {
+      position: absolute; top: 392px; left: 340px; width: 400px; text-align: center;
+      font-size: 236px; font-weight: 800; line-height: 0.94; color: #ffffff;
+      text-shadow: 0 18px 54px rgba(37, 99, 235, 0.65);
+    }
+    .cc-title-wrap {
+      position: absolute; top: 642px; left: 192px; width: 696px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+    }
+    .cc-title { font-size: 86px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; }
+    .cc-bar { width: 180px; height: 10px; border-radius: 99px; background: #2563eb; }
+    .cc-icon-box {
+      position: absolute; top: 828px; left: 420px; width: 240px; height: 240px; border-radius: 56px;
+      background: rgba(37, 99, 235, 0.22); border: 4px solid #60a5fa;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 54px rgba(37, 99, 235, 0.36);
+    }
+    .cc-dots { position: absolute; top: 1116px; left: 330px; width: 420px; display: flex; justify-content: center; gap: 14px; }
+    .cc-dot { width: 32px; height: 10px; border-radius: 99px; background: #10b981; }
+    .cc-dot.on { background: #3b82f6; box-shadow: 0 0 14px rgba(59, 130, 246, 0.85); }
+
+    /* 4 Bảng Luật Đơn Không Chồng Chéo (1.20..14.50s local) */
+    .t9-stage { position: absolute; top: 374px; left: 120px; width: 766px; height: 260px; }
+    .t9-rule {
+      position: absolute; top: 0; left: 0; width: 100%;
+      padding: 16px 22px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.18); box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+      display: flex; align-items: center; gap: 18px; opacity: 0;
+    }
+    .t9-rule.blue { border-left: 12px solid #2563eb; }
+    .t9-rule.green { border-left: 12px solid #10b981; }
+    .t9-rule.col-wrap { flex-direction: column; align-items: flex-start; gap: 12px; padding: 0; background: none; border: none; box-shadow: none; }
+
+    .t9-sign-img {
+      width: 136px; height: 112px; object-fit: contain; border-radius: 12px;
+      border: 3px solid #93c5fd; background: #003da5; flex-shrink: 0; display: block;
+    }
+    .t9-col { display: flex; flex-direction: column; gap: 6px; }
+    .t9-h1-blue { font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #ffffff; }
+    .t9-h1-blue span { color: #93c5fd; }
+    .t9-sub-blue { font-size: 30px; font-weight: 700; color: #bfdbfe; }
+
+    /* Shot 2A WRONG: Enlarged +40% WHY text beside X (strictly <= 2 lines) */
+    .t9-wrong-row { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    .t9-x-sm {
+      width: 92px; height: 92px; border-radius: 22px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.55);
+    }
+    .t9-why-pill {
+      flex: 1; padding: 14px 20px; border-radius: 20px; background: rgba(9, 13, 22, 0.95);
+      border: 2px solid rgba(252, 165, 165, 0.48); border-left: 8px solid #dc2626;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); opacity: 0;
+    }
+    .t9-why-text { font-size: 52px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: #ffffff; }
+
+    .t9-ok-icon {
+      width: 70px; height: 70px; border-radius: 18px; background: #047857; border: 4px solid #6ee7b7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t9-h1-green { font-size: 62px; font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .t9-h1-green span { color: #6ee7b7; }
+    .t9-h1-alc { font-size: 48px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #ffffff; }
+    .t9-h1-alc span { color: #6ee7b7; }
+    .t9-sub-green { font-size: 29px; font-weight: 800; color: #a7f3d0; white-space: nowrap; }
+    .t9-blinker-pill {
+      display: inline-flex; align-items: center; gap: 10px; padding: 8px 20px; border-radius: 12px;
+      background: #b45309; border: 3px solid #fde047; color: #ffffff;
+      font-size: 30px; font-weight: 800; letter-spacing: 0.04em;
+    }
+  </style>
+
+  <div id="root" data-composition-id="tip-9" data-width="1080" data-height="1920">
+    <!-- Thẻ chương 1.2s -->
+    <div id="t9-card-clip" class="clip cc-slot" data-start="0" data-duration="1.2" data-track-index="1">
+      <div class="cc-screen" id="t9-card-inner">
+        <svg class="cc-karst" viewBox="0 0 1080 520" fill="none" data-layout-ignore>
+          <path d="M0 520L160 220L340 380L560 150L780 370L950 200L1080 390V520H0Z" fill="#2563eb" />
+          <path d="M0 520L270 330L560 440L850 280L1080 460V520H0Z" fill="#081226" opacity="0.7" />
+        </svg>
+        <div class="cc-top-rule" data-layout-ignore></div>
+        <div class="cc-tag"><span class="cc-tag-pill">MẸO 09</span></div>
+        <div class="cc-num" id="t9-card-num">9</div>
+        <div class="cc-title-wrap" id="t9-card-title">
+          <div class="cc-title">LUẬT ĐƯỜNG</div>
+          <div class="cc-bar" data-layout-ignore></div>
+        </div>
+        <div class="cc-icon-box" id="t9-card-icon" data-layout-ignore>
+          <svg width="152" height="152" viewBox="0 0 152 152" fill="none" aria-hidden="true">
+            <path d="M76 20L124 38V74C124 106 102 126 76 134C50 126 28 106 28 74V38L76 20Z" stroke="#60a5fa" stroke-width="10" fill="rgba(37,99,235,0.28)" />
+            <circle cx="76" cy="74" r="28" stroke="#ffffff" stroke-width="9" />
+            <path d="M65 74L73 82L88 66" stroke="#ffffff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="cc-dots" data-layout-ignore>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot on"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 Luật Đơn (1.20..14.50s local) -->
+    <div id="t9-rules-clip" class="clip t9-stage" data-start="1.2" data-duration="13.3" data-track-index="1">
+      <!-- Shot 1 (1.20..5.20s): Biển R.420 -->
+      <div class="t9-rule blue" id="t9-r1">
+        <img src="assets/signs/r420-residential.png" alt="Biển báo R.420 khu dân cư" class="t9-sign-img" />
+        <div class="t9-col">
+          <div class="t9-h1-blue">Vào khu dân cư,<br /><span>giảm còn năm mươi.</span></div>
+          <div class="t9-sub-blue">Áp dụng với đa số đường làng</div>
+        </div>
+      </div>
+
+      <!-- Shot 2A (5.20..7.80s): WRONG ép bên phải -> X + WHY VO -->
+      <div class="t9-wrong-row" id="t9-r2w">
+        <div class="t9-x-sm" id="t9-r2w-x" data-layout-ignore>
+          <svg width="50" height="50" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+            <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="t9-why-pill" id="t9-r2w-why">
+          <div class="t9-why-text">Tài xế khó thấy bạn<br />bên phải.</div>
+        </div>
+      </div>
+
+      <!-- Shot 2B (7.80..10.50s): RIGHT Vượt bên trái + xi-nhan trái -->
+      <div class="t9-rule col-wrap" id="t9-r2ok">
+        <div class="t9-rule green" style="position:relative; opacity:1;">
+          <div class="t9-ok-icon" data-layout-ignore>
+            <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="t9-h1-green"><span>Vượt</span> bên trái.</div>
+        </div>
+        <div class="t9-blinker-pill" data-layout-ignore>◄ XI-NHAN TRÁI · LÀN TRỐNG</div>
+      </div>
+
+      <!-- Shot 3 (10.50..14.50s): Đã uống rượu bia thì không lái -->
+      <div class="t9-rule green" id="t9-r3">
+        <div class="t9-ok-icon" data-layout-ignore>
+          <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="t9-col">
+          <div class="t9-h1-alc">Đã uống rượu bia<br /><span>thì không lái.</span></div>
+          <div class="t9-sub-green">0.00 mg/L · Kiểm tra thường xuyên</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#t9-card-num', { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t9-card-title', { y: 14, opacity: 1 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t9-card-icon', { scale: 0.88, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 0);
+    tl.to('#t9-card-inner', { opacity: 0, duration: 0.08, ease: 'power2.in' }, 1.12);
+
+    tl.fromTo('#t9-r1', { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 1.22);
+    tl.to('#t9-r1', { opacity: 0, y: -12, duration: 0.1, ease: 'power2.in' }, 5.08);
+
+    tl.fromTo('#t9-r2w', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, 5.22);
+    tl.fromTo('#t9-r2w-x', { scale: 1.35 }, { scale: 1, duration: 0.18, ease: 'back.out(1.7)' }, 5.22);
+    tl.fromTo('#t9-r2w-why', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power4.out' }, 5.5);
+    tl.to('#t9-r2w', { opacity: 0, y: -10, duration: 0.1, ease: 'power2.in' }, 7.68);
+
+    tl.fromTo('#t9-r2ok', { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 7.82);
+    tl.to('#t9-r2ok', { opacity: 0, y: -12, duration: 0.1, ease: 'power2.in' }, 10.38);
+
+    tl.fromTo('#t9-r3', { opacity: 0, y: 16, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 10.52);
+    tl.to('#t9-r3', { opacity: 0, y: -10, duration: 0.12, ease: 'power2.in' }, 14.36);
+
+    window.__timelines['tip-9'] = tl;
+  </script>
+</template>

@@ -1,0 +1,16 @@
+{
+  "name": "tap-3-mat-than",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "homestay": "node scripts/lay-homestay.mjs",
+    "tieng": "node scripts/tron-tieng.mjs --hook=chot",
+    "xem-thu": "node scripts/thu-nam.mjs xem-thu --hook 0 6 12 17 26 32 41.9 44 48 51",
+    "xuat-hd": "node scripts/xuat-hd.mjs"
+  },
+  "dependencies": {
+    "puppeteer-core": "^26.3.0",
+    "three": "^0.186.0"
+  }
+}

@@ -1,0 +1,132 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#cfd6d8}</style>
+<script type="importmap">{"imports":{"three":"/tap-3-mat-than/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Chụp cận nhân vật Nam trên nền trơn để soát hình dáng (không dùng trong phim).
+import * as THREE from 'three';
+import * as S10 from '/thu-vien-cao-bang/src/scenes/10-doc-mat-than.mjs';
+import { taoNam, taoPhanChieu, ganPhanChieu } from '/tap-3-mat-than/src/nhan-vat.mjs';
+
+const L = S10.meta.lightingSun, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = L.exposure; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd6d8);
+const sun = new THREE.DirectionalLight(L.sunColor, L.sunIntensity), fill = new THREE.DirectionalLight(L.fillColor, L.fillIntensity);
+sun.position.set(2.2, 4.2, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.4, bottom: -1.2, near: 0.5, far: 12 });
+fill.position.set(-4, 3, -2);
+const san = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0xb9c0bd, roughness: 1 })); san.rotation.x = -Math.PI / 2; san.receiveShadow = true;
+scene.add(sun, sun.target, fill, new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemiIntensity), san);
+const nam = taoNam(THREE); scene.add(nam.group); ganPhanChieu(nam.group, taoPhanChieu(THREE, r));
+const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50), phang = () => 0;
+const dau = nam.rig.parts.headPivot.children[0], mu = dau.children[dau.children.length - 1];
+nam.dat(phang, 0, 0, 0);
+
+/** goc: độ quanh người, 0 = nhìn chính diện, 90 = nhìn từ bên trái của Nam. */
+function chup(w, h, { goc = 0, cao = 0.95, nhin = 0.87, xa = 5, fov = 24, mat = false, khongMu = false, dang = () => nam.dung({ expression: 'happy' }), ha = 1 }) {
+  dang(); nam.haMieng(ha); mu.visible = !khongMu; nam.group.updateWorldMatrix(true, true);
+  const t = new THREE.Vector3(0, nhin, 0);
+  if (mat) { nam.rig.parts.headPivot.getWorldPosition(t); t.y += 0.015; }
+  const a = (goc * Math.PI) / 180;
+  cam.fov = fov; cam.aspect = w / h; cam.position.set(t.x + Math.sin(a) * xa, mat ? t.y + cao : cao, t.z + Math.cos(a) * xa); cam.lookAt(t); cam.updateProjectionMatrix();
+  r.setSize(w, h); r.render(scene, cam);
+  return r.domElement;
+}
+const kieu = (expression, o = {}) => () => nam.dung({ expression, ...o });
+const O = [ // hàng trên: cả người; hàng dưới: mặt
+  [0, { goc: 0 }], [1, { goc: 40 }], [2, { goc: 90 }], [3, { goc: 180 }],
+  [4, { goc: 35, cao: 1.2, nhin: 0.42, xa: 4.6, dang: () => nam.ngoi({ expression: 'wince' }) }],
+  [5, { mat: true, cao: 0, xa: 1.15 }], [6, { mat: true, goc: 40, cao: 0.05, xa: 1.15, dang: kieu('wince') }], [7, { mat: true, goc: 90, cao: 0, xa: 1.15 }],
+  [8, { mat: true, goc: 12, cao: 0, xa: 1.15, dang: kieu('surprised'), ha: 1.75 }], [9, { mat: true, goc: 25, cao: 0, xa: 1.15, khongMu: true }],
+];
+window.tam = () => {
+  const W = 384, H1 = 760, H2 = 420, c = document.createElement('canvas'); c.width = W * 5; c.height = H1 + H2; const x = c.getContext('2d');
+  for (const [i, o] of O) { const h = i < 5 ? H1 : H2; x.drawImage(chup(W, h, { ...(i < 5 ? { xa: 5.0, fov: 24 } : {}), ...o }), (i % 5) * W, i < 5 ? 0 : H1); }
+  return c.toDataURL('image/jpeg', 0.93);
+};
+window.do = () => {
+  nam.dung({ expression: 'happy' }); nam.group.updateWorldMatrix(true, true);
+  const hop = (o) => new THREE.Box3().setFromObject(o, true), s = (b) => b.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(3));
+  mu.visible = false; const matTran = hop(dau); mu.visible = true; const coMu = hop(dau), P = nam.rig.parts;
+  let caoNguoi = coMu.max.y, tam = 0; nam.group.traverseVisible((o) => { if (o.isMesh) tam += (o.geometry.index?.count ?? o.geometry.attributes.position.count) / 3; });
+  return { caoNguoi: +caoNguoi.toFixed(3), dauCoMu: s(coMu), dauTran: s(matTran), thanAo: s(hop(P.torsoPivot.children[0])), soDau: +(caoNguoi / s(coMu)[1]).toFixed(2), tamGiac: Math.round(tam) };
+};
+
+// ---------- Nam mới ----------
+import { taoNamMoi } from '/tap-3-mat-than/src/nam-moi.mjs';
+import { taoXe } from '/tap-3-mat-than/src/nhan-vat.mjs';
+const m = taoNamMoi(THREE), xe = taoXe(THREE); scene.add(m.group, xe.group); { const e = taoPhanChieu(THREE, r); ganPhanChieu(xe.group, e); ganPhanChieu(m.group, e); } m.group.visible = xe.group.visible = false;
+/** goc: 0 = chính diện, dương = nhìn từ bên trái của Nam. mu: đội mũ. */
+function chup2(w, h, { goc = 0, cao = 1.0, nhin = 0.9, xa = 5.2, fov = 24, mat = false, mu = false, coXe = false, lem = false, dang = () => m.dung({ expression: 'smiling' }), ha = 1, lech = 0, tam = null }) {
+  nam.group.visible = false; m.group.visible = true; xe.group.visible = coXe;
+  m.dat(phang, 0, 0, 0); m.mu(mu); m.lamLem(lem); m.haMieng(ha); dang(); m.group.updateWorldMatrix(true, true);
+  const t = new THREE.Vector3(lech, nhin, 0), a = (goc * Math.PI) / 180;
+  if (mat) t.copy(m.tamMat());
+  if (tam) t.set(...tam);
+  cam.fov = fov; cam.aspect = w / h; cam.position.set(t.x + Math.sin(a) * xa, mat || tam ? t.y + cao : cao, t.z + Math.cos(a) * xa); cam.lookAt(t); cam.updateProjectionMatrix();
+  r.setSize(w, h); r.render(scene, cam);
+  return r.domElement;
+}
+const bc = (expression, o = {}) => () => m.dung({ expression, ...o }), MAT = { mat: true, cao: 0.02, xa: 1.5 };
+const TAM = {
+  soat: [4, 480, [{ tam: [0.05, 0.3, 0.1], cao: 0.35, xa: 2.1, goc: 35, mu: true, dang: () => m.ngoi({}) }, { tam: [0, 0.3, 0.1], cao: 0.5, xa: 2.1, goc: 0, mu: true, dang: () => m.ngoi({}) }, { tam: [0.1, 0.35, 0], cao: 0.3, xa: 1.8, goc: 120, mu: true, dang: () => m.ngoi({}) }, { tam: [-0.1, 0.35, 0], cao: 0.3, xa: 1.8, goc: -80, mu: true, dang: () => m.ngoi({}) },
+    { tam: [0.05, 0.92, -0.1], cao: 0.45, xa: 2.0, goc: 35, mu: true, coXe: true, dang: () => m.cuoi(xe, {}) }, { tam: [0, 0.92, -0.2], cao: 0.25, xa: 2.0, goc: 100, mu: true, coXe: true, dang: () => m.cuoi(xe, {}) }, { tam: [0, 0.95, 0], cao: 0.1, xa: 1.8, goc: 60, dang: () => m.di(0.6, { arm: 0, lean: -0.3 }) }, { tam: [0, 0.95, 0], cao: 0.1, xa: 1.8, goc: 150, dang: () => m.di(0.1, { lean: -0.09 }) }]],
+  phim: [5, 640, [
+    { goc: 20, dang: () => m.chup({ expression: 'smiling', headPitch: 0.06 }) }, { goc: 90, dang: () => m.chup({ expression: 'surprised' }) },
+    { goc: 12, dang: () => m.dung({ phone: 'chup', thumb: 'left', expression: 'smiling', hands: { right: [0.34, 1.6, 0.47], left: [0.28, 1.28, -0.2] }, elbows: { right: [-0.1, -0.85, 0.5], left: [-0.28, -0.82, -0.5] }, headYaw: 0.12, headPitch: 0.05 }) },
+    { goc: 10, dang: () => m.dung({ expression: 'sheepish', headPitch: -0.24, lean: -0.05, hands: { left: [0.185, 1.1, -0.07], right: [0.19, 1.06, 0.08] }, elbows: { left: [-0.5, -0.5, -0.7], right: [-0.5, -0.5, 0.7] } }) },
+    { goc: 60, dang: () => m.di(0.6, { arm: 0, lean: -0.14, expression: 'smiling', hands: { left: [0.18, 0.985, 0.16], right: [-0.2, 0.82, 0.4] }, elbows: { left: [-0.5, -0.7, -0.4], right: [-0.7, -0.3, 0.2] } }) }]],
+  can: [3, 640, [{ mat: true, cao: 0.02, xa: 1.05 }, { mat: true, cao: 0.02, xa: 1.05, goc: 40, dang: bc('happy') }, { mat: true, cao: 0.03, xa: 1.15, goc: 25, mu: true, dang: bc('smiling') }]],
+  chitiet: [4, 480, [{ tam: [0, 1.2, 0], cao: 0.1, xa: 1.7 }, { tam: [0.24, 0.82, 0.05], cao: 0.1, xa: 0.9, goc: 60 }, { tam: [0, 0.09, 0.04], cao: 0.25, xa: 1.3, goc: 35 }, { tam: [0, 0.09, 0], cao: 0.12, xa: 1.3, goc: 140 },
+    { tam: [0, 0.88, 0], cao: 0.05, xa: 1.5, goc: 10 }, { tam: [0, 0.35, 0.1], cao: 0.4, xa: 2.0, goc: 100, mu: true, dang: () => m.ngoi({}) }, { tam: [-0.2, 1.3, 0.2], cao: 0.05, xa: 0.9, goc: -30, dang: () => m.dung({ thumb: 'right', hands: { right: [0.3, 1.3, 0.22] }, elbows: { right: [-0.28, -0.82, 0.5] } }) }, { tam: [-0.12, 1.58, 0.02], cao: 0.02, xa: 1.2, goc: -60, dang: () => m.goi({}) }]],
+  than: [5, 768, [{}, { goc: 38 }, { goc: 90 }, { goc: 180 }, { goc: 30, mu: true }]],
+  mat: [5, 400, [{ ...MAT }, { ...MAT, goc: 35 }, { ...MAT, goc: 90 }, { ...MAT, goc: 150, cao: 0.15 }, { ...MAT, goc: 20, mu: true, dang: bc('happy') },
+    { ...MAT, goc: 12, dang: bc('surprised') }, { ...MAT, goc: -20, dang: bc('panicked') }, { ...MAT, goc: 12, dang: bc('wince') }, { ...MAT, goc: -15, dang: bc('sheepish') }, { ...MAT, goc: 90, mu: true }]],
+  dang: [5, 640, [
+    { goc: 35, cao: 1.3, nhin: 0.42, xa: 4.4, mu: true, dang: () => m.ngoi({ expression: 'surprised' }) }, { goc: -35, dang: () => m.goi({}) }, { goc: 20, dang: () => m.di(0.32, { expression: 'happy' }) },
+    { goc: 15, dang: () => m.dung({ expression: 'smiling', thumb: 'right', hands: { right: [0.3, 1.3, 0.22] }, elbows: { right: [-0.28, -0.82, 0.5] } }) }, { goc: 10, nhin: 1.1, dang: () => m.dung({ expression: 'cuoiTit', hands: { left: [0.06, 1.94, -0.42], right: [0.06, 1.94, 0.42] }, elbows: { left: [0.1, 0.1, -1], right: [0.1, 0.1, 1] } }) }]],
+  xe: [3, 760, [{ goc: 35, nhin: 0.85, xa: 5.6, mu: true, coXe: true, dang: () => m.cuoi(xe, { expression: 'focused' }) }, { goc: 90, nhin: 0.85, xa: 5.6, mu: true, coXe: true, dang: () => m.cuoi(xe, { expression: 'focused' }) }, { goc: 0, nhin: 0.85, xa: 5.6, mu: true, coXe: true, dang: () => m.cuoi(xe, { expression: 'panicked', leanPitch: 0.16, leftFootDown: 1 }) }]],
+};
+window.tamMoi = (ten) => {
+  const [cot, H, ds] = TAM[ten], W = Math.floor(1920 / cot), c = document.createElement('canvas'); c.width = W * cot; c.height = H * Math.ceil(ds.length / cot); const x = c.getContext('2d');
+  ds.forEach((o, i) => x.drawImage(chup2(W, H, o), (i % cot) * W, Math.floor(i / cot) * H));
+  return c.toDataURL('image/jpeg', 0.93);
+};
+window.dsTam = Object.keys(TAM);
+// ---------- ảnh gửi duyệt ----------
+import { napPhong } from '/tap-3-mat-than/src/dong-ho.mjs';
+await napPhong();
+const nhan = (x, chu, X, Y, mau = '#0d1420') => { // nhãn chữ trên ảnh
+  x.font = "800 34px 'Be Vietnam Pro'"; const w = x.measureText(chu).width + 44;
+  x.fillStyle = mau; x.beginPath(); x.roundRect(X, Y, w, 60, 12); x.fill(); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(chu, X + 22, Y + 32);
+};
+const to = (w, h) => { const c = document.createElement('canvas'); c.width = w; c.height = h; const x = c.getContext('2d'); x.imageSmoothingQuality = 'high'; return [c, x]; };
+const cu = (w, h, o) => { m.group.visible = xe.group.visible = false; nam.group.visible = true; return chup(w, h, o); };
+window.soSanh = () => {
+  const W = 640, H1 = 1040, H2 = 600, [c, x] = to(W * 3, H1 + H2), T = { cao: 1.0, nhin: 0.88, xa: 5.0, goc: 24 }, F = { mat: true, cao: 0.02, goc: 18 };
+  x.drawImage(cu(W, H1, { ...T, dang: kieu('happy') }), 0, 0); x.drawImage(cu(W, H2, { ...F, cao: 0.02, xa: 1.25, dang: kieu('happy') }), 0, H1);
+  x.drawImage(chup2(W, H1, { ...T, mu: true, dang: bc('happy') }), W, 0); x.drawImage(chup2(W, H2, { ...F, xa: 1.3, mu: true, dang: bc('happy') }), W, H1);
+  x.drawImage(chup2(W, H1, { ...T, dang: bc('smiling') }), W * 2, 0); x.drawImage(chup2(W, H2, { ...F, xa: 1.3, dang: bc('smiling') }), W * 2, H1);
+  x.fillStyle = '#fff'; x.fillRect(W - 3, 0, 6, H1 + H2); x.fillRect(W * 2 - 3, 0, 6, H1 + H2); x.fillRect(0, H1 - 3, W * 3, 6);
+  nhan(x, 'Nam cũ', 24, 24, '#8a2f2f'); nhan(x, 'Nam mới, đội mũ', W + 24, 24, '#1f6b46'); nhan(x, 'Nam mới, bỏ mũ', W * 2 + 24, 24, '#1f6b46');
+  return c.toDataURL('image/jpeg', 0.94);
+};
+const dep = taoNamMoi(THREE, { ngo: false }); scene.add(dep.group); dep.group.visible = false; ganPhanChieu(dep.group, taoPhanChieu(THREE, r));
+window.ngo = () => { // bản chỉn chu và bản ngố, rồi các nét mặt của bản ngố
+  const W = 480, H1 = 780, H2 = 480, [c, x] = to(W * 4, H1 + H2 * 2), T = { cao: 1.12, nhin: 1.06, xa: 5.7, goc: 22 };
+  m.group.visible = false; dep.dat(phang, 0, 0, 0); dep.mu(false); dep.dung({ expression: 'happy' }); x.drawImage((() => { nam.group.visible = xe.group.visible = false; dep.group.visible = true; const t = new THREE.Vector3(0, 1.06, 0), a = (22 * Math.PI) / 180; cam.fov = 24; cam.aspect = W / H1; cam.position.set(Math.sin(a) * 5.7, 1.12, Math.cos(a) * 5.7); cam.lookAt(t); cam.updateProjectionMatrix(); r.setSize(W, H1); r.render(scene, cam); dep.group.visible = false; return r.domElement; })(), 0, 0);
+  x.drawImage(chup2(W, H1, { ...T, dang: bc('happy') }), W, 0); x.drawImage(chup2(W, H1, { ...T, goc: -28, mu: true, dang: bc('smiling') }), W * 2, 0); x.drawImage(chup2(W, H1, { ...T, goc: 80, dang: bc('happy') }), W * 3, 0);
+  [['Vui', 'happy', 16], ['Tỉnh bơ', 'smiling', -20], ['Tập trung', 'focused', 24, true], ['Hoảng', 'panicked', -14, true], ['Ngạc nhiên', 'surprised', 14], ['Nhăn nhó', 'wince', 18], ['Ngại', 'sheepish', -16], ['Cười tít', 'cuoiTit', 14]].forEach(([ten, e, goc, mu = false], i) => { const X = (i % 4) * W, Y = H1 + Math.floor(i / 4) * H2; x.drawImage(chup2(W, H2, { mat: true, cao: 0.05, xa: 1.62, goc, mu, dang: bc(e) }), X, Y); nhan(x, ten, X + 16, Y + 16); });
+  x.fillStyle = '#fff'; for (const k of [1, 2, 3]) x.fillRect(W * k - 3, 0, 6, H1 + H2 * 2); x.fillRect(0, H1 - 3, W * 4, 6); x.fillRect(0, H1 + H2 - 3, W * 4, 6);
+  nhan(x, 'Nam trước', 16, 16, '#8a2f2f'); nhan(x, 'Nam ngố', W + 16, 16, '#1f6b46');
+  return c.toDataURL('image/jpeg', 0.94);
+};
+window.netMat = () => {
+  const W = 640, H = 600, ds = [['Vui', 'happy', 16], ['Mỉm cười', 'smiling', -20], ['Tập trung', 'focused', 24, true], ['Hoảng', 'panicked', -14, true], ['Ngạc nhiên', 'surprised', 14], ['Nhăn nhó', 'wince', 18], ['Ngại', 'sheepish', -16], ['Cười tít', 'cuoiTit', 14], ['Lấm bụi', 'surprised', 10, true, true]];
+  const [c, x] = to(W * 3, H * 3);
+  ds.forEach(([ten, e, goc, mu = false, lem = false], i) => { const X = (i % 3) * W, Y = Math.floor(i / 3) * H; x.drawImage(chup2(W, H, { mat: true, cao: 0.02, xa: 1.3, goc, mu, lem, dang: bc(e) }), X, Y); nhan(x, ten, X + 20, Y + 20); });
+  x.fillStyle = '#fff'; for (const k of [1, 2]) { x.fillRect(W * k - 3, 0, 6, H * 3); x.fillRect(0, H * k - 3, W * 3, 6); }
+  return c.toDataURL('image/jpeg', 0.94);
+};
+window.ready = true;
+</script>

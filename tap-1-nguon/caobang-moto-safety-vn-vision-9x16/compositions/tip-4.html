@@ -1,0 +1,186 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* Thẻ chương toàn màn hình 1.2s — MẸO 04 · ĐỘNG VẬT (Emerald #10B981) */
+    .cc-slot { position: absolute; inset: 0; }
+    .cc-screen {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(16, 185, 129, 0.4) 0%, rgba(4, 120, 87, 0.2) 44%, rgba(8, 26, 20, 0.98) 82%),
+        linear-gradient(170deg, #07291f 0%, #081a14 55%, #062119 100%);
+    }
+    .cc-karst { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 520px; opacity: 0.18; }
+    .cc-top-rule { position: absolute; top: 294px; left: 320px; width: 440px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent, #10b981, transparent); }
+    .cc-tag { position: absolute; top: 322px; left: 360px; width: 360px; display: flex; justify-content: center; }
+    .cc-tag-pill {
+      padding: 8px 28px; border-radius: 99px; background: rgba(8, 26, 20, 0.84);
+      border: 3px solid #34d399; color: #a7f3d0; font-size: 32px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .cc-num {
+      position: absolute; top: 392px; left: 340px; width: 400px; text-align: center;
+      font-size: 236px; font-weight: 800; line-height: 0.94; color: #ffffff;
+      text-shadow: 0 18px 54px rgba(16, 185, 129, 0.58);
+    }
+    .cc-title-wrap {
+      position: absolute; top: 642px; left: 192px; width: 696px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+    }
+    .cc-title { font-size: 98px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; }
+    .cc-bar { width: 180px; height: 10px; border-radius: 99px; background: #10b981; }
+    .cc-icon-box {
+      position: absolute; top: 828px; left: 420px; width: 240px; height: 240px; border-radius: 56px;
+      background: rgba(16, 185, 129, 0.18); border: 4px solid #34d399;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 54px rgba(16, 185, 129, 0.28);
+    }
+    .cc-dots { position: absolute; top: 1116px; left: 330px; width: 420px; display: flex; justify-content: center; gap: 14px; }
+    .cc-dot { width: 32px; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
+    .cc-dot.done { background: #10b981; }
+    .cc-dot.on { background: #34d399; box-shadow: 0 0 14px rgba(52, 211, 153, 0.8); }
+
+    /* Compact X + Enlarged +40% WHY pill docked high strictly >220px ABOVE BOTH buffalo horns! */
+    .t4-wrong-slot { position: absolute; top: 368px; left: 120px; width: 766px; }
+    .t4-wrong-row { display: flex; align-items: center; gap: 14px; }
+    .t4-x-badge {
+      width: 92px; height: 92px; border-radius: 22px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 14px 34px rgba(185, 28, 28, 0.55);
+    }
+    .t4-why-pill {
+      padding: 15px 22px; border-radius: 18px; background: rgba(9, 13, 22, 0.95);
+      border: 2px solid rgba(252, 165, 165, 0.48); border-left: 8px solid #dc2626;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.55); opacity: 0;
+    }
+    .t4-why-text { font-size: 50px; font-weight: 800; line-height: 1.08; letter-spacing: -0.015em; color: #ffffff; white-space: nowrap; }
+
+    .t4-right-slot { position: absolute; top: 374px; left: 120px; width: 766px; height: 340px; }
+    .t4-phase { position: absolute; top: 0; left: 0; width: 100%; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+    .t4-kw-card {
+      width: 100%; padding: 18px 24px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16); border-left: 12px solid #10b981;
+      display: flex; align-items: center; gap: 18px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .t4-kw-card.dog { border-left-color: #f59e0b; }
+    .t4-ok-icon {
+      width: 70px; height: 70px; border-radius: 18px; background: #047857; border: 3px solid #6ee7b7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t4-kw-text { font-size: 46px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #ffffff; }
+    .t4-kw-text.dog-t { font-size: 64px; line-height: 1.06; white-space: nowrap; }
+    .t4-kw-accent { color: #6ee7b7; }
+    .t4-dog-accent { color: #fde047; }
+    .t4-later-pill {
+      display: inline-flex; align-items: center; padding: 12px 26px; border-radius: 16px;
+      background: #fef08a; border: 4px solid #b45309; color: #0f172a;
+      font-size: 38px; font-weight: 800; font-style: italic; letter-spacing: 0.04em;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45); opacity: 0;
+    }
+    #t4-dog-block { opacity: 0; }
+  </style>
+
+  <div id="root" data-composition-id="tip-4" data-width="1080" data-height="1920">
+    <!-- Thẻ chương 0.90s (0..0.90s = abs 39.10..40.00s) -->
+    <div id="t4-card-clip" class="clip cc-slot" data-start="0" data-duration="0.9" data-track-index="1">
+      <div class="cc-screen" id="t4-card-inner">
+        <svg class="cc-karst" viewBox="0 0 1080 520" fill="none" data-layout-ignore>
+          <path d="M0 520L150 220L320 390L540 160L750 370L920 200L1080 380V520H0Z" fill="#10b981" />
+          <path d="M0 520L280 320L520 440L820 280L1080 460V520H0Z" fill="#081a14" opacity="0.65" />
+        </svg>
+        <div class="cc-top-rule" data-layout-ignore></div>
+        <div class="cc-tag"><span class="cc-tag-pill">MẸO 04</span></div>
+        <div class="cc-num" id="t4-card-num">4</div>
+        <div class="cc-title-wrap" id="t4-card-title">
+          <div class="cc-title">ĐỘNG VẬT</div>
+          <div class="cc-bar" data-layout-ignore></div>
+        </div>
+        <div class="cc-icon-box" id="t4-card-icon" data-layout-ignore>
+          <svg width="152" height="152" viewBox="0 0 152 152" fill="none" aria-hidden="true">
+            <path d="M22 46C20 74 36 86 58 84M130 46C132 74 116 86 94 84" stroke="#34d399" stroke-width="12" stroke-linecap="round" />
+            <path d="M52 74C52 60 62 52 76 52C90 52 100 60 100 74L94 110C92 120 84 126 76 126C68 126 60 120 58 110L52 74Z" fill="#ffffff" />
+            <circle cx="66" cy="84" r="5" fill="#081a14" />
+            <circle cx="86" cy="84" r="5" fill="#081a14" />
+            <ellipse cx="76" cy="112" rx="14" ry="8" fill="#047857" />
+          </svg>
+        </div>
+        <div class="cc-dots" data-layout-ignore>
+          <span class="cc-dot done"></span><span class="cc-dot done"></span><span class="cc-dot done"></span>
+          <span class="cc-dot on"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local: honk 0.9..2.8, glare+growl 2.8..8.7, explain 8.7..10.4 (whyVo 8.70s = abs 47.80s), T4-R 10.4..10.7 -->
+    <div id="t4-wrong-clip" class="clip t4-wrong-slot" data-start="0.95" data-duration="9.45" data-track-index="2">
+      <div class="t4-wrong-row">
+        <div class="t4-x-badge" id="t4-x-inner" data-layout-ignore>
+          <svg width="50" height="50" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+            <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="t4-why-pill" id="t4-why-inner">
+          <div class="t4-why-text">Còi làm trâu giật mình.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Local: 10.70..14.10 Buffalo Wait (1.7s) + "3 PHÚT SAU…" (1.7s) -> REPLACED at 14.10..18.80 by "COI CHỪNG CHÓ." -->
+    <div id="t4-right-clip" class="clip t4-right-slot" data-start="10.7" data-duration="8.1" data-track-index="1">
+      <div class="t4-phase" id="t4-buffalo-block">
+        <div class="t4-kw-card">
+          <div class="t4-ok-icon" data-layout-ignore>
+            <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="t4-kw-text">Gặp trâu? Đừng bấm còi.<br /><span class="t4-kw-accent">Cứ chờ.</span></div>
+        </div>
+        <div class="t4-later-pill" id="t4-later-inner">3 PHÚT SAU…</div>
+      </div>
+
+      <div class="t4-phase" id="t4-dog-block">
+        <div class="t4-kw-card dog">
+          <div class="t4-ok-icon" data-layout-ignore>
+            <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="t4-kw-text dog-t">COI CHỪNG <span class="t4-dog-accent">CHÓ.</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#t4-card-num', { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.14, ease: 'power4.out' }, 0);
+    tl.fromTo('#t4-card-title', { y: 14, opacity: 1 }, { y: 0, opacity: 1, duration: 0.14, ease: 'power4.out' }, 0);
+    tl.fromTo('#t4-card-icon', { scale: 0.88, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.18, ease: 'back.out(1.6)' }, 0);
+    tl.to('#t4-card-inner', { opacity: 0, duration: 0.06, ease: 'power2.in' }, 0.84);
+
+    tl.fromTo('#t4-x-inner', { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'back.out(1.7)' }, 0.95);
+    tl.fromTo('#t4-x-inner', { scale: 1.16 }, { scale: 1, duration: 0.2, ease: 'power3.out', immediateRender: false }, 2.95);
+    tl.to('#t4-x-inner', { opacity: 0, scale: 0.85, duration: 0.08, ease: 'power2.in' }, 10.3);
+
+    // WHY strictly AFTER growl (local 8.70s = abs 47.80s, stays high strictly above both buffalo horns!)
+    tl.fromTo('#t4-why-inner', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power4.out' }, 8.7);
+    tl.to('#t4-why-inner', { opacity: 0, y: -8, duration: 0.08, ease: 'power2.in' }, 10.3);
+
+    // Phase A: Buffalo wait (10.70..14.02 local = abs 49.80..53.12s)
+    tl.fromTo('#t4-buffalo-block', { opacity: 0, y: 18, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 10.7);
+    tl.to('#t4-buffalo-block', { opacity: 0, y: -12, duration: 0.08, ease: 'power2.in' }, 13.96);
+
+    // "3 PHÚT SAU…" comedic card (12.40..14.02 local = abs 51.50..53.12s)
+    tl.fromTo('#t4-later-inner', { opacity: 0, scale: 0.86, y: 8 }, { opacity: 1, scale: 1, y: 0, duration: 0.1, ease: 'back.out(1.5)' }, 12.4);
+    tl.to('#t4-later-inner', { opacity: 0, scale: 0.94, duration: 0.08, ease: 'power2.in' }, 13.96);
+
+    // Phase B: Two Dogs Chasing REPLACES buffalo text (14.12..18.80 local = abs 53.22..57.90s)
+    tl.fromTo('#t4-dog-block', { opacity: 0, y: 18, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 14.12);
+    tl.to('#t4-dog-block', { opacity: 0, y: -10, duration: 0.12, ease: 'power2.in' }, 18.66);
+
+    window.__timelines['tip-4'] = tl;
+  </script>
+</template>

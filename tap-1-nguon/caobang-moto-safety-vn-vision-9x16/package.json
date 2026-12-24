@@ -1,0 +1,10 @@
+{
+  "name": "caobang-moto-safety-vn-vision-9x16",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs preview",
+    "check": "node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs check",
+    "render": "node ../.agents/skills/hyperframes/scripts/plugin-cli.mjs render"
+  }
+}

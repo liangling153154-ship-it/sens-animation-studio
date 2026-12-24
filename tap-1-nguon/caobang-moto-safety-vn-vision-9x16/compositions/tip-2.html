@@ -1,0 +1,287 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* Thẻ chương toàn màn hình 1.2s — MẸO 02 · XUỐNG DỐC (Burnt Orange #EA580C) */
+    .cc-slot { position: absolute; inset: 0; }
+    .cc-screen {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(234, 88, 12, 0.42) 0%, rgba(154, 52, 18, 0.2) 44%, rgba(25, 14, 10, 0.98) 82%),
+        linear-gradient(170deg, #2d1208 0%, #190e0a 55%, #261007 100%);
+    }
+    .cc-karst { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 520px; opacity: 0.18; }
+    .cc-top-rule { position: absolute; top: 294px; left: 320px; width: 440px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent, #ea580c, transparent); }
+    .cc-tag { position: absolute; top: 322px; left: 360px; width: 360px; display: flex; justify-content: center; }
+    .cc-tag-pill {
+      padding: 8px 28px; border-radius: 99px; background: rgba(25, 14, 10, 0.84);
+      border: 3px solid #fb923c; color: #fed7aa; font-size: 32px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .cc-num {
+      position: absolute; top: 392px; left: 340px; width: 400px; text-align: center;
+      font-size: 236px; font-weight: 800; line-height: 0.94; color: #ffffff;
+      text-shadow: 0 18px 54px rgba(234, 88, 12, 0.6);
+    }
+    .cc-title-wrap {
+      position: absolute; top: 642px; left: 192px; width: 696px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+    }
+    .cc-title { font-size: 94px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; }
+    .cc-bar { width: 180px; height: 10px; border-radius: 99px; background: #ea580c; }
+    .cc-icon-box {
+      position: absolute; top: 828px; left: 420px; width: 240px; height: 240px; border-radius: 56px;
+      background: rgba(234, 88, 12, 0.2); border: 4px solid #fb923c;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 54px rgba(234, 88, 12, 0.32);
+    }
+    .cc-dots { position: absolute; top: 1116px; left: 330px; width: 420px; display: flex; justify-content: center; gap: 14px; }
+    .cc-dot { width: 32px; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
+    .cc-dot.done { background: #10b981; }
+    .cc-dot.on { background: #ea580c; box-shadow: 0 0 14px rgba(234, 88, 12, 0.75); }
+
+    /* WRONG (1.20..4.20) + IMPACT (4.20..7.45) Container */
+    .t2-stage { position: absolute; inset: 0; }
+    .t2-top-band { position: absolute; top: 374px; left: 120px; width: 766px; height: 186px; }
+    .t2-banner {
+      position: absolute; top: 0; left: 0; width: 100%;
+      padding: 16px 24px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(252, 165, 165, 0.42); border-left: 12px solid #dc2626;
+      display: flex; align-items: center; gap: 18px; box-shadow: 0 16px 38px rgba(0, 0, 0, 0.55);
+    }
+    .t2-x-icon {
+      width: 78px; height: 78px; border-radius: 20px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t2-dont-text { font-size: 52px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #ffffff; }
+    .t2-dont-text span { color: #fca5a5; }
+
+    /* Enlarged +40% WHY text beside X (strictly <= 2 lines) */
+    .t2-why-row { position: absolute; top: 0; left: 0; width: 100%; display: flex; align-items: center; gap: 14px; opacity: 0; }
+    .t2-x-sm {
+      width: 92px; height: 92px; border-radius: 22px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.55);
+    }
+    .t2-why-pill {
+      flex: 1; padding: 14px 20px; border-radius: 20px; background: rgba(9, 13, 22, 0.95);
+      border: 2px solid rgba(252, 165, 165, 0.48); border-left: 8px solid #dc2626;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); opacity: 0;
+    }
+    .t2-why-text { font-size: 50px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: #ffffff; }
+
+    /* Vòng đếm giờ tròn xanh -> vàng -> đỏ (nhãn nổi phía TRÊN vòng để lộ 100% ngón tay bóp phanh!) */
+    .t2-ring-wrap {
+      position: absolute; top: 690px; left: 390px; width: 300px;
+      display: flex; flex-direction: column-reverse; align-items: center; gap: 12px; opacity: 0;
+    }
+    .t2-ring-svg { width: 276px; height: 276px; display: block; filter: drop-shadow(0 0 16px rgba(0, 0, 0, 0.7)); }
+    .t2-ring-badge {
+      padding: 8px 22px; border-radius: 14px; background: rgba(9, 13, 22, 0.92);
+      border: 3px solid #10b981; color: #ffffff; font-size: 30px; font-weight: 800;
+      letter-spacing: 0.04em; font-variant-numeric: tabular-nums; white-space: nowrap;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.5);
+    }
+
+    /* RIGHT Honda Vision Dual-Brake (7.75..13.25s local = 5.50s: 2.0s đầu dốc + 2.0s hai tay bóp nhả + 1.5s 25 km/h) */
+    .t2-right-slot { position: absolute; top: 374px; left: 120px; width: 766px; }
+    .t2-right-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .t2-kw-card {
+      width: 100%; padding: 16px 22px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16); border-left: 12px solid #10b981;
+      display: flex; align-items: center; gap: 18px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .t2-ok-icon {
+      width: 68px; height: 68px; border-radius: 18px; background: #047857; border: 3px solid #6ee7b7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t2-kw-col { display: flex; flex-direction: column; gap: 4px; }
+    .t2-kw-text { font-size: 52px; font-weight: 800; line-height: 1.08; letter-spacing: -0.02em; color: #ffffff; }
+    .t2-kw-accent { color: #6ee7b7; }
+    .t2-kw-sub { font-size: 32px; font-weight: 800; color: #fde68a; letter-spacing: 0.01em; }
+    .t2-cue-pill {
+      display: inline-flex; align-items: center; gap: 12px; padding: 9px 22px; border-radius: 14px;
+      background: #047857; border: 3px solid #6ee7b7; color: #ffffff;
+      font-size: 30px; font-weight: 800; letter-spacing: 0.04em; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="tip-2" data-width="1080" data-height="1920">
+    <!-- Thẻ chương 1.2s -->
+    <div id="t2-card-clip" class="clip cc-slot" data-start="0" data-duration="1.2" data-track-index="1">
+      <div class="cc-screen" id="t2-card-inner">
+        <svg class="cc-karst" viewBox="0 0 1080 520" fill="none" data-layout-ignore>
+          <path d="M0 160L420 340L720 440L1080 500V520H0V160Z" fill="#ea580c" />
+          <path d="M0 240L520 420L1080 520H0V240Z" fill="#190e0a" opacity="0.65" />
+        </svg>
+        <div class="cc-top-rule" data-layout-ignore></div>
+        <div class="cc-tag"><span class="cc-tag-pill">MẸO 02</span></div>
+        <div class="cc-num" id="t2-card-num">2</div>
+        <div class="cc-title-wrap" id="t2-card-title">
+          <div class="cc-title">XUỐNG DỐC</div>
+          <div class="cc-bar" data-layout-ignore></div>
+        </div>
+        <div class="cc-icon-box" id="t2-card-icon" data-layout-ignore>
+          <svg width="152" height="152" viewBox="0 0 152 152" fill="none" aria-hidden="true">
+            <path d="M22 46L130 104" stroke="#ffffff" stroke-width="12" stroke-linecap="round" />
+            <path d="M22 118H130" stroke="#fb923c" stroke-width="8" stroke-linecap="round" stroke-dasharray="14 14" />
+            <path d="M92 34L122 50L106 78" stroke="#fb923c" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" />
+            <circle cx="48" cy="88" r="20" stroke="#ffffff" stroke-width="9" fill="#190e0a" />
+            <circle cx="48" cy="88" r="6" fill="#fb923c" />
+          </svg>
+        </div>
+        <div class="cc-dots" data-layout-ignore>
+          <span class="cc-dot done"></span><span class="cc-dot on"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRONG (1.20..4.20s) + IMPACT (4.20..7.45s) -->
+    <div id="t2-wrong-clip" class="clip t2-stage" data-start="1.2" data-duration="6.25" data-track-index="2">
+      <div class="t2-top-band">
+        <div class="t2-banner" id="t2-dont-banner">
+          <div class="t2-x-icon" data-layout-ignore>
+            <svg width="42" height="42" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+              <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="t2-dont-text"><span>KHÔNG RÀ PHANH</span><br />LIÊN TỤC</div>
+        </div>
+
+        <div class="t2-why-row" id="t2-impact-row">
+          <div class="t2-x-sm" id="t2-x-inner" data-layout-ignore>
+            <svg width="50" height="50" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+              <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="t2-why-pill" id="t2-why-inner">
+            <div class="t2-why-text">Bóp phanh lâu,<br />phanh nóng, mất ăn.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Vòng đếm giờ xanh -> vàng -> đỏ -->
+      <div class="t2-ring-wrap" id="t2-ring-inner" data-layout-ignore>
+        <svg class="t2-ring-svg" viewBox="0 0 276 276" fill="none" aria-hidden="true">
+          <circle cx="138" cy="138" r="112" stroke="rgba(9,13,22,0.72)" stroke-width="26" />
+          <circle cx="138" cy="138" r="112" stroke="rgba(255,255,255,0.22)" stroke-width="16" />
+          <circle
+            id="t2-ring-arc"
+            cx="138"
+            cy="138"
+            r="112"
+            stroke="#10b981"
+            stroke-width="18"
+            stroke-linecap="round"
+            stroke-dasharray="703.72"
+            stroke-dashoffset="703.72"
+            transform="rotate(-90 138 138)"
+          />
+        </svg>
+        <div class="t2-ring-badge" id="t2-ring-label">GIỮ PHANH · 0.0s</div>
+      </div>
+    </div>
+
+    <!-- RIGHT (7.75..13.25s local = 5.50s: 2.0s đầu dốc + 2.0s hai tay bóp nhả + 1.5s 25 km/h) -->
+    <div id="t2-right-clip" class="clip t2-right-slot" data-start="7.75" data-duration="5.5" data-track-index="1">
+      <div class="t2-right-stack" id="t2-right-inner">
+        <div class="t2-kw-card">
+          <div class="t2-ok-icon" data-layout-ignore>
+            <svg width="38" height="38" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="t2-kw-col">
+            <div class="t2-kw-text"><span class="t2-kw-accent">Đi chậm.</span><br />Bóp, nhả, bóp, nhả.</div>
+            <div class="t2-kw-sub">Không tắt máy thả dốc</div>
+          </div>
+        </div>
+        <div class="t2-cue-pill" id="t2-cue-pill" data-layout-ignore>ĐI CHẬM TỪ ĐẦU DỐC</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const CIRC = 2 * Math.PI * 112;
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#t2-card-num', { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t2-card-title', { y: 14, opacity: 1 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t2-card-icon', { scale: 0.88, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 0);
+    tl.to('#t2-card-inner', { opacity: 0, duration: 0.08, ease: 'power2.in' }, 1.12);
+
+    tl.fromTo('#t2-dont-banner', { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.16, ease: 'power4.out' }, 1.22);
+    tl.to('#t2-dont-banner', { opacity: 0, y: -10, duration: 0.1, ease: 'power2.in' }, 4.08);
+
+    tl.fromTo('#t2-ring-inner', { opacity: 0, scale: 0.88 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.out' }, 1.24);
+    tl.to('#t2-ring-inner', { opacity: 0, scale: 1.08, duration: 0.12, ease: 'power2.in' }, 4.08);
+
+    tl.fromTo('#t2-impact-row', { opacity: 0 }, { opacity: 1, duration: 0.12, ease: 'power2.out' }, 4.2);
+    tl.fromTo('#t2-x-inner', { scale: 1.25 }, { scale: 1, duration: 0.2, ease: 'back.out(1.7)' }, 4.2);
+    tl.fromTo('#t2-why-inner', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power4.out' }, 4.65);
+    tl.to('#t2-impact-row', { opacity: 0, y: -8, duration: 0.08, ease: 'power2.in' }, 7.36);
+
+    tl.fromTo('#t2-right-inner', { opacity: 0, y: 18, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 7.75);
+    tl.to('#t2-right-inner', { opacity: 0, y: -10, duration: 0.12, ease: 'power2.in' }, 13.11);
+
+    const arcEl = document.getElementById('t2-ring-arc');
+    const ringLabelEl = document.getElementById('t2-ring-label');
+    const cueEl = document.getElementById('t2-cue-pill');
+
+    const lerp = (a, b, t) => Math.round(a + (b - a) * t);
+    const ringColor = (p) => {
+      if (p < 0.5) {
+        const u = p / 0.5;
+        return `rgb(${lerp(16, 245, u)}, ${lerp(185, 158, u)}, ${lerp(129, 11, u)})`;
+      }
+      const u = (p - 0.5) / 0.5;
+      return `rgb(${lerp(245, 239, u)}, ${lerp(158, 68, u)}, ${lerp(11, 68, u)})`;
+    };
+
+    const syncDownhill = () => {
+      const t = tl.time();
+      const p = Math.max(0, Math.min(1, (t - 1.25) / 2.85));
+      const col = ringColor(p);
+      if (arcEl) {
+        arcEl.setAttribute('stroke-dashoffset', (CIRC * (1 - p)).toFixed(2));
+        arcEl.setAttribute('stroke', col);
+      }
+      if (ringLabelEl) {
+        ringLabelEl.style.borderColor = col;
+        const sec = (p * 3.0).toFixed(1);
+        ringLabelEl.textContent = p >= 0.78 ? `QUÁ NHIỆT! · ${sec}s` : `GIỮ PHANH · ${sec}s`;
+      }
+
+      if (cueEl) {
+        if (t < 9.75) {
+          cueEl.textContent = 'ĐI CHẬM TỪ ĐẦU DỐC';
+          cueEl.style.background = '#047857';
+          cueEl.style.borderColor = '#6ee7b7';
+        } else if (t < 11.75) {
+          const cycle = Math.floor((t - 9.75) / 0.5) % 2;
+          if (cycle === 0) {
+            cueEl.textContent = '● HAI TAY BÓP PHANH';
+            cueEl.style.background = '#b45309';
+            cueEl.style.borderColor = '#fde68a';
+          } else {
+            cueEl.textContent = '○ NHẢ TAY PHANH';
+            cueEl.style.background = '#047857';
+            cueEl.style.borderColor = '#6ee7b7';
+          }
+        } else {
+          cueEl.textContent = '✓ ỔN ĐỊNH 25 KM/H';
+          cueEl.style.background = '#047857';
+          cueEl.style.borderColor = '#6ee7b7';
+        }
+      }
+    };
+
+    const proxy = { p: 0 };
+    tl.to(proxy, { p: 1, duration: 13.25, ease: 'none', onUpdate: syncDownhill }, 0);
+    syncDownhill();
+
+    window.__timelines['tip-2'] = tl;
+  </script>
+</template>

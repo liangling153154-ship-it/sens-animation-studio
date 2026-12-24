@@ -1,0 +1,162 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* Thẻ chương toàn màn hình 1.2s — MẸO 01 · TẮT KHÓA (Amber Gold #F59E0B) */
+    .cc-slot { position: absolute; inset: 0; }
+    .cc-screen {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(245, 158, 11, 0.36) 0%, rgba(180, 83, 9, 0.16) 44%, rgba(20, 18, 11, 0.98) 82%),
+        linear-gradient(170deg, #271b07 0%, #14120b 55%, #221506 100%);
+    }
+    .cc-karst { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 520px; opacity: 0.18; }
+    .cc-top-rule { position: absolute; top: 294px; left: 320px; width: 440px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent, #f59e0b, transparent); }
+    .cc-tag { position: absolute; top: 322px; left: 360px; width: 360px; display: flex; justify-content: center; }
+    .cc-tag-pill {
+      padding: 8px 28px; border-radius: 99px; background: rgba(20, 18, 11, 0.84);
+      border: 3px solid #f59e0b; color: #fde68a; font-size: 32px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .cc-num {
+      position: absolute; top: 392px; left: 340px; width: 400px; text-align: center;
+      font-size: 236px; font-weight: 800; line-height: 0.94; color: #ffffff;
+      text-shadow: 0 18px 54px rgba(245, 158, 11, 0.55);
+    }
+    .cc-title-wrap {
+      position: absolute; top: 642px; left: 192px; width: 696px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+    }
+    .cc-title { font-size: 98px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; }
+    .cc-bar { width: 180px; height: 10px; border-radius: 99px; background: #f59e0b; }
+    .cc-icon-box {
+      position: absolute; top: 828px; left: 420px; width: 240px; height: 240px; border-radius: 56px;
+      background: rgba(245, 158, 11, 0.18); border: 4px solid #fbbf24;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 54px rgba(245, 158, 11, 0.28);
+    }
+    .cc-dots { position: absolute; top: 1116px; left: 330px; width: 420px; display: flex; justify-content: center; gap: 14px; }
+    .cc-dot { width: 32px; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
+    .cc-dot.on { background: #f59e0b; box-shadow: 0 0 14px rgba(245, 158, 11, 0.7); }
+
+    /* WRONG X + Enlarged +40% WHY Row (strictly <= 2 lines) */
+    .t1-wrong-slot { position: absolute; top: 374px; left: 120px; width: 766px; }
+    .t1-wrong-row { display: flex; align-items: center; gap: 14px; }
+    .t1-x-badge {
+      width: 92px; height: 92px; border-radius: 22px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.55);
+    }
+    .t1-why-pill {
+      flex: 1; padding: 14px 22px; border-radius: 20px; background: rgba(9, 13, 22, 0.95);
+      border: 2px solid rgba(252, 165, 165, 0.48); border-left: 8px solid #dc2626;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); opacity: 0;
+    }
+    .t1-why-text { font-size: 54px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: #ffffff; }
+
+    /* RIGHT Keyword + Smart Key Subtitle Pill */
+    .t1-right-slot { position: absolute; top: 374px; left: 120px; width: 766px; }
+    .t1-right-stack { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+    .t1-kw-card {
+      width: 100%; padding: 18px 24px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16); border-left: 12px solid #10b981;
+      display: flex; align-items: center; gap: 20px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .t1-ok-icon {
+      width: 70px; height: 70px; border-radius: 18px; background: #047857; border: 3px solid #6ee7b7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t1-kw-text { font-size: 66px; font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; color: #ffffff; }
+    .t1-kw-accent { color: #fde047; }
+    .t1-sub-pill {
+      display: inline-flex; align-items: center; padding: 10px 22px; border-radius: 14px;
+      background: #0f172a; border: 3px solid #f59e0b; color: #fde68a;
+      font-size: 34px; font-weight: 800; letter-spacing: 0.01em; box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+  </style>
+
+  <div id="root" data-composition-id="tip-1" data-width="1080" data-height="1920">
+    <!-- Thẻ chương 1.2s (0.00..1.20s) -->
+    <div id="t1-card-clip" class="clip cc-slot" data-start="0" data-duration="1.2" data-track-index="1">
+      <div class="cc-screen" id="t1-card-inner">
+        <svg class="cc-karst" viewBox="0 0 1080 520" fill="none" data-layout-ignore>
+          <path d="M0 520L140 240L250 380L410 130L560 350L700 180L860 340L970 210L1080 390V520H0Z" fill="#f59e0b" />
+          <path d="M0 520L190 310L340 430L530 220L710 410L890 260L1080 420V520H0Z" fill="#14120b" opacity="0.65" />
+        </svg>
+        <div class="cc-top-rule" data-layout-ignore></div>
+        <div class="cc-tag"><span class="cc-tag-pill">MẸO 01</span></div>
+        <div class="cc-num" id="t1-card-num">1</div>
+        <div class="cc-title-wrap" id="t1-card-title">
+          <div class="cc-title">TẮT KHÓA</div>
+          <div class="cc-bar" data-layout-ignore></div>
+        </div>
+        <!-- Biểu tượng núm xoay Smart Key I -> O -->
+        <div class="cc-icon-box" id="t1-card-icon" data-layout-ignore>
+          <svg width="156" height="156" viewBox="0 0 156 156" fill="none" aria-hidden="true">
+            <circle cx="68" cy="78" r="46" stroke="#fbbf24" stroke-width="8" fill="#14120b" />
+            <circle cx="68" cy="78" r="26" fill="#292524" stroke="#ffffff" stroke-width="6" />
+            <path d="M68 78V100" stroke="#ffffff" stroke-width="9" stroke-linecap="round" />
+            <path d="M24 78H34" stroke="#fbbf24" stroke-width="7" stroke-linecap="round" />
+            <circle cx="68" cy="136" r="7" stroke="#fde047" stroke-width="4" />
+            <rect x="122" y="48" width="18" height="60" rx="7" fill="#fbbf24" opacity="0.88" />
+          </svg>
+        </div>
+        <div class="cc-dots" data-layout-ignore>
+          <span class="cc-dot on"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- WRONG (1.25..3.50) + IMPACT (3.50..7.50, WHY VO enters 5.15s local) -->
+    <div id="t1-wrong-clip" class="clip t1-wrong-slot" data-start="1.25" data-duration="6.25" data-track-index="2">
+      <div class="t1-wrong-row">
+        <div class="t1-x-badge" id="t1-x-inner" data-layout-ignore>
+          <svg width="50" height="50" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+            <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="t1-why-pill" id="t1-why-inner">
+          <div class="t1-why-text">Quên tắt khóa<br />là hết bình.</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT (7.80..11.00s local) -->
+    <div id="t1-right-clip" class="clip t1-right-slot" data-start="7.8" data-duration="3.2" data-track-index="1">
+      <div class="t1-right-stack" id="t1-right-inner">
+        <div class="t1-kw-card">
+          <div class="t1-ok-icon" data-layout-ignore>
+            <svg width="40" height="40" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+              <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </div>
+          <div class="t1-kw-text">Cứ dừng xe<br /><span class="t1-kw-accent">là tắt khóa.</span></div>
+        </div>
+        <div class="t1-sub-pill">Smart Key: xoay núm về OFF</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#t1-card-num', { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t1-card-title', { y: 14, opacity: 1 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t1-card-icon', { scale: 0.88, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 0);
+    tl.to('#t1-card-inner', { opacity: 0, duration: 0.08, ease: 'power2.in' }, 1.12);
+
+    tl.fromTo('#t1-x-inner', { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'back.out(1.7)' }, 1.25);
+    tl.fromTo('#t1-x-inner', { scale: 1.18 }, { scale: 1, duration: 0.22, ease: 'power3.out', immediateRender: false }, 3.5);
+    tl.to('#t1-x-inner', { opacity: 0, scale: 0.85, duration: 0.08, ease: 'power2.in' }, 7.4);
+
+    tl.fromTo('#t1-why-inner', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power4.out' }, 5.15);
+    tl.to('#t1-why-inner', { opacity: 0, y: -8, duration: 0.08, ease: 'power2.in' }, 7.4);
+
+    tl.fromTo('#t1-right-inner', { opacity: 0, y: 18, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 7.8);
+    tl.to('#t1-right-inner', { opacity: 0, y: -10, duration: 0.12, ease: 'power2.in' }, 10.86);
+
+    window.__timelines['tip-1'] = tl;
+  </script>
+</template>

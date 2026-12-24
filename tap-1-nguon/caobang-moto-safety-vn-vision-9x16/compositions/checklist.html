@@ -1,0 +1,134 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+      pointer-events: none;
+    }
+
+    .ck-slot {
+      position: absolute;
+      top: 292px;
+      left: 120px;
+      width: 764px;
+    }
+
+    .ck-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .ck-head {
+      display: inline-flex;
+      align-items: center;
+      padding: 8px 24px;
+      border-radius: 14px;
+      background: #047857;
+      border: 2px solid #6ee7b7;
+      color: #ffffff;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.42);
+    }
+
+    .ck-list {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .ck-item {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      padding: 13px 24px;
+      border-radius: 18px;
+      background: rgba(9, 13, 22, 0.93);
+      border: 3px solid #10b981;
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+    }
+
+    .ck-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #10b981;
+      color: #04120c;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 34px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .ck-label {
+      font-size: 44px;
+      font-weight: 800;
+      color: #ffffff;
+      line-height: 1.06;
+      letter-spacing: -0.01em;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="checklist" data-width="1080" data-height="1920">
+    <!-- VN Vision 5.0s Checklist (5 items x 1.0s, ZERO VO, synced 1:1 to ting SFX at local 0.15..4.15) -->
+    <div id="ck-clip" class="clip ck-slot" data-start="0" data-duration="5" data-track-index="1">
+      <div class="ck-wrap" id="ck-inner">
+        <div class="ck-head" id="ck-head-el">TRƯỚC KHI ĐI</div>
+        <div class="ck-list">
+          <div class="ck-item" id="ck-i1">
+            <span class="ck-box">✓</span>
+            <span class="ck-label">Mũ bảo hiểm</span>
+          </div>
+          <div class="ck-item" id="ck-i2">
+            <span class="ck-box">✓</span>
+            <span class="ck-label">Bản đồ offline</span>
+          </div>
+          <div class="ck-item" id="ck-i3">
+            <span class="ck-box">✓</span>
+            <span class="ck-label">Áo mưa</span>
+          </div>
+          <div class="ck-item" id="ck-i4">
+            <span class="ck-box">✓</span>
+            <span class="ck-label">Bằng lái + giấy tờ xe</span>
+          </div>
+          <div class="ck-item" id="ck-i5" data-layout-ignore>
+            <span class="ck-box">✓</span>
+            <span class="ck-label">Lưu Zalo Sen's</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#ck-head-el', { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: 0.14, ease: 'power3.out' }, 0.04);
+
+    // Synced 1:1 with sfx-ting.mp3 timestamps (local 0.15, 1.15, 2.15, 3.15, 4.15)
+    const TINGS = [0.15, 1.15, 2.15, 3.15, 4.15];
+    TINGS.forEach((at, idx) => {
+      tl.fromTo(
+        `#ck-i${idx + 1}`,
+        { opacity: 0, x: -24, scale: 0.92 },
+        { opacity: 1, x: 0, scale: 1, duration: 0.14, ease: 'back.out(1.6)' },
+        at,
+      );
+    });
+
+    tl.to('#ck-inner', { opacity: 0, y: -10, duration: 0.06, ease: 'power2.in' }, 4.94);
+
+    window.__timelines['checklist'] = tl;
+  </script>
+</template>

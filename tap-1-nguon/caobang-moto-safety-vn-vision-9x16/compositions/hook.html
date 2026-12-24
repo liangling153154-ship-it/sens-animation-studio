@@ -1,0 +1,112 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+      pointer-events: none;
+    }
+
+    .hk-stage-a {
+      position: absolute;
+      top: 356px;
+      left: 120px;
+      width: 766px;
+    }
+
+    .hk-stuck-card {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 20px 32px;
+      border-radius: 22px;
+      background: rgba(9, 13, 22, 0.94);
+      border-left: 12px solid #dc2626;
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+      border-right: 2px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .hk-tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 18px;
+      border-radius: 10px;
+      background: #b91c1c;
+      color: #ffffff;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+    }
+
+    .hk-stuck-word {
+      font-size: 106px;
+      font-weight: 800;
+      line-height: 1.02;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hk-stage-b {
+      position: absolute;
+      top: 356px;
+      left: 120px;
+      width: 766px;
+    }
+
+    .hk-main-card {
+      padding: 24px 30px;
+      border-radius: 22px;
+      background: rgba(9, 13, 22, 0.94);
+      border-left: 12px solid #f59e0b;
+      border-top: 2px solid rgba(255, 255, 255, 0.16);
+      border-right: 2px solid rgba(255, 255, 255, 0.16);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+
+    .hk-main-text {
+      font-size: 68px;
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      color: #ffffff;
+    }
+
+    .hk-accent {
+      color: #fde047;
+    }
+  </style>
+
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <!-- Mở đầu 4.85s: 0.00..1.55s KẸT RỒI., 1.55..4.85s Xe không nổ? Đừng như anh Nam. -->
+    <div id="hk-clip-a" class="clip hk-stage-a" data-start="0" data-duration="1.53" data-track-index="1">
+      <div class="hk-stuck-card" id="hk-stuck-inner">
+        <span class="hk-tag">CAO BẰNG · 6 GIỜ TỐI</span>
+        <div class="hk-stuck-word">KẸT RỒI.</div>
+      </div>
+    </div>
+
+    <div id="hk-clip-b" class="clip hk-stage-b" data-start="1.55" data-duration="3.3" data-track-index="1">
+      <div class="hk-main-card" id="hk-main-inner">
+        <div class="hk-main-text">Xe không nổ?<br /><span class="hk-accent">Đừng như anh Nam.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#hk-stuck-inner', { opacity: 1, scale: 1.08 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'power3.out' }, 0);
+    tl.to('#hk-stuck-inner', { opacity: 0, y: -14, duration: 0.12, ease: 'power2.in' }, 1.4);
+
+    tl.fromTo('#hk-main-inner', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.18, ease: 'power4.out' }, 1.55);
+    tl.to('#hk-main-inner', { opacity: 0, y: -12, duration: 0.14, ease: 'power2.in' }, 4.69);
+
+    window.__timelines['hook'] = tl;
+  </script>
+</template>

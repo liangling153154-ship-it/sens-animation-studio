@@ -1,0 +1,54 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#cfd6d8}</style>
+<script type="importmap">{"imports":{"three":"/tap-3-mat-than/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+// Chụp chị Linh trên nền trơn để soát hình dáng (không dùng trong phim).
+import * as THREE from 'three';
+import * as S10 from '/thu-vien-cao-bang/src/scenes/10-doc-mat-than.mjs';
+import { taoPhanChieu, ganPhanChieu } from '/tap-3-mat-than/src/nhan-vat.mjs';
+import { taoChiLinh } from '/tap-3-mat-than/src/chi-linh.mjs';
+import { taoNamMoi } from '/tap-3-mat-than/src/nam-moi.mjs';
+import { napPhong } from '/tap-3-mat-than/src/dong-ho.mjs';
+await napPhong();
+const L = S10.meta.lightingSun, r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = L.exposure; r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap;
+const scene = new THREE.Scene(); scene.background = new THREE.Color(0xcfd6d8);
+const sun = new THREE.DirectionalLight(L.sunColor, L.sunIntensity), fill = new THREE.DirectionalLight(L.fillColor, L.fillIntensity);
+sun.position.set(2.2, 4.2, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.02;
+Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.4, bottom: -1.2, near: 0.5, far: 12 }); fill.position.set(-4, 3, -2);
+const san = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0xb9c0bd, roughness: 1 })); san.rotation.x = -Math.PI / 2; san.receiveShadow = true;
+scene.add(sun, sun.target, fill, new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemiIntensity), san);
+const env = taoPhanChieu(THREE, r), m = taoChiLinh(THREE), nam = taoNamMoi(THREE); scene.add(m.group, nam.group); for (const a of [m, nam]) ganPhanChieu(a.group, env);
+const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50), phang = () => 0;
+function chup(w, h, { goc = 0, cao = 1.0, nhin = 0.92, xa = 5.0, fov = 24, mat = false, tam = null, coNam = false, dang = () => m.don() }) {
+  m.dat(phang, coNam ? 0.42 : 0, 0, coNam ? -0.12 : 0); dang(); nam.group.visible = coNam;
+  if (coNam) { nam.dat(phang, -0.42, 0, 0.12); nam.mu(false); nam.dung({ expression: 'happy' }); }
+  const t = new THREE.Vector3(0, nhin, 0), a = (goc * Math.PI) / 180;
+  if (mat) t.copy(m.tamMat()); if (tam) t.set(...tam);
+  cam.fov = fov; cam.aspect = w / h; cam.position.set(t.x + Math.sin(a) * xa, mat || tam ? t.y + cao : cao, t.z + Math.cos(a) * xa); cam.lookAt(t); cam.updateProjectionMatrix();
+  r.setSize(w, h); r.render(scene, cam); return r.domElement;
+}
+const bc = (expression, o = {}) => () => m.don({ expression, ...o }), MAT = { mat: true, cao: 0.03, xa: 1.65 };
+const TAM = {
+  than: [5, 768, [{}, { goc: 35 }, { goc: 90 }, { goc: 180 }, { goc: -30, dang: () => m.dung() }]],
+  mat: [4, 480, [{ ...MAT }, { ...MAT, goc: 30, dang: bc('cuoi') }, { ...MAT, goc: 90 }, { ...MAT, goc: 160, cao: 0.15 }, { ...MAT, goc: -18, dang: bc('noi') }, { ...MAT, goc: 14, dang: bc('ngac') }, { ...MAT, goc: -14, dang: bc('lo') }, { ...MAT, goc: 12, dang: bc('cuoiTit') }]],
+  can: [3, 640, [{ mat: true, cao: 0.0, xa: 1.25, goc: 22, dang: bc('mim') }, { tam: [0, 1.22, 0], cao: 0.06, xa: 1.3, goc: 8 }, { tam: [0, 0.08, 0.03], cao: 0.3, xa: 1.1, goc: 40 }]],
+  dang: [5, 700, [{ goc: 12, dang: () => m.chao() }, { goc: 15, dang: () => m.moi() }, { goc: -30, dang: () => m.goi() }, { goc: 35, dang: () => m.di(0.3, { expression: 'mim' }) }, { goc: 0, xa: 6.2, coNam: true, dang: () => m.don({ expression: 'cuoi' }) }]],
+};
+window.dsTam = Object.keys(TAM);
+window.tam = (ten) => {
+  const [cot, H, ds] = TAM[ten], W = Math.floor(1920 / cot), c = document.createElement('canvas'); c.width = W * cot; c.height = H * Math.ceil(ds.length / cot); const x = c.getContext('2d');
+  ds.forEach((o, i) => x.drawImage(chup(W, H, o), (i % cot) * W, Math.floor(i / cot) * H)); return c.toDataURL('image/jpeg', 0.93);
+};
+/** Ảnh gửi duyệt. */
+window.duyet = () => {
+  const W = 480, H1 = 800, H2 = 480, c = document.createElement('canvas'); c.width = W * 4; c.height = H1 + H2 * 2; const x = c.getContext('2d');
+  const nhan = (chu, X, Y, mau = '#0d1420') => { x.font = "800 32px 'Be Vietnam Pro'"; const w = x.measureText(chu).width + 40; x.fillStyle = mau; x.beginPath(); x.roundRect(X, Y, w, 56, 12); x.fill(); x.fillStyle = '#fff'; x.textBaseline = 'middle'; x.fillText(chu, X + 20, Y + 30); };
+  [[{ goc: 14 }, 'Đón khách'], [{ goc: 12, dang: () => m.chao() }, 'Vẫy chào'], [{ goc: -26, dang: () => m.goi() }, 'Nghe máy'], [{ goc: 0, xa: 6.4, nhin: 1.0, coNam: true, dang: () => m.don({ expression: 'cuoi' }) }, 'Cạnh Nam']].forEach(([o, ten], i) => { x.drawImage(chup(W, H1, { nhin: 1.0, cao: 1.08, xa: 5.5, ...o }), i * W, 0); nhan(ten, i * W + 16, 16, '#24406b'); });
+  [['Mỉm cười', 'mim', 18], ['Cười tươi', 'cuoi', -18], ['Đang nói', 'noi', 14], ['Lắng nghe', 'lang', -24], ['Lo cho khách', 'lo', 14], ['Ngạc nhiên', 'ngac', -14], ['Cười tít', 'cuoiTit', 14], ['Nhìn nghiêng', 'mim', 78]].forEach(([ten, e, goc], i) => { const X = (i % 4) * W, Y = H1 + Math.floor(i / 4) * H2; x.drawImage(chup(W, H2, { mat: true, cao: 0.04, xa: 1.75, goc, dang: bc(e) }), X, Y); nhan(ten, X + 16, Y + 16); });
+  x.fillStyle = '#fff'; for (const k of [1, 2, 3]) x.fillRect(W * k - 3, 0, 6, c.height); x.fillRect(0, H1 - 3, W * 4, 6); x.fillRect(0, H1 + H2 - 3, W * 4, 6);
+  return c.toDataURL('image/jpeg', 0.94);
+};
+window.ready = true;
+</script>

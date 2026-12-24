@@ -1,0 +1,214 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      color: #f8fafc;
+      pointer-events: none;
+    }
+
+    /* Thanh tiến độ 9 chặng + huy hiệu MẸO + tốc độ (y: 290..358, x: 120..886) */
+    .chr-slot {
+      position: absolute;
+      top: 290px;
+      left: 120px;
+      width: 766px;
+    }
+
+    .chr-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      opacity: 0;
+    }
+
+    .chr-bar {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 7px;
+      border-radius: 99px;
+      background: rgba(9, 13, 22, 0.78);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .chr-seg {
+      flex: 1;
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.22);
+    }
+
+    .chr-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .chr-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      height: 48px;
+      padding: 0 18px;
+      border-radius: 13px;
+      background: rgba(9, 13, 22, 0.9);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.42);
+    }
+
+    .chr-dot {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #f59e0b;
+      flex-shrink: 0;
+    }
+
+    #chr-label {
+      font-size: 29px;
+      font-weight: 800;
+      color: #f8fafc;
+      letter-spacing: 0.02em;
+      white-space: nowrap;
+    }
+
+    .chr-speed {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 48px;
+      min-width: 170px;
+      padding: 0 16px;
+      border-radius: 13px;
+      background: rgba(9, 13, 22, 0.88);
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      opacity: 0;
+    }
+
+    #tel-speed-val {
+      font-size: 29px;
+      font-weight: 800;
+      color: #f8fafc;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="telemetry" data-width="1080" data-height="1920">
+    <div id="tel-clip" class="clip chr-slot" data-start="0" data-duration="129.2" data-track-index="1">
+      <div class="chr-wrap" id="chr-inner">
+        <div class="chr-bar" data-layout-ignore>
+          <span class="chr-seg" id="chr-s1"></span>
+          <span class="chr-seg" id="chr-s2"></span>
+          <span class="chr-seg" id="chr-s3"></span>
+          <span class="chr-seg" id="chr-s4"></span>
+          <span class="chr-seg" id="chr-s5"></span>
+          <span class="chr-seg" id="chr-s6"></span>
+          <span class="chr-seg" id="chr-s7"></span>
+          <span class="chr-seg" id="chr-s8"></span>
+          <span class="chr-seg" id="chr-s9"></span>
+        </div>
+        <div class="chr-row">
+          <div class="chr-badge" id="chr-badge-box">
+            <span class="chr-dot" id="chr-dot-el" data-layout-ignore></span>
+            <span id="chr-label">MẸO 01/09 · TẮT KHÓA</span>
+          </div>
+          <div class="chr-speed" id="tel-pill-inner">
+            <span id="tel-speed-val">0 km/h</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const TOTAL_DUR = 129.2;
+    const TIPS = [
+      { num: 1, start: 4.85, cardEnd: 6.05, end: 15.85, badge: 'MẸO 01/09 · TẮT KHÓA', accent: '#F59E0B' },
+      { num: 2, start: 15.85, cardEnd: 17.05, end: 29.1, badge: 'MẸO 02/09 · XUỐNG DỐC', accent: '#EA580C' },
+      { num: 3, start: 29.1, cardEnd: 30.3, end: 39.1, badge: 'MẸO 03/09 · CUA KHUẤT', accent: '#06B6D4' },
+      { num: 4, start: 39.1, cardEnd: 40.0, end: 57.9, badge: 'MẸO 04/09 · ĐỘNG VẬT', accent: '#10B981' },
+      { num: 5, start: 57.9, cardEnd: 59.1, end: 68.0, badge: 'MẸO 05/09 · TRỜI MƯA', accent: '#3B82F6' },
+      { num: 6, start: 68.0, cardEnd: 69.2, end: 78.0, badge: 'MẸO 06/09 · ĐƯỜNG TẮT', accent: '#D97706' },
+      { num: 7, start: 78.0, cardEnd: 79.2, end: 88.45, badge: 'MẸO 07/09 · ĐỔ XĂNG', accent: '#EF4444' },
+      { num: 8, start: 88.45, cardEnd: 89.65, end: 102.45, badge: 'MẸO 08/09 · ĐI ĐÊM', accent: '#818CF8' },
+      { num: 9, start: 102.45, cardEnd: 103.65, end: 116.95, badge: 'MẸO 09/09 · LUẬT ĐƯỜNG', accent: '#2563EB' },
+    ];
+
+    const FALLBACK_SPEEDS = [
+      [17.05, 20.05, 50], [20.05, 23.3, 64], [23.6, 29.1, 25],
+      [30.3, 32.3, 42], [32.3, 35.8, 40], [36.1, 39.1, 30],
+      [40.0, 41.9, 24], [53.2, 55.0, 22],
+      [59.1, 61.1, 54], [61.1, 64.7, 45], [65.0, 68.0, 26],
+      [69.2, 71.2, 30], [71.2, 74.7, 16], [76.5, 78.0, 46],
+      [79.2, 81.2, 44], [81.2, 82.95, 12],
+      [89.65, 99.15, 34], [99.45, 100.95, 14],
+      [103.65, 107.65, 50], [107.65, 110.25, 44], [110.25, 112.95, 52],
+    ];
+
+    const tl = gsap.timeline({ paused: true });
+    const wrapEl = document.getElementById('chr-inner');
+    const dotEl = document.getElementById('chr-dot-el');
+    const badgeBoxEl = document.getElementById('chr-badge-box');
+    const labelEl = document.getElementById('chr-label');
+    const pillEl = document.getElementById('tel-pill-inner');
+    const speedEl = document.getElementById('tel-speed-val');
+    const segEls = [1, 2, 3, 4, 5, 6, 7, 8, 9].map((i) => document.getElementById(`chr-s${i}`));
+
+    const fallbackSpeed = (t) => {
+      for (let i = 0; i < FALLBACK_SPEEDS.length; i++) {
+        if (t >= FALLBACK_SPEEDS[i][0] && t < FALLBACK_SPEEDS[i][1]) return FALLBACK_SPEEDS[i][2];
+      }
+      return 0;
+    };
+
+    const syncChrome = () => {
+      const t = tl.time();
+      let active = null;
+      for (let i = 0; i < TIPS.length; i++) {
+        if (t >= TIPS[i].cardEnd && t < TIPS[i].end) {
+          active = TIPS[i];
+          break;
+        }
+      }
+
+      const ext = typeof window.__v2TelemetryAt === 'function' ? window.__v2TelemetryAt(t) : null;
+      const isRewind = Boolean(ext && ext.isRewind);
+
+      if (!active || isRewind) {
+        if (wrapEl) wrapEl.style.opacity = '0';
+        return;
+      }
+
+      if (wrapEl) wrapEl.style.opacity = '1';
+      if (labelEl) labelEl.textContent = active.badge;
+      if (dotEl) dotEl.style.background = active.accent;
+      if (badgeBoxEl) badgeBoxEl.style.borderColor = active.accent;
+
+      for (let i = 0; i < segEls.length; i++) {
+        const seg = segEls[i];
+        if (!seg) continue;
+        const n = i + 1;
+        if (n < active.num) seg.style.background = '#10b981';
+        else if (n === active.num) seg.style.background = active.accent;
+        else seg.style.background = 'rgba(255, 255, 255, 0.22)';
+      }
+
+      const spd = ext && typeof ext.speed === 'number' ? Math.max(0, Math.round(ext.speed)) : fallbackSpeed(t);
+      if (pillEl) pillEl.style.opacity = spd > 0 ? '1' : '0';
+      if (speedEl) speedEl.textContent = `${spd} km/h`;
+    };
+
+    const proxy = { p: 0 };
+    tl.to(proxy, { p: 1, duration: TOTAL_DUR, ease: 'none', onUpdate: syncChrome }, 0);
+    syncChrome();
+
+    window.__timelines['telemetry'] = tl;
+  </script>
+</template>

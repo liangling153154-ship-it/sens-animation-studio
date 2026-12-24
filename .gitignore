@@ -1,0 +1,39 @@
+# Chỉ đưa lên các thư mục hoạt hình three.js được liệt kê ở đây; mọi thứ khác trong Xưởng Video đều ở lại máy.
+/*
+!/.gitignore
+!/.gitattributes
+!/README.md
+!/tap-1-nguon/
+!/tap-3-mat-than/
+!/thu-vien-cao-bang/
+
+# Khóa và thông tin riêng
+.env
+.env.*
+!.env.example
+
+# Cài lại được hoặc dựng lại được
+node_modules/
+.venv/
+__pycache__/
+/tap-3-mat-than/ban-nhap/
+/tap-3-mat-than/ban-dang/
+/tap-3-mat-than/anh-kiem-tra/
+/tap-3-mat-than/giong/thu/
+/tap-3-mat-than/giong/puck/tho/
+/tap-3-mat-than/giong/puck/nghe-thu.mp3
+/tap-3-mat-than/giong/puck/cu-*.wav
+/tap-3-mat-than/giong/puck/hook/*-tho.wav
+
+# Ảnh chụp thật dùng để so dáng cảnh
+/thu-vien-cao-bang/anh-so-sanh/
+
+# Tập 1: bản thu gốc chưa cắt và hai tiếng trâu nháp chưa có giấy phép
+/tap-1-nguon/**/vivibe-raw.wav
+/tap-1-nguon/**/SFX-trau-*_nhap.mp3
+/tap-1-nguon/**/sfx-trau-gu-1.7s_nhap.mp3
+
+# Video
+*.mp4
+*.mov
+*.webm

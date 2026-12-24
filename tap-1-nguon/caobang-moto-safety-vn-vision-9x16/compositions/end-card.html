@@ -1,0 +1,87 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* E0: Nhắc lại động tác xoay núm Smart Key về OFF tại sân Sen's Homestay (0.00..2.18s) */
+    .end-k-slot { position: absolute; top: 344px; left: 120px; width: 766px; }
+    .end-k-card {
+      display: inline-flex; align-items: center; gap: 18px; padding: 16px 30px; border-radius: 22px;
+      background: rgba(9, 13, 22, 0.94); border: 2px solid rgba(255, 255, 255, 0.16); border-left: 12px solid #10b981;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+    .end-k-check {
+      width: 62px; height: 62px; border-radius: 16px; background: #047857; border: 3px solid #6ee7b7; color: #ffffff;
+      display: inline-flex; align-items: center; justify-content: center; font-size: 40px; font-weight: 800; flex-shrink: 0;
+    }
+    .end-k-text { font-size: 64px; font-weight: 800; color: #ffffff; line-height: 1.04; letter-spacing: -0.02em; }
+
+    /* E1+E2: Khối chữ đặt GỌN TRÊN KHOẢNG TRỜI PHÍA TRÊN MÁI NHÀ 3 TẦNG (y: 292..588, gọn thoáng, KHÔNG CHE NHÀ!) */
+    .end-sky-slot { position: absolute; top: 292px; left: 126px; width: 760px; }
+    .end-sky-stack { display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; }
+
+    .end-hero-box {
+      width: 100%; padding: 18px 24px; border-radius: 24px; background: rgba(9, 13, 22, 0.92);
+      border: 2px solid rgba(253, 230, 138, 0.48); box-shadow: 0 18px 44px rgba(0, 0, 0, 0.58);
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+    }
+    .end-headline { font-size: 56px; font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; color: #ffffff; white-space: nowrap; }
+    .end-headline-accent { color: #fde047; }
+    .end-brand { font-size: 40px; font-weight: 800; color: #fde68a; letter-spacing: 0.01em; }
+
+    .end-contact-pill {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: 16px; padding: 16px 24px;
+      border-radius: 20px; background: linear-gradient(135deg, #047857 0%, #0369a1 100%);
+      border: 4px solid #fde047; box-shadow: 0 16px 36px rgba(0, 0, 0, 0.56);
+    }
+    .end-contact-text {
+      font-size: 46px; font-weight: 800; color: #ffffff; letter-spacing: 0.01em;
+      font-variant-numeric: tabular-nums; white-space: nowrap;
+    }
+  </style>
+
+  <div id="root" data-composition-id="end-card" data-width="1080" data-height="1920">
+    <!-- E0: Xoay núm Smart Key về O tại sân nhà 3 tầng Sen's Homestay (0.00..2.18s local) -->
+    <div id="end-k-clip" class="clip end-k-slot" data-start="0" data-duration="2.18" data-track-index="1">
+      <div class="end-k-card" id="end-k-inner">
+        <span class="end-k-check">✓</span>
+        <span class="end-k-text">ĐÃ TẮT KHÓA.</span>
+      </div>
+    </div>
+
+    <!-- E1+E2: Giữ ổn định 5.05s (>= 4.0s), chữ gọn trên nền trời phía trên mái nhà 3 tầng Sen's Homestay -->
+    <div id="end-card-clip" class="clip end-sky-slot" data-start="2.2" data-duration="5.05" data-track-index="1" data-hold>
+      <div class="end-sky-stack" id="end-card-inner">
+        <div class="end-hero-box">
+          <div class="end-headline">ĐI VUI, <span class="end-headline-accent">VỀ AN TOÀN</span></div>
+          <div class="end-brand" id="end-brand-text">Sen's Homestay</div>
+        </div>
+
+        <div class="end-contact-pill">
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true" style="flex-shrink:0" data-layout-ignore>
+            <circle cx="21" cy="21" r="19" fill="#ffffff" />
+            <path d="M15.4 12.8c-.4-.9-.9-.9-1.4-.9h-1.1c-.5 0-1.2.2-1.7.8-.6.6-2.1 2.1-2.1 5.1s2.2 5.9 2.5 6.3c.3.4 4.2 6.7 10.4 9.1 5.1 2 6.2 1.6 7.4 1.5 1.1-.1 3.6-1.5 4.1-2.9.5-1.4.5-2.6.4-2.9-.1-.3-.6-.5-1.3-.8-.7-.3-3.6-1.8-4.2-2-.6-.2-1-.3-1.4.3-.4.7-1.6 2-2 2.4-.3.4-.7.5-1.3.1-.7-.3-2.7-1-5.1-3.2-1.9-1.7-3.2-3.7-3.5-4.4-.3-.7 0-1 .3-1.4.3-.3.7-.8 1-1.1.3-.3.4-.6.6-1.1.2-.4.1-.8 0-1.1-.2-.3-1.3-3.3-1.9-4.4z" fill="#047857" transform="scale(0.84) translate(4.5,4)" />
+          </svg>
+          <span class="end-contact-text" id="end-contact-label">Zalo / Gọi: 082 294 6888</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const hfVars = window.__hyperframes && typeof window.__hyperframes.getVariables === 'function' ? window.__hyperframes.getVariables() : {};
+    const brandName = (hfVars['brand-name'] || "Sen's Homestay").trim();
+    const contactLine = (hfVars['contact-line'] || 'Zalo / Gọi: 082 294 6888').trim();
+
+    const brandEl = document.getElementById('end-brand-text');
+    const contactEl = document.getElementById('end-contact-label');
+    if (brandEl) brandEl.textContent = brandName;
+    if (contactEl) contactEl.textContent = contactLine;
+
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo('#end-k-inner', { opacity: 0, y: 14, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 0.04);
+    tl.to('#end-k-inner', { opacity: 0, y: -10, duration: 0.1, ease: 'power2.in' }, 2.06);
+    tl.fromTo('#end-card-inner', { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.22, ease: 'power4.out' }, 2.2);
+    window.__timelines['end-card'] = tl;
+  </script>
+</template>

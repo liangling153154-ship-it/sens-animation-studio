@@ -1,0 +1,128 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      pointer-events: none;
+    }
+
+    .rw-slot {
+      position: absolute;
+      inset: 0;
+    }
+
+    .rw-overlay {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      background:
+        repeating-linear-gradient(
+          0deg,
+          rgba(255, 255, 255, 0.14) 0px,
+          rgba(255, 255, 255, 0.14) 3px,
+          rgba(0, 0, 0, 0.24) 3px,
+          rgba(0, 0, 0, 0.24) 9px
+        ),
+        linear-gradient(180deg, rgba(14, 165, 233, 0.24) 0%, rgba(15, 23, 42, 0.42) 50%, rgba(239, 68, 68, 0.24) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .rw-bar-top,
+    .rw-bar-bot {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 18px;
+      background: rgba(255, 255, 255, 0.48);
+    }
+
+    .rw-bar-top {
+      top: 520px;
+    }
+
+    .rw-bar-bot {
+      top: 1120px;
+    }
+
+    .rw-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 18px;
+      padding: 20px 44px;
+      border-radius: 20px;
+      background: rgba(9, 13, 22, 0.94);
+      border: 4px solid #38bdf8;
+      color: #ffffff;
+      font-size: 62px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.55);
+    }
+  </style>
+
+  <div id="root" data-composition-id="rewind-fx" data-width="1080" data-height="1920">
+    <div id="rw-clip" class="clip rw-slot" data-start="0" data-duration="129.2" data-track-index="1" data-layout-ignore>
+      <div class="rw-overlay" id="rw-inner" data-layout-ignore>
+        <div class="rw-bar-top" id="rw-bar-a"></div>
+        <div class="rw-pill">⏪ TUA LẠI</div>
+        <div class="rw-bar-bot" id="rw-bar-b"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const TOTAL_DUR = 129.2;
+    const REWINDS = [
+      [12.35, 12.65],
+      [23.3, 23.6],
+      [35.8, 36.1],
+      [49.5, 49.8],
+      [64.7, 65.0],
+      [74.7, 75.0],
+      [85.15, 85.45],
+      [99.15, 99.45],
+    ];
+
+    const tl = gsap.timeline({ paused: true });
+    const innerEl = document.getElementById('rw-inner');
+    const barA = document.getElementById('rw-bar-a');
+    const barB = document.getElementById('rw-bar-b');
+
+    const syncRewind = () => {
+      const t = tl.time();
+      let activeP = -1;
+      for (let i = 0; i < REWINDS.length; i++) {
+        const [a, b] = REWINDS[i];
+        if (t >= a && t < b) {
+          activeP = (t - a) / Math.max(0.001, b - a);
+          break;
+        }
+      }
+      if (activeP < 0 && typeof window.__v2TelemetryAt === 'function') {
+        const ext = window.__v2TelemetryAt(t);
+        if (ext && ext.isRewind) activeP = 0.5;
+      }
+
+      if (!innerEl) return;
+      if (activeP >= 0) {
+        const env = activeP < 0.15 ? activeP / 0.15 : activeP > 0.85 ? (1 - activeP) / 0.15 : 1;
+        innerEl.style.opacity = String(Math.max(0, Math.min(1, env * 0.96)));
+        if (barA) barA.style.top = `${Math.round(360 + activeP * 540)}px`;
+        if (barB) barB.style.top = `${Math.round(1280 - activeP * 480)}px`;
+      } else {
+        innerEl.style.opacity = '0';
+      }
+    };
+
+    const proxy = { p: 0 };
+    tl.to(proxy, { p: 1, duration: TOTAL_DUR, ease: 'none', onUpdate: syncRewind }, 0);
+    syncRewind();
+
+    window.__timelines['rewind-fx'] = tl;
+  </script>
+</template>

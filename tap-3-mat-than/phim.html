@@ -1,0 +1,14 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#000}</style>
+<script type="importmap">{"imports":{"three":"/tap-3-mat-than/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import { taoPhim } from '/tap-3-mat-than/src/phim.mjs';
+const q = new URLSearchParams(location.search), W = +(q.get('w') ?? 720);
+const p = await taoPhim({ W, H: Math.round((W * 16) / 9), namMoi: q.get('nam') !== 'cu', ngo: q.get('nam') !== 'dep', hookMoi: q.get('hook') === 'moi', nuiMoi: q.has('nui') ? q.get('nui') === 'moi' : undefined });
+await p.napHome(+(q.get('home') ?? (q.get('nam') === 'cu' ? 75 : 105)));
+window.khung = (t, chat = 0.92, sach = false) => p.ve(t, sach).toDataURL('image/jpeg', chat);
+window.vung = (t) => { p.ve(t); return p.vungTranh(); };
+window.phim = p;
+window.ready = true;
+</script>

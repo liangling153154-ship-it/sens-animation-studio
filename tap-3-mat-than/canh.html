@@ -1,0 +1,141 @@
+<!doctype html>
+<meta charset="utf-8" />
+<style>html,body{margin:0;background:#000}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"/tap-3-mat-than/node_modules/three/build/three.module.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import * as S10 from '/thu-vien-cao-bang/src/scenes/10-doc-mat-than.mjs';
+import * as S02b from '/thu-vien-cao-bang/src/scenes/02b-mat-than-nui-ho-can.mjs';
+import { buildParkedBike } from '/thu-vien-cao-bang/src/props/xe-may.mjs';
+import { CAMS } from '/tap-3-mat-than/goc-may.mjs';
+
+const W = 1080, H = 1920;
+const renderer = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true });
+renderer.setSize(W, H);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFShadowMap;
+document.body.append(renderer.domElement);
+
+const scene = new THREE.Scene();
+const s10 = S10.buildScene(THREE);
+const s02 = S02b.buildScene(THREE, { clipAtSeam: true });
+s02.position.z = S02b.OFFSET_Z;
+scene.add(s10, s02);
+
+// Vòm trời màu đỉnh, không texture
+const skyGeo = new THREE.SphereGeometry(500, 24, 24);
+skyGeo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(skyGeo.attributes.position.count * 3), 3));
+const sky = new THREE.Mesh(skyGeo, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, fog: false, depthWrite: false }));
+scene.add(sky);
+const sun = new THREE.DirectionalLight(), fill = new THREE.DirectionalLight(), hemi = new THREE.HemisphereLight();
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.bias = -0.0006;
+sun.shadow.normalBias = 0.05;
+sun.shadow.radius = 4;
+scene.add(sun, sun.target, fill, hemi);
+
+function light(L, focus) {
+  const p = skyGeo.attributes.position, c = skyGeo.attributes.color;
+  const top = new THREE.Color(L.skyTop), hor = new THREE.Color(L.skyHorizon), bot = new THREE.Color(L.skyBottom), t = new THREE.Color();
+  for (let i = 0; i < p.count; i++) {
+    const h = p.getY(i) / 500;
+    if (h > 0) t.copy(hor).lerp(top, Math.min(1, h * 1.7) ** 0.8); else t.copy(hor).lerp(bot, Math.min(1, -h * 6));
+    c.setXYZ(i, t.r, t.g, t.b);
+  }
+  c.needsUpdate = true;
+  scene.fog = new THREE.Fog(L.fogColor, L.fogNear, L.fogFar);
+  sun.color.set(L.sunColor); sun.intensity = L.sunIntensity;
+  sun.target.position.copy(focus);
+  sun.position.copy(focus).add(new THREE.Vector3(...L.sunPos));
+  const e = L.shadowExtent ?? 46;
+  Object.assign(sun.shadow.camera, { left: -e, right: e, top: e, bottom: -e, near: 1, far: 220 });
+  sun.shadow.camera.updateProjectionMatrix();
+  fill.color.set(L.fillColor); fill.intensity = L.fillIntensity; fill.position.set(...L.fillPos);
+  hemi.color.set(L.hemiSky); hemi.groundColor.set(L.hemiGround); hemi.intensity = L.hemiIntensity;
+  renderer.toneMappingExposure = L.exposure;
+}
+
+// Xe trắng đứng thế tạm, chỉ để kiểm tra bố cục. Không thuộc cảnh.
+const stand = buildParkedBike(THREE, { body: 0xf2f3f1, style: 'scooter', lean: 0, name: 'THE_TAM_xe_Nam' });
+scene.add(stand);
+const gy = s10.userData.groundY;
+
+const camera = new THREE.PerspectiveCamera(50, W / H, 0.1, 900);
+window.shot = (name) => {
+  const c = CAMS[name];
+  camera.fov = c.fov; camera.position.set(...c.pos); camera.lookAt(...c.target); camera.updateProjectionMatrix();
+  sky.position.copy(camera.position);
+  const f = new THREE.Vector3(...c.target);
+  light(c.sun ? (c.scene === '02b' ? S02b.meta.lighting : S10.meta.lightingSun) : S10.meta.lighting, f);
+  stand.visible = !!c.bike;
+  if (c.bike) {
+    const [x, , z] = c.bike.at;
+    stand.position.set(x, gy(x, z) + (c.bike.lift ?? 0), z);
+    stand.rotation.set(c.bike.pitch ?? 0, c.bike.yaw, c.bike.roll ?? 0, 'YXZ');
+  }
+  renderer.render(scene, camera);
+  return renderer.domElement.toDataURL('image/jpeg', 0.92);
+};
+
+window.audit = () => {
+  scene.updateMatrixWorld(true);
+  const tri = (root) => {
+    let t = 0, meshes = 0, tex = 0, nan = 0; const by = {};
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      meshes++;
+      const g = o.geometry, n = ((g.index ? g.index.count : g.attributes.position.count) / 3) * (o.isInstancedMesh ? o.count : 1);
+      t += n;
+      let a = o; while (a.parent && a.parent !== root) a = a.parent;
+      by[a.name] = (by[a.name] || 0) + n;
+      for (const v of Object.values(o.material)) if (v && v.isTexture) tex++;
+      for (const v of g.attributes.position.array) if (!Number.isFinite(v)) { nan++; break; }
+    });
+    return { tris: t, meshes, textures: tex, nan, by };
+  };
+  const hash = (root) => {
+    let h = 2166136261;
+    root.traverse((o) => {
+      if (!o.isMesh) return;
+      const f = new Uint32Array(o.geometry.attributes.position.array.slice().buffer);
+      for (const v of f) h = Math.imul(h ^ v, 16777619);
+      if (o.isInstancedMesh) for (const v of new Uint32Array(o.instanceMatrix.array.slice().buffer)) h = Math.imul(h ^ v, 16777619);
+    });
+    return (h >>> 0).toString(16);
+  };
+  const objs = [];
+  scene.traverse((o) => { if (o.isMesh && o !== sky && !o.isInstancedMesh && !stand.getObjectById(o.id)) objs.push(o); });
+  const rc = new THREE.Raycaster();
+  const mats = new Set(objs.map((o) => o.material)); const sides = [...mats].map((m) => [m, m.side]);
+  for (const m of mats) m.side = THREE.DoubleSide;
+  const cast = (o, d, far) => { rc.set(o, d.clone().normalize()); rc.near = 0; rc.far = far; return rc.intersectObjects(objs, false)[0]; };
+  const cams = {};
+  const eye = new THREE.Vector3(0.2, 9.75, -21 + S02b.OFFSET_Z);
+  for (const [n, c] of Object.entries(CAMS)) {
+    const o = new THREE.Vector3(...c.pos);
+    let near = 9;
+    for (let i = 0; i < 60; i++) {
+      const y = 1 - (2 * (i + 0.5)) / 60, r = Math.sqrt(1 - y * y), a = i * 2.39996;
+      const h = cast(o, new THREE.Vector3(Math.cos(a) * r, y, Math.sin(a) * r), 9);
+      if (h) near = Math.min(near, h.distance);
+    }
+    const g = gy(o.x, o.z);
+    const d = eye.clone().sub(o), dist = d.length();
+    const h = cast(o, d, 400);
+    const v = eye.clone(); camera.fov = c.fov; camera.position.copy(o); camera.lookAt(...c.target); camera.updateProjectionMatrix(); camera.updateMatrixWorld(true); v.project(camera);
+    const inFrame = Math.abs(v.x) < 1 && Math.abs(v.y) < 1 && v.z < 1;
+    cams[n] = { khoangCachVatGanNhat: +near.toFixed(2), caoHonDat: g > -50 ? +(o.y - g).toFixed(2) : null, loThungTrongKhung: inFrame, px: inFrame ? [Math.round((v.x + 1) * W / 2), Math.round((1 - v.y) * H / 2)] : null, nhinXuyenLo: !h, chan: h ? `${h.object.name}@${h.distance.toFixed(1)}/${dist.toFixed(1)}` : null };
+  }
+  sides.forEach(([m, s]) => (m.side = s));
+  // mép ghép
+  let seam = 0;
+  for (let x = -60; x < 54; x += 0.37) seam = Math.max(seam, Math.abs(gy(x, -8) - s02.userData.groundY(x, 30)));
+  // đá rời, xe đỗ so với mặt đất
+  const slip = s10.getObjectByName('SlipSpot_anchor').position.toArray().map((v) => +v.toFixed(2));
+  const same = hash(s10) === hash(S10.buildScene(THREE)) && hash(s02) === hash(S02b.buildScene(THREE, { clipAtSeam: true }));
+  return { canh10: tri(s10), canh02b: tri(s02), cams, lechMepGhep: +seam.toFixed(4), slip, dungLaiGiongHet: same };
+};
+window.ready = true;
+</script>

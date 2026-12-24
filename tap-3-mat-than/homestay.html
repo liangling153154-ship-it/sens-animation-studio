@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8" />
+<!-- Dựng lại đúng cảnh kết Sen's Homestay của tập 1 bằng chính mã nguồn tập 1 (chỉ lấy hình, không lấy chữ). -->
+<base href="/tap-1-nguon/caobang-moto-safety-vn-vision-9x16/" />
+<style>html,body{margin:0;background:#000}</style>
+<canvas id="v2-canvas" width="1080" height="1920"></canvas>
+<script type="module">
+await import('/tap-1-nguon/caobang-moto-safety-vn-vision-9x16/assets/v2-driver.js');
+await window.__hf.buildReady['cb-v2-3d'];
+const THREE3 = await import('/tap-1-nguon/caobang-moto-safety-vn-vision-9x16/assets/vendor/three.module.min.js');
+// thay Nam tập 1 bằng Nam mới: đứng đúng chỗ cũ, vẫy tay, mũ để trên yên xe
+const { taoNamMoi } = await import('/tap-3-mat-than/src/nam-moi.mjs');
+const cu = window.__v2Nam, moi = taoNamMoi(THREE3), cho = new THREE3.Group(), mu = moi.muRoi();
+cho.add(moi.group); cu.root.parent.add(cho); mu.position.set(-0.3, 0.925, 0); window.__v2Bike.root.add(mu); moi.mu(false);
+cu.setState = ({ t = 0, standingPos: [x, , z], standingYaw = 0, groundY = 0 }) => {
+  cu.root.visible = false;
+  const rx = cu.root.parent.rotation.x, c = Math.cos(-rx), s = Math.sin(-rx);
+  cho.position.set(x, groundY * c - z * s, groundY * s + z * c); cho.rotation.set(-rx, 0, 0);
+  moi.dat(() => 0, 0, 0, Math.PI / 2 + standingYaw);
+  moi.dung({ t, expression: 'happy', headYaw: 0.05, hands: { right: [0.14, 1.6 + Math.cos(t * 7.2) * 0.02, 0.4 + Math.sin(t * 7.2) * 0.075] }, elbows: { right: [-0.22, -0.82, 0.55] } });
+};
+const cv = document.getElementById('v2-canvas');
+window.khung = (t, w, h) => {
+  window.__v2RenderAt(t);
+  const c = document.createElement('canvas');
+  c.width = w; c.height = h;
+  c.getContext('2d').drawImage(cv, 0, 0, w, h);
+  return c.toDataURL('image/jpeg', 0.93);
+};
+window.ready = true;
+</script>

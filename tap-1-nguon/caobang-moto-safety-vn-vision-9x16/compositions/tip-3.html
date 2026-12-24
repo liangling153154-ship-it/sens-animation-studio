@@ -1,0 +1,147 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; font-family: 'Be Vietnam Pro', sans-serif; color: #f8fafc; pointer-events: none; }
+
+    /* Thẻ chương toàn màn hình 1.2s — MẸO 03 · CUA KHUẤT (Cyan #06B6D4) */
+    .cc-slot { position: absolute; inset: 0; }
+    .cc-screen {
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(6, 182, 212, 0.38) 0%, rgba(14, 116, 144, 0.18) 44%, rgba(8, 23, 29, 0.98) 82%),
+        linear-gradient(170deg, #092730 0%, #08171d 55%, #072029 100%);
+    }
+    .cc-karst { position: absolute; left: 0; right: 0; bottom: 0; width: 1080px; height: 520px; opacity: 0.18; }
+    .cc-top-rule { position: absolute; top: 294px; left: 320px; width: 440px; height: 6px; border-radius: 99px; background: linear-gradient(90deg, transparent, #06b6d4, transparent); }
+    .cc-tag { position: absolute; top: 322px; left: 360px; width: 360px; display: flex; justify-content: center; }
+    .cc-tag-pill {
+      padding: 8px 28px; border-radius: 99px; background: rgba(8, 23, 29, 0.84);
+      border: 3px solid #22d3ee; color: #a5f3fc; font-size: 32px; font-weight: 800; letter-spacing: 0.12em;
+    }
+    .cc-num {
+      position: absolute; top: 392px; left: 340px; width: 400px; text-align: center;
+      font-size: 236px; font-weight: 800; line-height: 0.94; color: #ffffff;
+      text-shadow: 0 18px 54px rgba(6, 182, 212, 0.58);
+    }
+    .cc-title-wrap {
+      position: absolute; top: 642px; left: 192px; width: 696px;
+      display: flex; flex-direction: column; align-items: center; gap: 18px; text-align: center;
+    }
+    .cc-title { font-size: 94px; font-weight: 800; line-height: 1.02; letter-spacing: -0.02em; color: #ffffff; }
+    .cc-bar { width: 180px; height: 10px; border-radius: 99px; background: #06b6d4; }
+    .cc-icon-box {
+      position: absolute; top: 828px; left: 420px; width: 240px; height: 240px; border-radius: 56px;
+      background: rgba(6, 182, 212, 0.18); border: 4px solid #22d3ee;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 22px 54px rgba(6, 182, 212, 0.28);
+    }
+    .cc-dots { position: absolute; top: 1116px; left: 330px; width: 420px; display: flex; justify-content: center; gap: 14px; }
+    .cc-dot { width: 32px; height: 10px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); }
+    .cc-dot.done { background: #10b981; }
+    .cc-dot.on { background: #06b6d4; box-shadow: 0 0 14px rgba(6, 182, 212, 0.75); }
+
+    /* Enlarged +40% WHY text beside X (strictly <= 2 lines) */
+    .t3-wrong-slot { position: absolute; top: 374px; left: 120px; width: 766px; }
+    .t3-wrong-row { display: flex; align-items: center; gap: 14px; }
+    .t3-x-badge {
+      width: 92px; height: 92px; border-radius: 22px; background: #dc2626; border: 4px solid #fecaca;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      box-shadow: 0 16px 36px rgba(185, 28, 28, 0.55);
+    }
+    .t3-why-pill {
+      flex: 1; padding: 14px 20px; border-radius: 20px; background: rgba(9, 13, 22, 0.95);
+      border: 2px solid rgba(252, 165, 165, 0.48); border-left: 8px solid #dc2626;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); opacity: 0;
+    }
+    .t3-why-text { font-size: 50px; font-weight: 800; line-height: 1.12; letter-spacing: -0.015em; color: #ffffff; }
+
+    .t3-right-slot { position: absolute; top: 374px; left: 120px; width: 766px; }
+    .t3-kw-card {
+      width: 100%; padding: 20px 24px; border-radius: 22px; background: rgba(9, 13, 22, 0.94);
+      border: 2px solid rgba(255, 255, 255, 0.16); border-left: 12px solid #06b6d4;
+      display: flex; align-items: center; gap: 20px; box-shadow: 0 18px 42px rgba(0, 0, 0, 0.55);
+    }
+    .t3-ok-icon {
+      width: 72px; height: 72px; border-radius: 18px; background: #047857; border: 3px solid #6ee7b7;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+    }
+    .t3-kw-text { font-size: 66px; font-weight: 800; line-height: 1.06; letter-spacing: -0.02em; color: #ffffff; }
+    .t3-kw-accent { color: #67e8f9; }
+  </style>
+
+  <div id="root" data-composition-id="tip-3" data-width="1080" data-height="1920">
+    <div id="t3-card-clip" class="clip cc-slot" data-start="0" data-duration="1.2" data-track-index="1">
+      <div class="cc-screen" id="t3-card-inner">
+        <svg class="cc-karst" viewBox="0 0 1080 520" fill="none" data-layout-ignore>
+          <path d="M0 520L120 180L290 360L470 150L660 390L850 170L1080 350V520H0Z" fill="#06b6d4" />
+          <path d="M0 520L240 290L460 440L720 260L1080 450V520H0Z" fill="#08171d" opacity="0.68" />
+        </svg>
+        <div class="cc-top-rule" data-layout-ignore></div>
+        <div class="cc-tag"><span class="cc-tag-pill">MẸO 03</span></div>
+        <div class="cc-num" id="t3-card-num">3</div>
+        <div class="cc-title-wrap" id="t3-card-title">
+          <div class="cc-title">CUA KHUẤT</div>
+          <div class="cc-bar" data-layout-ignore></div>
+        </div>
+        <div class="cc-icon-box" id="t3-card-icon" data-layout-ignore>
+          <svg width="152" height="152" viewBox="0 0 152 152" fill="none" aria-hidden="true">
+            <path d="M38 126C38 84 62 78 82 64C98 52 96 34 74 28" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+            <path d="M98 48C108 56 112 72 106 86" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" />
+            <path d="M114 34C130 48 134 74 124 98" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" opacity="0.72" />
+            <circle cx="72" cy="28" r="10" fill="#22d3ee" />
+          </svg>
+        </div>
+        <div class="cc-dots" data-layout-ignore>
+          <span class="cc-dot done"></span><span class="cc-dot done"></span><span class="cc-dot on"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+          <span class="cc-dot"></span><span class="cc-dot"></span><span class="cc-dot"></span>
+        </div>
+      </div>
+    </div>
+
+    <div id="t3-wrong-clip" class="clip t3-wrong-slot" data-start="1.25" data-duration="5.45" data-track-index="2">
+      <div class="t3-wrong-row">
+        <div class="t3-x-badge" id="t3-x-inner" data-layout-ignore>
+          <svg width="50" height="50" viewBox="0 0 74 74" fill="none" aria-hidden="true">
+            <path d="M16 16L58 58M58 16L16 58" stroke="#ffffff" stroke-width="14" stroke-linecap="round" />
+          </svg>
+        </div>
+        <div class="t3-why-pill" id="t3-why-inner">
+          <div class="t3-why-text">Xe tải không thấy bạn<br />sau khúc cua.</div>
+        </div>
+      </div>
+    </div>
+
+    <div id="t3-right-clip" class="clip t3-right-slot" data-start="7" data-duration="3" data-track-index="1">
+      <div class="t3-kw-card" id="t3-right-inner">
+        <div class="t3-ok-icon" data-layout-ignore>
+          <svg width="42" height="42" viewBox="0 0 42 42" fill="none" aria-hidden="true">
+            <path d="M9 22L17.5 30.5L33.5 13.5" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </div>
+        <div class="t3-kw-text">Cua khuất?<br /><span class="t3-kw-accent">Bấm còi trước.</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo('#t3-card-num', { scale: 1.12, opacity: 1 }, { scale: 1, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t3-card-title', { y: 14, opacity: 1 }, { y: 0, opacity: 1, duration: 0.16, ease: 'power4.out' }, 0);
+    tl.fromTo('#t3-card-icon', { scale: 0.88, opacity: 0.9 }, { scale: 1, opacity: 1, duration: 0.2, ease: 'back.out(1.6)' }, 0);
+    tl.to('#t3-card-inner', { opacity: 0, duration: 0.08, ease: 'power2.in' }, 1.12);
+
+    tl.fromTo('#t3-x-inner', { opacity: 0, scale: 1.35 }, { opacity: 1, scale: 1, duration: 0.16, ease: 'back.out(1.7)' }, 1.25);
+    tl.fromTo('#t3-x-inner', { scale: 1.18 }, { scale: 1, duration: 0.22, ease: 'power3.out', immediateRender: false }, 3.2);
+    tl.to('#t3-x-inner', { opacity: 0, scale: 0.85, duration: 0.08, ease: 'power2.in' }, 6.6);
+
+    tl.fromTo('#t3-why-inner', { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.16, ease: 'power4.out' }, 4.2);
+    tl.to('#t3-why-inner', { opacity: 0, y: -8, duration: 0.08, ease: 'power2.in' }, 6.6);
+
+    tl.fromTo('#t3-right-inner', { opacity: 0, y: 18, scale: 0.95 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: 'power4.out' }, 7.0);
+    tl.to('#t3-right-inner', { opacity: 0, y: -10, duration: 0.12, ease: 'power2.in' }, 9.86);
+
+    window.__timelines['tip-3'] = tl;
+  </script>
+</template>

@@ -1,0 +1,2034 @@
+{
+  "version": "vn-vision-v1-nhap-trau-gu",
+  "status": "locked",
+  "language": "vi-VN",
+  "voice": "Vivibe (owner-supplied WAV)",
+  "project": "Mẹo Đi Xe Máy Cao Bằng — Honda Vision 110",
+  "brand": "Sen's Homestay",
+  "contactDisplay": "Zalo / Gọi: 082 294 6888",
+  "contactPhone": "082 294 6888",
+  "vehicle": "Honda Vision 110 (Pearl White, Smart Key, CVT)",
+  "rider": "Anh Nam",
+  "homestayModel": "3-story Sen's Homestay townhouse",
+  "format": {
+    "id": "9x16",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "keywordMinPx": 96,
+    "whySubtitleScaleBoost": 1.4,
+    "whyMaxLines": 2,
+    "liteWidth": 720,
+    "liteHeight": 1280,
+    "liteMaxMb": 20,
+    "layoutBands": {
+      "progressBarTopPx": 120,
+      "topBadgeTopPx": 144,
+      "keywordTopThirdPx": [
+        196,
+        614
+      ],
+      "actionMiddleThirdPx": [
+        640,
+        1280
+      ],
+      "clearBottomPx": 288,
+      "clearRightPx": 108
+    },
+    "safeMarginPx": {
+      "top": 120,
+      "right": 108,
+      "bottom": 288,
+      "left": 72
+    }
+  },
+  "fps": 30,
+  "targetDurationRange": [
+    120,
+    130
+  ],
+  "totalDuration": 129.2,
+  "minShotDuration": 0.9,
+  "minPostVoHold": 0.402,
+  "rewindDuration": 0.3,
+  "rewindLabel": "TUA LẠI",
+  "chapterCardDuration": 1.2,
+  "chapterCardSfx": "assets/audio/sfx-card-whoosh.mp3",
+  "chapterCards": [
+    {
+      "num": 1,
+      "code": "MẸO 01",
+      "title": "TẮT KHÓA",
+      "fullTitle": "MẸO 01 · TẮT KHÓA",
+      "badge": "MẸO 01/09 · TẮT KHÓA",
+      "start": 4.85,
+      "end": 6.05,
+      "accent": "#F59E0B",
+      "bg": "#14120B",
+      "icon": "smartkey-knob-off"
+    },
+    {
+      "num": 2,
+      "code": "MẸO 02",
+      "title": "XUỐNG DỐC",
+      "fullTitle": "MẸO 02 · XUỐNG DỐC",
+      "badge": "MẸO 02/09 · XUỐNG DỐC",
+      "start": 15.85,
+      "end": 17.05,
+      "accent": "#EA580C",
+      "bg": "#190E0A",
+      "icon": "downhill-dual-brake"
+    },
+    {
+      "num": 3,
+      "code": "MẸO 03",
+      "title": "CUA KHUẤT",
+      "fullTitle": "MẸO 03 · CUA KHUẤT",
+      "badge": "MẸO 03/09 · CUA KHUẤT",
+      "start": 29.1,
+      "end": 30.3,
+      "accent": "#06B6D4",
+      "bg": "#08171D",
+      "icon": "blind-bend-horn"
+    },
+    {
+      "num": 4,
+      "code": "MẸO 04",
+      "title": "ĐỘNG VẬT",
+      "fullTitle": "MẸO 04 · ĐỘNG VẬT",
+      "badge": "MẸO 04/09 · ĐỘNG VẬT",
+      "start": 39.1,
+      "end": 40,
+      "accent": "#10B981",
+      "bg": "#081A14",
+      "icon": "animals-buffalo-paw"
+    },
+    {
+      "num": 5,
+      "code": "MẸO 05",
+      "title": "TRỜI MƯA",
+      "fullTitle": "MẸO 05 · TRỜI MƯA",
+      "badge": "MẸO 05/09 · TRỜI MƯA",
+      "start": 57.9,
+      "end": 59.1,
+      "accent": "#3B82F6",
+      "bg": "#0A1324",
+      "icon": "rain-cloud"
+    },
+    {
+      "num": 6,
+      "code": "MẸO 06",
+      "title": "ĐƯỜNG TẮT",
+      "fullTitle": "MẸO 06 · ĐƯỜNG TẮT",
+      "badge": "MẸO 06/09 · ĐƯỜNG TẮT",
+      "start": 68,
+      "end": 69.2,
+      "accent": "#D97706",
+      "bg": "#1A1208",
+      "icon": "map-uturn"
+    },
+    {
+      "num": 7,
+      "code": "MẸO 07",
+      "title": "ĐỔ XĂNG",
+      "fullTitle": "MẸO 07 · ĐỔ XĂNG",
+      "badge": "MẸO 07/09 · ĐỔ XĂNG",
+      "start": 78,
+      "end": 79.2,
+      "accent": "#EF4444",
+      "bg": "#1C0A0C",
+      "icon": "fuel-pump"
+    },
+    {
+      "num": 8,
+      "code": "MẸO 08",
+      "title": "ĐI ĐÊM",
+      "fullTitle": "MẸO 08 · ĐI ĐÊM",
+      "badge": "MẸO 08/09 · ĐI ĐÊM",
+      "start": 88.45,
+      "end": 89.65,
+      "accent": "#818CF8",
+      "bg": "#090B1C",
+      "icon": "night-moon"
+    },
+    {
+      "num": 9,
+      "code": "MẸO 09",
+      "title": "LUẬT ĐƯỜNG",
+      "fullTitle": "MẸO 09 · LUẬT ĐƯỜNG",
+      "badge": "MẸO 09/09 · LUẬT ĐƯỜNG",
+      "start": 102.45,
+      "end": 103.65,
+      "accent": "#2563EB",
+      "bg": "#081226",
+      "icon": "road-rules-shield"
+    }
+  ],
+  "music": {
+    "track": "Fretless",
+    "artist": "Kevin MacLeod (incompetech.com)",
+    "bpm": 100,
+    "key": "A major",
+    "license": "CC BY 4.0 (http://creativecommons.org/licenses/by/4.0/)",
+    "danTinhAccents": [
+      {
+        "id": "hook-intro-only",
+        "file": "assets/audio/sfx-dantinh-hook.mp3",
+        "start": 0,
+        "end": 4.85
+      },
+      {
+        "id": "tip4-animals-playful",
+        "file": "assets/audio/sfx-dantinh-tip4.mp3",
+        "start": 40,
+        "end": 41.9
+      },
+      {
+        "id": "endcard-closing-crisp-button",
+        "file": "assets/audio/sfx-dantinh-end.mp3",
+        "start": 124.15,
+        "end": 129.05
+      }
+    ],
+    "mixUnderVoDb": -14,
+    "targetLufs": -14,
+    "file": "assets/audio/bgm-bed.mp3",
+    "masterMixFile": "assets/audio/master-mix-vn-vision-nhap.mp3",
+    "waitingLoopFile": "assets/audio/bgm-waiting-loop.mp3",
+    "licenseFile": "assets/audio/MUSIC_LICENSE.md",
+    "cues": [
+      {
+        "start": 0,
+        "end": 4.85,
+        "type": "dan-tinh-intro-only"
+      },
+      {
+        "start": 4.85,
+        "end": 8.35,
+        "type": "main-beat-drop"
+      },
+      {
+        "start": 8.35,
+        "end": 12.35,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 12.65,
+        "end": 20.05,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 20.05,
+        "end": 23.3,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 23.6,
+        "end": 32.3,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 32.3,
+        "end": 35.8,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 36.1,
+        "end": 41.9,
+        "type": "beat-snap-in-dan-tinh"
+      },
+      {
+        "start": 41.9,
+        "end": 49.5,
+        "type": "hard-cut-dead",
+        "gainDb": -60,
+        "note": "DEAD SILENCE 41.90-42.03s + SFX-trau-luom_yooo_nhap 42.03-46.10s + sfx-trau-gu-1.7s_nhap 46.10-47.80s + vo-04-why 47.85s (ZERO music!)"
+      },
+      {
+        "start": 49.5,
+        "end": 51.5,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 51.5,
+        "end": 53.2,
+        "type": "waiting-room-loop"
+      },
+      {
+        "start": 53.2,
+        "end": 61.1,
+        "type": "beat-resume"
+      },
+      {
+        "start": 61.1,
+        "end": 64.7,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 65,
+        "end": 71.2,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 71.2,
+        "end": 74.7,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 75,
+        "end": 81.2,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 81.2,
+        "end": 85.15,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 85.45,
+        "end": 91.65,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 91.65,
+        "end": 99.15,
+        "type": "tape-stop-cut",
+        "gainDb": -60
+      },
+      {
+        "start": 99.45,
+        "end": 107.65,
+        "type": "beat-snap-in"
+      },
+      {
+        "start": 107.65,
+        "end": 110.25,
+        "type": "tape-stop-cut",
+        "gainDb": -28
+      },
+      {
+        "start": 110.25,
+        "end": 124.15,
+        "type": "beat-driving"
+      },
+      {
+        "start": 124.15,
+        "end": 129.05,
+        "type": "dan-tinh-crisp-button"
+      }
+    ],
+    "commercialBackupMixFile": "assets/audio/master-mix-vn-vision.mp3"
+  },
+  "sections": [
+    {
+      "id": "hook",
+      "tipNum": 0,
+      "title": "Mở Đầu — Kẹt Trên Đèo 6 Giờ Tối",
+      "chapterCard": null,
+      "topBadge": null,
+      "start": 0,
+      "end": 4.85,
+      "duration": 4.85,
+      "mood": "sunset",
+      "vo": {
+        "id": "vo-00-hook",
+        "file": "assets/audio/vo-00-hook.mp3",
+        "start": 1.55,
+        "end": 3.778,
+        "duration": 2.228,
+        "displayText": "Xe không nổ? Đừng như anh Nam.",
+        "ttsText": "Xe không nổ? Đừng như anh Nam."
+      },
+      "beats": {
+        "hookStart": 0,
+        "voStart": 1.55,
+        "pullbackStart": 3
+      },
+      "keywords": {
+        "eyebrow": "CAO BẰNG · 6 GIỜ TỐI",
+        "opening": {
+          "start": 0,
+          "end": 1.55,
+          "text": "KẸT RỒI."
+        },
+        "primary": {
+          "start": 1.55,
+          "end": 4.85,
+          "text": "Xe không nổ? Đừng như anh Nam."
+        }
+      },
+      "sfx": [
+        {
+          "id": "sfx-starter-hook",
+          "file": "assets/audio/sfx-starter-dead.mp3",
+          "start": 0.05,
+          "duration": 1.4,
+          "volume": 0.92
+        }
+      ],
+      "shots": [
+        {
+          "id": "H1",
+          "start": 0,
+          "end": 1.55,
+          "duration": 1.55,
+          "beat": "hook",
+          "mood": "sunset",
+          "action": "Cận tay bấm đề trên ghi-đông Honda Vision trắng & đồng hồ mờ dần."
+        },
+        {
+          "id": "H2",
+          "start": 1.55,
+          "end": 3,
+          "duration": 1.45,
+          "beat": "hook",
+          "mood": "sunset",
+          "action": "Chân dung anh Nam tóc đen hốt hoảng trên đèo vắng lúc 6 giờ tối."
+        },
+        {
+          "id": "H3",
+          "start": 3,
+          "end": 4.85,
+          "duration": 1.85,
+          "beat": "hook",
+          "mood": "sunset",
+          "action": "Flycam kéo cao lộ chiếc Vision trắng kẹt giữa đèo núi đá vôi (+0.495s hậu-VO)."
+        }
+      ]
+    },
+    {
+      "id": "tip-1",
+      "tipNum": 1,
+      "title": "TẮT KHÓA",
+      "chapterCard": {
+        "num": 1,
+        "code": "MẸO 01",
+        "fullTitle": "MẸO 01 · TẮT KHÓA",
+        "accent": "#F59E0B",
+        "bg": "#14120B",
+        "icon": "smartkey-knob-off"
+      },
+      "topBadge": "MẸO 01/09 · TẮT KHÓA",
+      "start": 4.85,
+      "end": 15.85,
+      "duration": 11,
+      "mood": "sunset",
+      "voWhy": {
+        "id": "vo-01-why",
+        "file": "assets/audio/vo-01-why.mp3",
+        "start": 10,
+        "end": 11.504,
+        "duration": 1.504,
+        "displayText": "Quên tắt khóa là hết bình.",
+        "ttsText": "Quên tắt khóa là hết bình."
+      },
+      "vo": {
+        "id": "vo-01-keyoff",
+        "file": "assets/audio/vo-01-keyoff.mp3",
+        "start": 12.7,
+        "end": 14.031,
+        "duration": 1.331,
+        "displayText": "Cứ dừng xe là tắt khóa.",
+        "ttsText": "Cứ dừng xe là tắt khóa."
+      },
+      "beats": {
+        "cardStart": 4.85,
+        "cardEnd": 6.05,
+        "wrongStart": 6.05,
+        "impactStart": 8.35,
+        "whyVoStart": 10,
+        "rewindStart": 12.35,
+        "rightStart": 12.65
+      },
+      "keywords": {
+        "impactWhy": "Quên tắt khóa là hết bình.",
+        "right": "Cứ dừng xe là tắt khóa.",
+        "rightSubtitle": "Smart Key: xoay núm về OFF"
+      },
+      "sfx": [
+        {
+          "id": "sfx-t1-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 4.85,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t1-click",
+          "file": "assets/audio/sfx-starter-click.mp3",
+          "start": 9.05,
+          "duration": 0.9,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t1-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 12.35,
+          "duration": 0.3,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-t1-knob",
+          "file": "assets/audio/sfx-smartkey-turn.mp3",
+          "start": 13,
+          "duration": 0.45,
+          "volume": 0.9,
+          "note": "Tiếng xoay núm Smart Key từ I xuống O"
+        }
+      ],
+      "shots": [
+        {
+          "id": "T1-CARD",
+          "start": 4.85,
+          "end": 6.05,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "sunset",
+          "action": "Thẻ toàn màn hình MẸO 01 · TẮT KHÓA."
+        },
+        {
+          "id": "T1-A",
+          "start": 6.05,
+          "end": 8.35,
+          "duration": 2.3,
+          "beat": "wrong",
+          "mood": "sunset",
+          "action": "Anh Nam đỗ xe chụp ảnh (remote trong túi); cận núm xoay Smart Key vẫn ở nấc I (8-9 giờ), đèn đồng hồ sáng rực."
+        },
+        {
+          "id": "T1-B",
+          "start": 8.35,
+          "end": 12.35,
+          "duration": 4,
+          "beat": "impact",
+          "mood": "sunset",
+          "action": "Tua nhanh sập tối, đồng hồ lịm tắt; bấm đề tạch tạch (9.05s) -> VO WHY 'Quên tắt khóa là hết bình.' (+0.845s)."
+        },
+        {
+          "id": "T1-R",
+          "start": 12.35,
+          "end": 12.65,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "sunset",
+          "action": "TUA LẠI 0.30s."
+        },
+        {
+          "id": "T1-C",
+          "start": 12.65,
+          "end": 14.35,
+          "duration": 1.7,
+          "beat": "right",
+          "mood": "sunset",
+          "action": "Cận tay xoay dứt khoát núm đen Smart Key từ I xuống thẳng O (vạch trắng chỉ 6 giờ), đồng hồ tắt hẳn."
+        },
+        {
+          "id": "T1-D",
+          "start": 14.35,
+          "end": 15.85,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "sunset",
+          "action": "Anh Nam mỉm cười giơ ngón cái tự tin bên Vision trắng (+1.605s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-2",
+      "tipNum": 2,
+      "title": "XUỐNG DỐC",
+      "chapterCard": {
+        "num": 2,
+        "code": "MẸO 02",
+        "fullTitle": "MẸO 02 · XUỐNG DỐC",
+        "accent": "#EA580C",
+        "bg": "#190E0A",
+        "icon": "downhill-dual-brake"
+      },
+      "topBadge": "MẸO 02/09 · XUỐNG DỐC",
+      "start": 15.85,
+      "end": 29.1,
+      "duration": 13.25,
+      "mood": "morning",
+      "voWhy": {
+        "id": "vo-02-why",
+        "file": "assets/audio/vo-02-why.mp3",
+        "start": 20.5,
+        "end": 22.898,
+        "duration": 2.398,
+        "displayText": "Bóp phanh lâu, phanh nóng, mất ăn.",
+        "ttsText": "Bóp phanh lâu, phanh nóng, mất ăn."
+      },
+      "vo": {
+        "id": "vo-02-downhill",
+        "file": "assets/audio/vo-02-downhill.mp3",
+        "start": 23.7,
+        "end": 27.371,
+        "duration": 3.671,
+        "displayText": "Đi chậm. Bóp, nhả, bóp, nhả.",
+        "ttsText": "Đi chậm. Bóp, nhả, bóp, nhả."
+      },
+      "beats": {
+        "cardStart": 15.85,
+        "cardEnd": 17.05,
+        "wrongStart": 17.05,
+        "timerRingStart": 17.05,
+        "timerRingEnd": 20.05,
+        "impactStart": 20.05,
+        "whyVoStart": 20.5,
+        "rewindStart": 23.3,
+        "rightStart": 23.6,
+        "topSlopeEnd": 25.6,
+        "dualPumpEnd": 27.6
+      },
+      "keywords": {
+        "wrong": "KHÔNG RÀ PHANH LIÊN TỤC",
+        "impactWhy": "Bóp phanh lâu, phanh nóng, mất ăn.",
+        "right": "Đi chậm. Bóp, nhả, bóp, nhả.",
+        "rightSubtitle": "Không tắt máy thả dốc"
+      },
+      "sfx": [
+        {
+          "id": "sfx-t2-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 15.85,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t2-screech",
+          "file": "assets/audio/sfx-brake-screech.mp3",
+          "start": 20.05,
+          "duration": 1.6,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t2-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 23.3,
+          "duration": 0.3,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-t2-pump",
+          "file": "assets/audio/sfx-brake-pump.mp3",
+          "start": 25.7,
+          "duration": 1.6,
+          "volume": 0.82,
+          "note": "Nhịp bóp-nhả êm hai tay phanh Vision"
+        }
+      ],
+      "shots": [
+        {
+          "id": "T2-CARD",
+          "start": 15.85,
+          "end": 17.05,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "morning",
+          "action": "Thẻ toàn màn hình MẸO 02 · XUỐNG DỐC."
+        },
+        {
+          "id": "T2-A",
+          "start": 17.05,
+          "end": 20.05,
+          "duration": 3,
+          "beat": "wrong",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "setpiece": "downhill",
+          "action": "Đèo dốc đứng -15 độ; cận tay bóp chặt phanh không nhả cùng vòng đếm giờ xanh->vàng->đỏ."
+        },
+        {
+          "id": "T2-B",
+          "start": 20.05,
+          "end": 23.3,
+          "duration": 3.25,
+          "beat": "impact",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "setpiece": "downhill",
+          "action": "Đĩa phanh trước Vision đỏ rực, khói trắng VỪA PHẢI (brakeSmoke 0.55) không che mặt anh Nam; tốc độ vẫn vọt 50->66; tiếng rít TRƯỚC -> VO WHY (+0.455s)."
+        },
+        {
+          "id": "T2-R",
+          "start": 23.3,
+          "end": 23.6,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "action": "TUA LẠI 0.30s."
+        },
+        {
+          "id": "T2-C",
+          "start": 23.6,
+          "end": 25.6,
+          "duration": 2,
+          "beat": "right",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "setpiece": "downhill",
+          "action": "Đi chậm ngay từ ĐẦU DỐC trên làn phải, hai chân đặt phẳng trên sàn Vision (phụ: 'Không tắt máy thả dốc')."
+        },
+        {
+          "id": "T2-D",
+          "start": 25.6,
+          "end": 27.6,
+          "duration": 2,
+          "beat": "right",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "setpiece": "downhill",
+          "action": "Cận rộng hai tay trên ghi-đông cùng BÓP -> NHẢ -> BÓP -> NHẢ nhịp nhàng cả hai tay phanh trái và phải!"
+        },
+        {
+          "id": "T2-E",
+          "start": 27.6,
+          "end": 29.1,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "morning",
+          "slopeDeg": -15,
+          "setpiece": "downhill",
+          "action": "Vision trắng xuống dốc êm ái ổn định ở 25 km/h (+1.925s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-3",
+      "tipNum": 3,
+      "title": "CUA KHUẤT",
+      "chapterCard": {
+        "num": 3,
+        "code": "MẸO 03",
+        "fullTitle": "MẸO 03 · CUA KHUẤT",
+        "accent": "#06B6D4",
+        "bg": "#08171D",
+        "icon": "blind-bend-horn"
+      },
+      "topBadge": "MẸO 03/09 · CUA KHUẤT",
+      "start": 29.1,
+      "end": 39.1,
+      "duration": 10,
+      "mood": "morning",
+      "voWhy": {
+        "id": "vo-03-why",
+        "file": "assets/audio/vo-03-why.mp3",
+        "start": 33.3,
+        "end": 35.231,
+        "duration": 1.931,
+        "displayText": "Xe tải không thấy bạn sau khúc cua.",
+        "ttsText": "Xe tải không thấy bạn sau khúc cua."
+      },
+      "vo": {
+        "id": "vo-03-bends",
+        "file": "assets/audio/vo-03-bends.mp3",
+        "start": 36.15,
+        "end": 37.821,
+        "duration": 1.671,
+        "displayText": "Cua khuất? Bấm còi trước.",
+        "ttsText": "Cua khuất? Bấm còi trước."
+      },
+      "beats": {
+        "cardStart": 29.1,
+        "cardEnd": 30.3,
+        "wrongStart": 30.3,
+        "impactStart": 32.3,
+        "whyVoStart": 33.3,
+        "rewindStart": 35.8,
+        "rightStart": 36.1,
+        "beepFirstAt": 36.25,
+        "truckAppearRightAt": 37.6
+      },
+      "keywords": {
+        "impactWhy": "Xe tải không thấy bạn sau khúc cua.",
+        "right": "Cua khuất? Bấm còi trước."
+      },
+      "sfx": [
+        {
+          "id": "sfx-t3-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 29.1,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t3-truck",
+          "file": "assets/audio/sfx-truck-horn.mp3",
+          "start": 32.3,
+          "duration": 1.35,
+          "volume": 0.95
+        },
+        {
+          "id": "sfx-t3-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 35.8,
+          "duration": 0.3,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-t3-beep",
+          "file": "assets/audio/sfx-horn-scooter.mp3",
+          "start": 36.25,
+          "duration": 0.35,
+          "volume": 0.92
+        }
+      ],
+      "shots": [
+        {
+          "id": "T3-CARD",
+          "start": 29.1,
+          "end": 30.3,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "morning",
+          "action": "Thẻ toàn màn hình MẸO 03 · CUA KHUẤT."
+        },
+        {
+          "id": "T3-A",
+          "start": 30.3,
+          "end": 32.3,
+          "duration": 2,
+          "beat": "wrong",
+          "mood": "morning",
+          "action": "Vách đá che kín 100% xe tải; anh Nam bám vạch tim đường không bấm còi."
+        },
+        {
+          "id": "T3-B",
+          "start": 32.3,
+          "end": 35.8,
+          "duration": 3.5,
+          "beat": "impact",
+          "mood": "morning",
+          "action": "Xe tải bất ngờ lao ra từ góc khuất + còi hơi TRƯỚC -> VO WHY (+0.555s)."
+        },
+        {
+          "id": "T3-R",
+          "start": 35.8,
+          "end": 36.1,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "morning",
+          "action": "TUA LẠI 0.30s."
+        },
+        {
+          "id": "T3-C",
+          "start": 36.1,
+          "end": 37.6,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "morning",
+          "action": "Anh Nam giữ sát làn phải và bấm còi ngắn TRƯỚC khi xe tải lộ diện."
+        },
+        {
+          "id": "T3-D",
+          "start": 37.6,
+          "end": 39.1,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "morning",
+          "action": "Xe tải giảm tốc vào cua rộng, hai xe tránh nhau an toàn (+0.835s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-4",
+      "tipNum": 4,
+      "title": "ĐỘNG VẬT",
+      "chapterCard": {
+        "num": 4,
+        "code": "MẸO 04",
+        "fullTitle": "MẸO 04 · ĐỘNG VẬT",
+        "accent": "#10B981",
+        "bg": "#081A14",
+        "icon": "animals-buffalo-paw"
+      },
+      "topBadge": "MẸO 04/09 · ĐỘNG VẬT",
+      "start": 39.1,
+      "end": 57.9,
+      "duration": 18.8,
+      "mood": "midday",
+      "isComedyGag": true,
+      "voWhy": {
+        "id": "vo-04-why",
+        "file": "assets/audio/vo-04-why.mp3",
+        "start": 47.85,
+        "end": 48.928,
+        "duration": 1.078,
+        "displayText": "Còi làm trâu giật mình.",
+        "ttsText": "Còi làm trâu giật mình."
+      },
+      "vo": {
+        "id": "vo-04-animals",
+        "file": "assets/audio/vo-04-animals.mp3",
+        "start": 49.85,
+        "end": 52.428,
+        "duration": 2.578,
+        "displayText": "Gặp trâu? Đừng bấm còi. Cứ chờ.",
+        "ttsText": "Gặp trâu? Đừng bấm còi. Cứ chờ."
+      },
+      "voPartB": {
+        "id": "vo-04b-dogs",
+        "file": "assets/audio/vo-04b-dogs.mp3",
+        "start": 53.4,
+        "end": 55.432,
+        "duration": 2.032,
+        "displayText": "Gần nhà dân? Coi chừng chó.",
+        "ttsText": "Gần nhà dân? Coi chừng chó."
+      },
+      "beats": {
+        "cardStart": 39.1,
+        "cardEnd": 40,
+        "wrongStart": 40,
+        "impactStart": 41.9,
+        "preSfxSilenceStart": 41.9,
+        "preSfxSilenceEnd": 42.03,
+        "yoooSfxStart": 42.03,
+        "yoooSfxEnd": 46.1,
+        "drumHitAt": 42.05,
+        "drumHitLocal": 2.95,
+        "drumHitFrame30fps": 1262,
+        "wideEyesFreezeEnd": 43,
+        "yoooSwellStart": 43,
+        "yoooSwellEnd": 45.4,
+        "ponHitAt": 45.45,
+        "ponHitLocal": 6.35,
+        "ponHitFrame30fps": 1364,
+        "ponFreezeHoldEnd": 46.1,
+        "growlStart": 46.1,
+        "growlEnd": 47.8,
+        "explainStart": 47.8,
+        "explainEnd": 49.5,
+        "whyVoStart": 47.85,
+        "rewindStart": 49.5,
+        "rightStart": 49.8,
+        "threeMinutesCardStart": 51.5,
+        "threeMinutesCardEnd": 53.2,
+        "dogsSegmentStart": 53.2,
+        "dogsSegmentEnd": 57.9
+      },
+      "keywords": {
+        "impactWhy": "Còi làm trâu giật mình.",
+        "right": {
+          "start": 49.8,
+          "end": 53.2,
+          "text": "Gặp trâu? Đừng bấm còi. Cứ chờ."
+        },
+        "timeCard": {
+          "start": 51.5,
+          "end": 53.2,
+          "text": "3 PHÚT SAU…"
+        },
+        "dogRight": {
+          "start": 53.2,
+          "end": 57.9,
+          "text": "COI CHỪNG CHÓ."
+        },
+        "impactStampClearOfHorns": true,
+        "yoooDraftOnly": true,
+        "growlDraftOnly": true,
+        "zeroJapaneseVisuals": true
+      },
+      "sfx": [
+        {
+          "id": "sfx-t4-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 39.1,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t4-honk-loud",
+          "file": "assets/audio/sfx-horn-scooter-long.mp3",
+          "start": 40.55,
+          "duration": 0.9,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t4-yooo-nhap",
+          "file": "assets/audio/SFX-trau-luom_yooo_nhap.mp3",
+          "start": 42.03,
+          "duration": 4.07,
+          "volume": 0.96,
+          "draftOnly": true,
+          "note": "DRAFT ONLY (used once): drum s=0.02s (42.05s / 2.95s local), YOOOOO~ 43.00-45.40s, PON! s=3.42s (45.45s / 6.35s local), trimmed cleanly before 46.10s growl."
+        },
+        {
+          "id": "sfx-t4-gu-nhap",
+          "file": "assets/audio/sfx-trau-gu-1.7s_nhap.mp3",
+          "start": 46.1,
+          "duration": 1.7,
+          "volume": 0.95,
+          "draftOnly": true,
+          "note": "DRAFT ONLY (cut 1.70s annoyed guttural grunt from SFX-trau-gu-kho-chiu_nhap.mp3): 46.10-47.80s (7.00-8.70s local), replaces old snort."
+        },
+        {
+          "id": "sfx-t4-rewind",
+          "file": "assets/audio/sfx-rewind-2.mp3",
+          "start": 49.5,
+          "duration": 0.3,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-t4-dog1-play",
+          "file": "assets/audio/sfx-dog-playful.mp3",
+          "start": 53.45,
+          "duration": 1.116,
+          "volume": 0.86
+        },
+        {
+          "id": "sfx-t4-paws",
+          "file": "assets/audio/sfx-paws-run.mp3",
+          "start": 54.45,
+          "duration": 1.8,
+          "volume": 0.72
+        },
+        {
+          "id": "sfx-t4-brake-soft",
+          "file": "assets/audio/sfx-brake-soft.mp3",
+          "start": 54.85,
+          "duration": 0.95,
+          "volume": 0.8
+        },
+        {
+          "id": "sfx-t4-dog2-play",
+          "file": "assets/audio/sfx-dog2-playful.mp3",
+          "start": 55.65,
+          "duration": 0.882,
+          "volume": 0.86
+        },
+        {
+          "id": "sfx-t4-dog-happy",
+          "file": "assets/audio/sfx-dog-happy.mp3",
+          "start": 56.65,
+          "duration": 1.05,
+          "volume": 0.84
+        }
+      ],
+      "shots": [
+        {
+          "id": "T4-CARD",
+          "start": 39.1,
+          "end": 40,
+          "duration": 0.9,
+          "beat": "card",
+          "mood": "midday",
+          "action": "Thẻ toàn màn hình MẸO 04 · ĐỘNG VẬT (0.90s)."
+        },
+        {
+          "id": "T4-A",
+          "start": 40,
+          "end": 41.9,
+          "duration": 1.9,
+          "beat": "wrong",
+          "mood": "midday",
+          "action": "Anh Nam chạy Vision trắng tới sau đàn trâu đen và bấm còi to; còi dứt hẳn + nhạc cắt chết tại 41.90s (2.80s local)."
+        },
+        {
+          "id": "T4-B",
+          "start": 41.9,
+          "end": 49.5,
+          "duration": 7.6,
+          "beat": "impact",
+          "mood": "midday",
+          "buffaloMode": "yooo",
+          "action": "TRÂU LƯỜM + GỪ KHÓ CHỊU + GIẢI THÍCH (2.80-10.40s local): 41.90-42.03s im lặng đứng khựng -> 42.05s (2.95s TRỐNG) ngoái đầu mở to mắt -> 42.05-43.00s đứng hình 0 zoom -> 43.00-45.40s (YOOOOO~) nheo mắt + nhíu mày + miệng trễ + zoom mượt -> 45.45s (6.35s PON!) dừng zoom + mày giật xuống 1 cái + đóng băng tới 46.10s -> 46.10-47.80s (7.00-8.70s GỪ KHÓ CHỊU) lỗ mũi nở to + môi/má rung theo tiếng + cọng cỏ rung bần bật + hơi phì hai bên mũi + mắt vẫn lườm không chớp (KHÔNG nhe răng/húc) -> 47.80-49.50s (8.70-10.40s) giữ mặt lườm + VO WHY 47.85s Còi làm trâu giật mình."
+        },
+        {
+          "id": "T4-R",
+          "start": 49.5,
+          "end": 49.8,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "midday",
+          "action": "TUA LẠI 0.30s (10.40-10.70s local) + bật nhạc nền trở lại ngay tại 49.50s."
+        },
+        {
+          "id": "T4-C",
+          "start": 49.8,
+          "end": 51.5,
+          "duration": 1.7,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Anh Nam dừng Vision từ xa bình tĩnh chờ (không ngủ gật); VO Gặp trâu? Đừng bấm còi. Cứ chờ."
+        },
+        {
+          "id": "T4-D",
+          "start": 51.5,
+          "end": 53.2,
+          "duration": 1.7,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Thẻ 3 PHÚT SAU… (nhạc chờ): trâu nhai cỏ bình thản, bác nông dân đội nón lá lùa đàn trâu qua đường & vẫy tay."
+        },
+        {
+          "id": "T4-E",
+          "start": 53.2,
+          "end": 56.3,
+          "duration": 3.1,
+          "beat": "right-dogs",
+          "mood": "midday",
+          "action": "Hai chú chó đuổi nhau từ sân phải; chú chó vàng băng qua, anh Nam bóp êm hai tay phanh dừng cách >= 1 thân xe; chữ COI CHỪNG CHÓ."
+        },
+        {
+          "id": "T4-F",
+          "start": 56.3,
+          "end": 57.9,
+          "duration": 1.6,
+          "beat": "right-dogs",
+          "mood": "midday",
+          "action": "Chú chó đốm chạy ra dừng liếc lại anh Nam vẫy đuôi rồi chạy tiếp; khung rộng 9:16 giữ trọn 100% cả chó đốm VÀ anh Nam + Vision."
+        }
+      ]
+    },
+    {
+      "id": "tip-5",
+      "tipNum": 5,
+      "title": "TRỜI MƯA",
+      "chapterCard": {
+        "num": 5,
+        "code": "MẸO 05",
+        "fullTitle": "MẸO 05 · TRỜI MƯA",
+        "accent": "#3B82F6",
+        "bg": "#0A1324",
+        "icon": "rain-cloud"
+      },
+      "topBadge": "MẸO 05/09 · TRỜI MƯA",
+      "start": 57.9,
+      "end": 68,
+      "duration": 10.1,
+      "mood": "rain",
+      "voWhy": {
+        "id": "vo-05-why",
+        "file": "assets/audio/vo-05-why.mp3",
+        "start": 61.95,
+        "end": 63.88,
+        "duration": 1.93,
+        "displayText": "Đường ướt, phanh gấp là trượt.",
+        "ttsText": "Đường ướt, phanh gấp là trượt."
+      },
+      "vo": {
+        "id": "vo-05-rain",
+        "file": "assets/audio/vo-05-rain.mp3",
+        "start": 65.05,
+        "end": 67.02,
+        "duration": 1.97,
+        "displayText": "Trời mưa? Chậm và nhẹ tay.",
+        "ttsText": "Trời mưa? Chậm và nhẹ tay."
+      },
+      "beats": {
+        "cardStart": 57.9,
+        "cardEnd": 59.1,
+        "wrongStart": 59.1,
+        "impactStart": 61.1,
+        "whyVoStart": 61.95,
+        "rewindStart": 64.7,
+        "rightStart": 65
+      },
+      "keywords": {
+        "impactWhy": "Đường ướt, phanh gấp là trượt.",
+        "right": "Trời mưa? Chậm và nhẹ tay."
+      },
+      "sfx": [
+        {
+          "id": "sfx-t5-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 57.9,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t5-rain",
+          "file": "assets/audio/sfx-rain.mp3",
+          "start": 59.1,
+          "duration": 8.9,
+          "volume": 0.45
+        },
+        {
+          "id": "sfx-t5-skid",
+          "file": "assets/audio/sfx-skid.mp3",
+          "start": 61.1,
+          "duration": 1.35,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t5-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 64.7,
+          "duration": 0.3,
+          "volume": 0.85
+        }
+      ],
+      "shots": [
+        {
+          "id": "T5-CARD",
+          "start": 57.9,
+          "end": 59.1,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "rain",
+          "action": "Thẻ toàn màn hình MẸO 05 · TRỜI MƯA."
+        },
+        {
+          "id": "T5-A",
+          "start": 59.1,
+          "end": 61.1,
+          "duration": 2,
+          "beat": "wrong",
+          "mood": "rain",
+          "action": "Trời mưa đường bóng ướt, anh Nam vào cua nhanh bóp phanh gấp."
+        },
+        {
+          "id": "T5-B",
+          "start": 61.1,
+          "end": 64.7,
+          "duration": 3.6,
+          "beat": "impact",
+          "mood": "rain",
+          "action": "Bánh sau trượt ngang văng nước + tiếng trượt TRƯỚC -> VO WHY (+0.995s)."
+        },
+        {
+          "id": "T5-R",
+          "start": 64.7,
+          "end": 65,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "rain",
+          "action": "TUA LẠI 0.30s."
+        },
+        {
+          "id": "T5-C",
+          "start": 65,
+          "end": 66.5,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "rain",
+          "action": "Giảm tốc từ sớm, hai tay rà phanh thật nhẹ."
+        },
+        {
+          "id": "T5-D",
+          "start": 66.5,
+          "end": 68,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "rain",
+          "action": "Vision ôm cua trơn mượt an toàn trên làn phải (+0.425s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-6",
+      "tipNum": 6,
+      "title": "ĐƯỜNG TẮT",
+      "chapterCard": {
+        "num": 6,
+        "code": "MẸO 06",
+        "fullTitle": "MẸO 06 · ĐƯỜNG TẮT",
+        "accent": "#D97706",
+        "bg": "#1A1208",
+        "icon": "map-uturn"
+      },
+      "topBadge": "MẸO 06/09 · ĐƯỜNG TẮT",
+      "start": 68,
+      "end": 78,
+      "duration": 10,
+      "mood": "midday",
+      "voWhy": {
+        "id": "vo-06-why",
+        "file": "assets/audio/vo-06-why.mp3",
+        "start": 72.25,
+        "end": 73.861,
+        "duration": 1.611,
+        "displayText": "Đường chính hầu hết là đường nhựa.",
+        "ttsText": "Đường chính hầu hết là đường nhựa."
+      },
+      "vo": {
+        "id": "vo-06-maps",
+        "file": "assets/audio/vo-06-maps.mp3",
+        "start": 75.05,
+        "end": 76.514,
+        "duration": 1.464,
+        "displayText": "Gặp đường đất? Quay lại.",
+        "ttsText": "Gặp đường đất? Quay lại."
+      },
+      "beats": {
+        "cardStart": 68,
+        "cardEnd": 69.2,
+        "wrongStart": 69.2,
+        "impactStart": 71.2,
+        "whyVoStart": 72.25,
+        "rewindStart": 74.7,
+        "rightStart": 75
+      },
+      "keywords": {
+        "impactWhy": "Đường chính hầu hết là đường nhựa.",
+        "right": "Gặp đường đất? Quay lại."
+      },
+      "sfx": [
+        {
+          "id": "sfx-t6-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 68,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t6-gravel",
+          "file": "assets/audio/sfx-gravel.mp3",
+          "start": 71.2,
+          "duration": 1.55,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t6-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 74.7,
+          "duration": 0.3,
+          "volume": 0.85
+        }
+      ],
+      "shots": [
+        {
+          "id": "T6-CARD",
+          "start": 68,
+          "end": 69.2,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "midday",
+          "action": "Thẻ toàn màn hình MẸO 06 · ĐƯỜNG TẮT."
+        },
+        {
+          "id": "T6-A",
+          "start": 69.2,
+          "end": 71.2,
+          "duration": 2,
+          "beat": "wrong",
+          "mood": "midday",
+          "action": "Điện thoại hiển thị 'LỐI TẮT ĐẤT'; anh Nam rẽ khỏi đường nhựa."
+        },
+        {
+          "id": "T6-B",
+          "start": 71.2,
+          "end": 74.7,
+          "duration": 3.5,
+          "beat": "impact",
+          "mood": "midday",
+          "action": "Đường chuyển bùn đá lởm chởm xóc nảy + tiếng sỏi đá TRƯỚC -> VO WHY (+0.585s)."
+        },
+        {
+          "id": "T6-R",
+          "start": 74.7,
+          "end": 75,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "midday",
+          "action": "TUA LẠI 0.30s."
+        },
+        {
+          "id": "T6-C",
+          "start": 75,
+          "end": 76.5,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Dừng ở mép đường nhựa kiểm tra lại 'ĐƯỜNG NHỰA CHÍNH'."
+        },
+        {
+          "id": "T6-D",
+          "start": 76.5,
+          "end": 78,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Vi vu trên đường nhựa phẳng đẹp giữa núi đá vôi (+0.805s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-7",
+      "tipNum": 7,
+      "title": "ĐỔ XĂNG",
+      "chapterCard": {
+        "num": 7,
+        "code": "MẸO 07",
+        "fullTitle": "MẸO 07 · ĐỔ XĂNG",
+        "accent": "#EF4444",
+        "bg": "#1C0A0C",
+        "icon": "fuel-pump"
+      },
+      "topBadge": "MẸO 07/09 · ĐỔ XĂNG",
+      "start": 78,
+      "end": 88.45,
+      "duration": 10.45,
+      "mood": "sunset",
+      "voWhy": {
+        "id": "vo-07-why",
+        "file": "assets/audio/vo-07-why.mp3",
+        "start": 82.15,
+        "end": 84.377,
+        "duration": 2.227,
+        "displayText": "Cây xăng xa nhau, đóng cửa sớm.",
+        "ttsText": "Cây xăng xa nhau, đóng cửa sớm."
+      },
+      "vo": {
+        "id": "vo-07-fuel",
+        "file": "assets/audio/vo-07-fuel.mp3",
+        "start": 85.5,
+        "end": 87.295,
+        "duration": 1.795,
+        "displayText": "Còn nửa bình? Đổ luôn.",
+        "ttsText": "Còn nửa bình? Đổ luôn."
+      },
+      "beats": {
+        "cardStart": 78,
+        "cardEnd": 79.2,
+        "wrongStart": 79.2,
+        "impactStart": 81.2,
+        "whyVoStart": 82.15,
+        "rewindStart": 85.15,
+        "rightStart": 85.45
+      },
+      "keywords": {
+        "impactWhy": "Cây xăng xa nhau, đóng cửa sớm.",
+        "right": "Còn nửa bình? Đổ luôn."
+      },
+      "sfx": [
+        {
+          "id": "sfx-t7-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 78,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t7-sputter",
+          "file": "assets/audio/sfx-sputter.mp3",
+          "start": 81.2,
+          "duration": 1.55,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t7-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 85.15,
+          "duration": 0.3,
+          "volume": 0.85
+        }
+      ],
+      "shots": [
+        {
+          "id": "T7-CARD",
+          "start": 78,
+          "end": 79.2,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "sunset",
+          "action": "Thẻ toàn màn hình MẸO 07 · ĐỔ XĂNG."
+        },
+        {
+          "id": "T7-A",
+          "start": 79.2,
+          "end": 81.2,
+          "duration": 2,
+          "beat": "wrong",
+          "mood": "sunset",
+          "action": "Chạy qua trạm xăng nhỏ khi kim xăng còn nửa bình."
+        },
+        {
+          "id": "T7-B",
+          "start": 81.2,
+          "end": 85.15,
+          "duration": 3.95,
+          "beat": "impact",
+          "mood": "sunset",
+          "action": "Kim xăng chạm E, xe hụt ga tới trạm tiếp theo đã sập cửa cuốn 'ĐÓNG CỬA' -> VO WHY (+0.935s)."
+        },
+        {
+          "id": "T7-R",
+          "start": 85.15,
+          "end": 85.45,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "midday",
+          "action": "TUA LẠI về trưa nắng."
+        },
+        {
+          "id": "T7-C",
+          "start": 85.45,
+          "end": 86.95,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Dừng đổ đầy bình tại trạm xăng ven đường."
+        },
+        {
+          "id": "T7-D",
+          "start": 86.95,
+          "end": 88.45,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "midday",
+          "action": "Cận kim xăng đồng hồ Vision tăng mượt lên vạch F (+0.675s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-8",
+      "tipNum": 8,
+      "title": "ĐI ĐÊM",
+      "chapterCard": {
+        "num": 8,
+        "code": "MẸO 08",
+        "fullTitle": "MẸO 08 · ĐI ĐÊM",
+        "accent": "#818CF8",
+        "bg": "#090B1C",
+        "icon": "night-moon"
+      },
+      "topBadge": "MẸO 08/09 · ĐI ĐÊM",
+      "start": 88.45,
+      "end": 102.45,
+      "duration": 14,
+      "mood": "night",
+      "noStrobing": true,
+      "voHazard1": {
+        "id": "vo-08a-lights",
+        "file": "assets/audio/vo-08a-lights.mp3",
+        "start": 92.4,
+        "end": 93.289,
+        "duration": 0.889,
+        "displayText": "Không đèn đường.",
+        "ttsText": "Không đèn đường."
+      },
+      "voHazard2": {
+        "id": "vo-08b-glare",
+        "file": "assets/audio/vo-08b-glare.mp3",
+        "start": 94.85,
+        "end": 95.861,
+        "duration": 1.011,
+        "displayText": "Đèn pha chói mắt.",
+        "ttsText": "Đèn pha chói mắt."
+      },
+      "voHazard3": {
+        "id": "vo-08c-moths",
+        "file": "assets/audio/vo-08c-moths.mp3",
+        "start": 97.3,
+        "end": 98.264,
+        "duration": 0.964,
+        "displayText": "Thiêu thân bay vào mắt.",
+        "ttsText": "Thiêu thân bay vào mắt."
+      },
+      "vo": {
+        "id": "vo-08-night",
+        "file": "assets/audio/vo-08-night.mp3",
+        "start": 99.55,
+        "end": 100.735,
+        "duration": 1.185,
+        "displayText": "Về trước khi trời tối.",
+        "ttsText": "Về trước khi trời tối."
+      },
+      "beats": {
+        "cardStart": 88.45,
+        "cardEnd": 89.65,
+        "wrongStart": 89.65,
+        "hazard1Start": 91.65,
+        "hazard2Start": 94.15,
+        "hazard3Start": 96.65,
+        "rewindStart": 99.15,
+        "rightStart": 99.45
+      },
+      "keywords": {
+        "hazards": [
+          {
+            "start": 91.65,
+            "end": 94.15,
+            "text": "Không đèn đường."
+          },
+          {
+            "start": 94.15,
+            "end": 96.65,
+            "text": "Đèn pha chói mắt."
+          },
+          {
+            "start": 96.65,
+            "end": 99.15,
+            "text": "Thiêu thân bay vào mắt."
+          }
+        ],
+        "right": "Về trước khi trời tối."
+      },
+      "sfx": [
+        {
+          "id": "sfx-t8-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 88.45,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t8-pothole",
+          "file": "assets/audio/sfx-pothole-thud.mp3",
+          "start": 91.8,
+          "duration": 0.65,
+          "volume": 0.92
+        },
+        {
+          "id": "sfx-t8-glare",
+          "file": "assets/audio/sfx-glare-whoosh.mp3",
+          "start": 94.25,
+          "duration": 1,
+          "volume": 0.9
+        },
+        {
+          "id": "sfx-t8-moths",
+          "file": "assets/audio/sfx-moth-visor.mp3",
+          "start": 96.75,
+          "duration": 1.35,
+          "volume": 0.88
+        },
+        {
+          "id": "sfx-t8-rewind",
+          "file": "assets/audio/sfx-rewind.mp3",
+          "start": 99.15,
+          "duration": 0.3,
+          "volume": 0.85
+        }
+      ],
+      "shots": [
+        {
+          "id": "T8-CARD",
+          "start": 88.45,
+          "end": 89.65,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "night",
+          "action": "Thẻ toàn màn hình MẸO 08 · ĐI ĐÊM."
+        },
+        {
+          "id": "T8-A",
+          "start": 89.65,
+          "end": 91.65,
+          "duration": 2,
+          "beat": "wrong",
+          "mood": "sunset",
+          "action": "Mặt trời lặn nhanh, trời tối dần mà anh Nam vẫn đi trên đèo."
+        },
+        {
+          "id": "T8-B1",
+          "start": 91.65,
+          "end": 94.15,
+          "duration": 2.5,
+          "beat": "impact",
+          "mood": "night",
+          "setpiece": "pothole",
+          "action": "Đèo tối om không đèn đường, ổ gà bất ngờ hiện ngay trước bánh -> anh Nam giật mình (+0.875s)."
+        },
+        {
+          "id": "T8-B2",
+          "start": 94.15,
+          "end": 96.65,
+          "duration": 2.5,
+          "beat": "impact",
+          "mood": "night",
+          "action": "Đèn pha ngược chiều chói mượt giữa khung (KHÔNG nhấp nháy!), anh Nam nheo mắt giơ tay che (+0.765s)."
+        },
+        {
+          "id": "T8-B3",
+          "start": 96.65,
+          "end": 99.15,
+          "duration": 2.5,
+          "beat": "impact",
+          "mood": "night",
+          "action": "Cận mặt anh Nam: đàn thiêu thân lớn bay đập vào kính mũ, anh Nam lắc đầu khó chịu (+0.685s)."
+        },
+        {
+          "id": "T8-R",
+          "start": 99.15,
+          "end": 99.45,
+          "duration": 0.3,
+          "beat": "rewind",
+          "mood": "afternoon",
+          "action": "TUA LẠI về chiều còn sáng."
+        },
+        {
+          "id": "T8-C",
+          "start": 99.45,
+          "end": 100.95,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "afternoon",
+          "setpiece": "sens-house-day",
+          "action": "Trời CÒN SÁNG: anh Nam chạy Vision về sân ngôi nhà 3 tầng Sen's Homestay."
+        },
+        {
+          "id": "T8-D",
+          "start": 100.95,
+          "end": 102.45,
+          "duration": 1.5,
+          "beat": "right",
+          "mood": "afternoon",
+          "setpiece": "sens-house-day",
+          "action": "Anh Nam dừng xe thở phào trước ngôi nhà 3 tầng Sen's Homestay (chữ không che biển hiệu! +1.585s)."
+        }
+      ]
+    },
+    {
+      "id": "tip-9",
+      "tipNum": 9,
+      "title": "LUẬT ĐƯỜNG",
+      "chapterCard": {
+        "num": 9,
+        "code": "MẸO 09",
+        "fullTitle": "MẸO 09 · LUẬT ĐƯỜNG",
+        "accent": "#2563EB",
+        "bg": "#081226",
+        "icon": "road-rules-shield"
+      },
+      "topBadge": "MẸO 09/09 · LUẬT ĐƯỜNG",
+      "start": 102.45,
+      "end": 116.95,
+      "duration": 14.5,
+      "mood": "midday",
+      "vo": {
+        "id": "vo-09a-village",
+        "file": "assets/audio/vo-09a-village.mp3",
+        "start": 103.8,
+        "end": 106.187,
+        "duration": 2.387,
+        "displayText": "Vào khu dân cư, giảm còn năm mươi.",
+        "ttsText": "Vào khu dân cư, giảm còn năm mươi."
+      },
+      "voPartB": {
+        "id": "vo-09b-right-why",
+        "file": "assets/audio/vo-09b-right-why.mp3",
+        "start": 108,
+        "end": 109.748,
+        "duration": 1.748,
+        "displayText": "Tài xế khó thấy bạn bên phải.",
+        "ttsText": "Tài xế khó thấy bạn bên phải."
+      },
+      "voPartC": {
+        "id": "vo-09c-pass-left",
+        "file": "assets/audio/vo-09c-pass-left.mp3",
+        "start": 110.4,
+        "end": 111.348,
+        "duration": 0.948,
+        "displayText": "Vượt bên trái.",
+        "ttsText": "Vượt bên trái."
+      },
+      "voPartD": {
+        "id": "vo-09d-alcohol",
+        "file": "assets/audio/vo-09d-alcohol.mp3",
+        "start": 113.15,
+        "end": 114.84,
+        "duration": 1.69,
+        "displayText": "Đã uống rượu bia thì không lái.",
+        "ttsText": "Đã uống rượu bia thì không lái."
+      },
+      "beats": {
+        "cardStart": 102.45,
+        "cardEnd": 103.65,
+        "rule1Start": 103.65,
+        "rule2WrongStart": 107.65,
+        "rule2RightStart": 110.25,
+        "rule3Start": 112.95
+      },
+      "keywords": {
+        "singleRuleShots": [
+          {
+            "start": 103.65,
+            "end": 107.65,
+            "stamp": "info",
+            "text": "Vào khu dân cư, giảm còn năm mươi.",
+            "subtitle": "Áp dụng với đa số đường làng",
+            "signAsset": "assets/signs/r420-residential.png"
+          },
+          {
+            "start": 107.65,
+            "end": 110.25,
+            "stamp": "wrong",
+            "text": "Tài xế khó thấy bạn bên phải.",
+            "subtitle": null
+          },
+          {
+            "start": 110.25,
+            "end": 112.95,
+            "stamp": "right",
+            "text": "Vượt bên trái.",
+            "subtitle": null
+          },
+          {
+            "start": 112.95,
+            "end": 116.95,
+            "stamp": "right",
+            "text": "Đã uống rượu bia thì không lái.",
+            "subtitle": null
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "id": "sfx-t9-card",
+          "file": "assets/audio/sfx-card-whoosh.mp3",
+          "start": 102.45,
+          "duration": 0.4,
+          "volume": 0.82
+        },
+        {
+          "id": "sfx-t9-brake-hard",
+          "file": "assets/audio/sfx-brake-hard.mp3",
+          "start": 107.8,
+          "duration": 0.55,
+          "volume": 0.88
+        },
+        {
+          "id": "sfx-t9-blinker",
+          "file": "assets/audio/sfx-blinker.mp3",
+          "start": 110.3,
+          "duration": 2.2,
+          "volume": 0.78
+        }
+      ],
+      "shots": [
+        {
+          "id": "T9-CARD",
+          "start": 102.45,
+          "end": 103.65,
+          "duration": 1.2,
+          "beat": "card",
+          "mood": "midday",
+          "action": "Thẻ toàn màn hình MẸO 09 · LUẬT ĐƯỜNG."
+        },
+        {
+          "id": "T9-A",
+          "start": 103.65,
+          "end": 107.65,
+          "duration": 4,
+          "beat": "right",
+          "mood": "midday",
+          "setpiece": "r420-sign",
+          "action": "Biển xanh R.420 trên lề phải, tốc độ giảm 60->50 (+1.555s)."
+        },
+        {
+          "id": "T9-B1",
+          "start": 107.65,
+          "end": 110.25,
+          "duration": 2.6,
+          "beat": "impact",
+          "mood": "midday",
+          "curveAmount": 0,
+          "doubleYellow": false,
+          "action": "Anh Nam định lách bên phải xe tải -> xe tải ép nhẹ lề -> phanh kịp (không va chạm! +0.425s)."
+        },
+        {
+          "id": "T9-B2",
+          "start": 110.25,
+          "end": 112.95,
+          "duration": 2.7,
+          "beat": "right",
+          "mood": "midday",
+          "curveAmount": 0,
+          "doubleYellow": false,
+          "action": "Đường thẳng vạch đứt vàng, làn ngược chiều trống -> bật xi-nhan trái Vision chớp sáng, vượt trái gọn rồi nhập làn phải (+1.675s)."
+        },
+        {
+          "id": "T9-C",
+          "start": 112.95,
+          "end": 116.95,
+          "duration": 4,
+          "beat": "right",
+          "mood": "midday",
+          "setpiece": "checkpoint",
+          "action": "Chốt CSGT + máy đo nồng độ cồn tiếng Việt 0.00 mg/L · AN TOÀN (+2.035s)."
+        }
+      ]
+    },
+    {
+      "id": "checklist",
+      "tipNum": 9.5,
+      "title": "TRƯỚC KHI ĐI (KHÔNG VO — 5x 1.0s Ting SFX)",
+      "chapterCard": null,
+      "topBadge": "TRƯỚC KHI ĐI",
+      "start": 116.95,
+      "end": 121.95,
+      "duration": 5,
+      "mood": "afternoon",
+      "vo": null,
+      "beats": {
+        "checklistStart": 116.95,
+        "checklistTings": [
+          117.1,
+          118.1,
+          119.1,
+          120.1,
+          121.1
+        ]
+      },
+      "keywords": {
+        "heading": "TRƯỚC KHI ĐI",
+        "checklist": [
+          {
+            "at": 116.95,
+            "label": "Mũ bảo hiểm"
+          },
+          {
+            "at": 117.95,
+            "label": "Bản đồ offline"
+          },
+          {
+            "at": 118.95,
+            "label": "Áo mưa"
+          },
+          {
+            "at": 119.95,
+            "label": "Bằng lái + giấy tờ xe"
+          },
+          {
+            "at": 120.95,
+            "label": "Lưu Zalo Sen's"
+          }
+        ]
+      },
+      "sfx": [
+        {
+          "id": "sfx-ck-ting-1",
+          "file": "assets/audio/sfx-ting.mp3",
+          "start": 117.1,
+          "duration": 0.4,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-ck-ting-2",
+          "file": "assets/audio/sfx-ting.mp3",
+          "start": 118.1,
+          "duration": 0.4,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-ck-ting-3",
+          "file": "assets/audio/sfx-ting.mp3",
+          "start": 119.1,
+          "duration": 0.4,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-ck-ting-4",
+          "file": "assets/audio/sfx-ting.mp3",
+          "start": 120.1,
+          "duration": 0.4,
+          "volume": 0.85
+        },
+        {
+          "id": "sfx-ck-ting-5",
+          "file": "assets/audio/sfx-ting.mp3",
+          "start": 121.1,
+          "duration": 0.4,
+          "volume": 0.85
+        }
+      ],
+      "shots": [
+        {
+          "id": "C1",
+          "start": 116.95,
+          "end": 119.45,
+          "duration": 2.5,
+          "beat": "checklist",
+          "mood": "afternoon",
+          "setpiece": "sens-house-day",
+          "action": "Sân nhà 3 tầng Sen's Homestay: mũ bảo hiểm cài quai, bản đồ offline, áo mưa."
+        },
+        {
+          "id": "C2",
+          "start": 119.45,
+          "end": 121.95,
+          "duration": 2.5,
+          "beat": "checklist",
+          "mood": "afternoon",
+          "setpiece": "sens-house-day",
+          "action": "Anh Nam vẫy tay sẵn sàng khởi hành (bằng lái + giấy tờ xe, lưu Zalo Sen's)."
+        }
+      ]
+    },
+    {
+      "id": "endcard",
+      "tipNum": 10,
+      "title": "KẾT — Ngôi Nhà 3 Tầng Sen's Homestay (7.25s)",
+      "chapterCard": null,
+      "topBadge": null,
+      "start": 121.95,
+      "end": 129.2,
+      "duration": 7.25,
+      "mood": "sunset",
+      "vo": {
+        "id": "vo-10-endcard",
+        "file": "assets/audio/vo-10-endcard.mp3",
+        "start": 124.25,
+        "end": 127.783,
+        "duration": 3.533,
+        "displayText": "Đi vui, về an toàn. Sen's Homestay chờ bạn.",
+        "ttsText": "Đi vui, về an toàn. Sen's Homestay chờ bạn."
+      },
+      "beats": {
+        "endKnobOffStart": 121.95,
+        "endKnobOffEnd": 124.15,
+        "endCardStart": 124.15,
+        "endCardEnd": 129.2
+      },
+      "keywords": {
+        "skyPlacement": "strictly-above-3story-roofline",
+        "headline": "ĐI VUI, VỀ AN TOÀN",
+        "brand": "Sen's Homestay",
+        "contact": "Zalo / Gọi: 082 294 6888"
+      },
+      "sfx": [
+        {
+          "id": "sfx-end-knob",
+          "file": "assets/audio/sfx-smartkey-turn.mp3",
+          "start": 122.4,
+          "duration": 0.45,
+          "volume": 0.9,
+          "note": "Xoay núm Smart Key về O tại sân Sen's Homestay"
+        }
+      ],
+      "shots": [
+        {
+          "id": "E0",
+          "start": 121.95,
+          "end": 124.15,
+          "duration": 2.2,
+          "beat": "right",
+          "mood": "sunset",
+          "setpiece": "sens-house-lit",
+          "action": "Chiều muộn vừa lên đèn: anh Nam đỗ Vision vào sân Sen's Homestay, xoay núm Smart Key về O, bước xuống chân áp phẳng y=0 & vẫy tay."
+        },
+        {
+          "id": "E1",
+          "start": 124.15,
+          "end": 126.35,
+          "duration": 2.2,
+          "beat": "endcard",
+          "mood": "sunset",
+          "setpiece": "sens-house-lit",
+          "action": "Camera kéo lùi nâng cao mượt mà lộ trọn 3 tầng Sen's Homestay lên đèn ấm + biển 'Sen's HOMESTAY' phát sáng; chữ trên khoảng trời trên mái."
+        },
+        {
+          "id": "E2",
+          "start": 126.35,
+          "end": 129.2,
+          "duration": 2.85,
+          "beat": "endcard",
+          "mood": "sunset",
+          "setpiece": "sens-house-lit",
+          "action": "Giữ toàn cảnh 3 tầng Sen's Homestay sáng đèn (5.05s) + dòng 'Zalo / Gọi: 082 294 6888' nổi bật trên nền trời; Đàn Tính kết gãy gọn lúc 129.05s."
+        }
+      ]
+    }
+  ],
+  "draftMode": "meo04-trau-gu-cho-nhap-draft-only"
+}

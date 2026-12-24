@@ -1,0 +1,14 @@
+{
+  "name": "thu-vien-cao-bang",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reusable zero-texture low-poly 3D Cao Bang environment library (.glb + side-by-side reference comparisons)",
+  "scripts": {
+    "build": "node scripts/export-and-render.mjs",
+    "grid": "node scripts/export-and-render.mjs --grid"
+  },
+  "dependencies": {
+    "three": "^0.186.0"
+  }
+}
