@@ -4,6 +4,7 @@
 !/.gitattributes
 !/README.md
 !/tap-1-nguon/
+!/tap-2-mac-kham/
 !/tap-3-mat-than/
 !/thu-vien-cao-bang/
 
@@ -26,6 +27,14 @@ __pycache__/
 /tap-3-mat-than/giong/puck/nghe-thu.mp3
 /tap-3-mat-than/giong/puck/cu-*.wav
 /tap-3-mat-than/giong/puck/hook/*-tho.wav
+
+# Tập 2: khung nháp, bản thu giọng gốc, bản cũ; ảnh chụp thật và ảnh duyệt có ghép ảnh thật
+/tap-2-mac-kham/ban-nhap/*
+!/tap-2-mac-kham/ban-nhap/.gitkeep
+/tap-2-mac-kham/giong/tho/
+/tap-2-mac-kham/phien-ban/
+/tap-2-mac-kham/anh-mau/
+/tap-2-mac-kham/hinh-duyet/
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/

@@ -6,10 +6,11 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | Thư mục | Nội dung |
 |---|---|
 | `tap-1-nguon/` | Tập 1: mẹo đi xe máy ở Cao Bằng (dự án HyperFrames). **Chỉ đọc**, vì tập Mắt Thần dùng lại xe, homestay, phông chữ và âm thanh ở đây |
+| `tap-2-mac-kham/` | Tập 2 "Anh bán mắm và quả mắc kham" (V6, 58,6 giây): kịch bản, nhân vật, cảnh, giọng đọc, lệnh xuất phim |
 | `tap-3-mat-than/` | Tập "Đi núi Mắt Thần mà không về được?": nhân vật, cảnh, chữ, giọng đọc, lệnh xuất phim |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
-**Giữ nguyên tên và vị trí ba thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
+**Giữ nguyên tên và vị trí bốn thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
 
 ## Cài đặt trên máy mới
 
@@ -26,6 +27,19 @@ npm run homestay
 ```
 
 `npm run homestay` dựng sẵn cảnh homestay cuối phim. Phải chạy một lần trước các lệnh khác.
+
+## Dựng tập Mắc Kham
+
+Cần thêm [Python](https://www.python.org) 3 và `numpy` (`pip install numpy`).
+
+```powershell
+cd tap-2-mac-kham
+npm ci
+npm run tieng
+npm run xuat
+```
+
+`npm run xuat` ra phim nháp 15 khung/giây ở `ban-nhap/phim-15fps.mp4`; bản 30 khung/giây là `npm run xuat -- 30`. Kịch bản ở `kich-ban.md`, lời và mốc giây ở `src/loi.mjs`, diễn biến và góc máy ở `src/phim.mjs`, thác Bản Giốc và suối Lê-nin ở `src/thac-suoi.mjs`, nhạc và tiếng động ở `scripts/tron-tieng.py`.
 
 ## Dựng tập Mắt Thần
 

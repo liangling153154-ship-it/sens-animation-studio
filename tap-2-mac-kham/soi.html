@@ -1,0 +1,16 @@
+<!doctype html><meta charset="utf-8" /><style>html,body{margin:0;background:#cfd6d8}</style>
+<script type="importmap">{"imports":{"three":"/tap-2-mac-kham/the-gioi/vendor/three.module.min.js"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { taoNguoi } from './src/nguoi.mjs'; import { VAI } from './src/vai.mjs'; import { taoDaoCu } from './src/dao-cu.mjs';
+import { taoPhanChieu, ganPhanChieu } from '/tap-3-mat-than/src/nhan-vat.mjs';
+const r = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.05; r.shadowMap.enabled = true;
+const s = new THREE.Scene(); s.background = new THREE.Color(0xcfd6d8); const sun = new THREE.DirectionalLight(0xffefd0, 2.2), f = new THREE.DirectionalLight(0xb8d4eb, 0.8); sun.position.set(2.2, 4.2, 4); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.02; f.position.set(-4, 3, -2);
+const san = new THREE.Mesh(new THREE.CircleGeometry(8, 48), new THREE.MeshStandardMaterial({ color: 0xb9c0bd })); san.rotation.x = -Math.PI / 2; san.receiveShadow = true; s.add(sun, f, new THREE.HemisphereLight(0xdcebf6, 0x75644a, 1.2), san);
+const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50), ng = {}, env = taoPhanChieu(THREE, r);
+for (const [k, v] of Object.entries(VAI)) { const n = (ng[k] = taoNguoi(THREE, v)); n.dat(() => 0, 0, 0, 0); s.add(n.group); n.group.visible = false; ganPhanChieu(n.group, env); }
+const dc = taoDaoCu(THREE), bay = new THREE.Group(); s.add(bay); { const a = [dc.chum('MẮM'), dc.chum('NƯỚC|TIÊN', { nen: '#2f7fae', mau: '#fff' }), dc.gao(), dc.qua(), dc.qua(true), dc.ro(), dc.binh(), dc.ghe(), dc.den()]; a.forEach((o, i) => { o.position.set(-1.6 + i * 0.42, i === 2 ? 0.1 : i === 6 ? 0.12 : i === 3 || i === 4 ? 0.05 : 0, 0); if (i === 3 || i === 4) o.scale.setScalar(4); bay.add(o); }); }
+function chup(w, h, k, { goc = 0, mat = true, xa = 1.5, cao = 0.02, ...d }) { bay.visible = k === 'dc'; for (const n in ng) ng[n].group.visible = n === k; const t = new THREE.Vector3(0, 0.88, 0); if (ng[k]) { ng[k].mauDa(0x9fb86a, d.xanh ?? 0); ng[k].dung({ t: 1, ...d }); if (mat) t.copy(ng[k].tamMat()); else xa = 4.6; } else { t.set(0, 0.15, 0); xa = 7; cao = 1; } const a = goc * Math.PI / 180; cam.aspect = w / h; cam.position.set(t.x + Math.sin(a) * xa, t.y + cao, t.z + Math.cos(a) * xa); cam.lookAt(t); cam.updateProjectionMatrix(); r.setSize(w, h); r.render(s, cam); return r.domElement; }
+window.tam = (ds, cot, w, h) => { const c = document.createElement('canvas'); c.width = w * cot; c.height = h * Math.ceil(ds.length / cot); const x = c.getContext('2d'); ds.forEach(([k, o], i) => x.drawImage(chup(w, h, k, o), (i % cot) * w, Math.floor(i / cot) * h)); return c.toDataURL('image/jpeg', 0.92); };
+window.ready = true;
+</script>

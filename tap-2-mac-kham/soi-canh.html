@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8" /><style>html,body{margin:0}</style>
+<script type="importmap">{"imports":{"three":"/tap-2-mac-kham/the-gioi/vendor/three.module.min.js"}}</script>
+<script type="module">
+import { THREE, taoMay, taoXua, taoSan, taoPhanChieu, ganPhanChieu } from './src/canh.mjs'; import { taoNguoi } from './src/nguoi.mjs'; import { VAI } from './src/vai.mjs';
+const W = 540, H = 960, r = taoMay(undefined, W, H), env = taoPhanChieu(THREE, r), x = await taoXua(r); const s = await taoSan(r, env);
+const mam = taoNguoi(THREE, VAI.mam), nam = taoNguoi(THREE, VAI.nam); for (const n of [mam, nam]) ganPhanChieu(n.group, env); x.scene.add(mam.group); s.scene.add(nam.group);
+const cam = new THREE.PerspectiveCamera(40, W / H, 0.05, 220);
+window.tam = (ds, cot) => { const c = document.createElement('canvas'), k = 0.6; c.width = W * k * cot; c.height = H * k * Math.ceil(ds.length / cot); const g = c.getContext('2d'); ds.forEach(([mode, p, t, vt = [0, 0, 0], yaw = 0, fov = 40], i) => { cam.fov = fov; cam.position.set(...p); cam.lookAt(...t); cam.updateProjectionMatrix(); let sc; if (mode === 'san') { sc = s.scene; nam.dat(() => vt[1], vt[0], vt[2], yaw); nam.dung({ t: 1, expression: 'happy' }); s.trau.group.position.set(-1.7, 0.03, 2.4); s.trau.group.rotation.y = -0.6; s.trau.dang({ t: 1 }); s.key.position.set(1.2, 3.2, 4.6); s.key.target.position.set(0, 0.8, 2); s.am.position.set(0.3, 1.2, 2.4); } else { sc = x.scene; x.w.setState({ t: 1, mode, treeSunbeams: 0, sunSparkles: 1 }); x.bong(vt); mam.dat(() => vt[1], vt[0], vt[2], yaw); mam.dung({ t: 1, expression: 'toe' }); } r.render(sc, cam); g.drawImage(r.domElement, (i % cot) * W * k, Math.floor(i / cot) * H * k, W * k, H * k); }); return c.toDataURL('image/jpeg', 0.9); };
+const ten = []; s.nha.traverse((o) => { if (o.isGroup && o.name) ten.push(o.name); }); window.tt = { ten, hop: new THREE.Box3().setFromObject(s.nha), sangTrau: new THREE.Box3().setFromObject(s.trau.group) };
+window.ready = true;
+</script>
