@@ -9,7 +9,7 @@ import { timChrome } from './may-chup.mjs';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const proj = path.resolve(here, '..');
 const rootDir = path.resolve(proj, '..');
-const out = path.join(proj, 'anh-kiem-tra');
+const out = path.join(proj, 'anh-kiem-tra'); fs.mkdirSync(out, { recursive: true });
 const args = process.argv.slice(2);
 const audit = args.includes('--audit');
 let cams = args.filter((a) => !a.startsWith('--'));

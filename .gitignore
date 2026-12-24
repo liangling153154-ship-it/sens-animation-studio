@@ -16,6 +16,8 @@
 node_modules/
 .venv/
 __pycache__/
+.hyperframes/
+.thumbnails/
 /tap-3-mat-than/ban-nhap/
 /tap-3-mat-than/ban-dang/
 /tap-3-mat-than/anh-kiem-tra/
