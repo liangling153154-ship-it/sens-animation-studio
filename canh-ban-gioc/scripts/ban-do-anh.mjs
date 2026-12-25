@@ -1,0 +1,3 @@
+// node scripts/ban-do-anh.mjs → ban-nhap/ban-do.json: cao độ và loại đất theo ô, để soi mặt bằng
+import fs from 'node:fs'; import { moTrang, proj } from './may-chup.mjs'; const t0 = Date.now();
+await moTrang('ban-nhap/trong.html', async (p) => { console.log('nạp', Date.now() - t0, 'ms'); const o = await p.evaluate((x0, z0, n, m, b) => { const { dat, loai } = window.BD, Y = [], L = []; for (let j = 0; j < m; j++) for (let i = 0; i < n; i++) { const x = x0 + i * b, z = z0 + j * b; Y.push(+dat(x, z).toFixed(2)); L.push(loai(x, z)); } return { Y, L, LEN: window.BD.LEN.filter((_, i) => i % 6 === 0).map((q) => [q.x, q.z, q.y]) }; }, -290, -290, 250, 225, 2); fs.writeFileSync(`${proj}/ban-nhap/ban-do.json`, JSON.stringify(o)); console.log(Date.now() - t0, 'ms'); });

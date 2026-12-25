@@ -12,6 +12,7 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `canh-ngoc-con/` | Cảnh thung lũng Ngọc Côn theo bản đồ thật, đường leo đá vôi, mỏm ngắm bình minh; kèm clip thử 10 giây Nam leo núi |
 | `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
 | `canh-thang-hen/` | Hồ Thang Hen: bè tre, thuyền, xích đu, vòm lá, khúc cua; trời sáng, chiều, hoàng hôn; kèm clip thử 8 giây |
+| `canh-ban-gioc/` | Thác Bản Giốc và sông Quây Sơn: bãi sỏi, bè, cột mốc 836 (2), bậc đá lên tầng 2 ngay sau cột mốc, hồ nhỏ, chỗ ngắm tầng 2; kèm clip thử 15 giây |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
 **Giữ nguyên tên và vị trí các thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
@@ -79,6 +80,19 @@ npm run xem
 ```
 
 Ra năm ảnh trong `ban-nhap/`. Ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách đổi trời, cách gọi cảnh từ phim khác và cách làm clip thử 8 giây ghi ở `kich-ban.md`. Cảnh này đang chờ duyệt.
+
+## Dựng cảnh thác Bản Giốc
+
+```powershell
+cd canh-ban-gioc
+npm ci
+node scripts/chup.mjs thu 1080x1920 bai moc tang2   # ảnh thử, ra ở ban-nhap/
+node scripts/quay-thu.mjs phan 0 225                # clip thử 15 giây, có thể chia 3 phần chạy song song
+python scripts/tieng-quay.py
+bash scripts/ghep-quay.sh
+```
+
+Cách đặt Nam vào từng chỗ và lưu ý khi viết lời nằm trong `canh-ban-gioc/kich-ban.md`.
 
 ## Dựng tập Mắt Thần
 

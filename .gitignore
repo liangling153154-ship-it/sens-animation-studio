@@ -10,6 +10,7 @@
 !/canh-ngoc-con/
 !/canh-deo-ma-phuc/
 !/canh-thang-hen/
+!/canh-ban-gioc/
 !/thu-vien-cao-bang/
 
 # Khóa và thông tin riêng
@@ -70,6 +71,12 @@ __pycache__/
 !/canh-thang-hen/ban-nhap/.gitkeep
 /canh-thang-hen/tu-lieu.md
 /canh-thang-hen/3-goc-phac.jpg
+
+# Thác Bản Giốc: khung nháp; ghi chú tư liệu có tên và link ảnh của người khác, phác trên ảnh thật
+/canh-ban-gioc/ban-nhap/*
+!/canh-ban-gioc/ban-nhap/.gitkeep
+/canh-ban-gioc/tu-lieu.md
+/canh-ban-gioc/4-goc-phac.jpg
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/
