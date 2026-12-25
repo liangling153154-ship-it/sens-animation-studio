@@ -11,6 +11,7 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `tap-4-dap-nhim/` | Tập hạt dẻ "Đập nhím" (V7, 57,3 giây): vườn dẻ Trùng Khánh, ông bà, trâu, đoạn kết nhà Sen's |
 | `canh-ngoc-con/` | Cảnh thung lũng Ngọc Côn theo bản đồ thật, đường leo đá vôi, mỏm ngắm bình minh; kèm clip thử 10 giây Nam leo núi |
 | `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
+| `canh-thang-hen/` | Hồ Thang Hen: bè tre, thuyền, xích đu, vòm lá, khúc cua; trời sáng, chiều, hoàng hôn; kèm clip thử 8 giây |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
 **Giữ nguyên tên và vị trí các thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
@@ -68,6 +69,16 @@ npm run xem
 Ra ba ảnh trong `ban-nhap/`. Ảnh mẫu để so nằm ở `hinh-duyet/`. Clip thử 10 giây: `node scripts/thu-leo.mjs phan 0 150`, `python scripts/tieng-leo.py`, `bash scripts/ghep-leo.sh`. Cách gọi cảnh này từ phim khác ghi ở `kich-ban.md`.
 
 Phim nào có cảnh Ngọc Côn thì khi đăng phải ghi: "© OpenStreetMap contributors".
+
+## Dựng cảnh hồ Thang Hen
+
+```powershell
+cd canh-thang-hen
+npm ci
+npm run xem
+```
+
+Ra năm ảnh trong `ban-nhap/`. Ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách đổi trời, cách gọi cảnh từ phim khác và cách làm clip thử 8 giây ghi ở `kich-ban.md`. Cảnh này đang chờ duyệt.
 
 ## Dựng tập Mắt Thần
 

@@ -1,0 +1,10 @@
+{
+  "name": "canh-thang-hen",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "xem": "node scripts/chup.mjs xem 1080x1920 be cua baico thuyen toancanh"
+  },
+  "dependencies": { "puppeteer-core": "^26.3.0" }
+}

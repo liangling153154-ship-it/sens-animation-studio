@@ -9,6 +9,7 @@
 !/tap-4-dap-nhim/
 !/canh-ngoc-con/
 !/canh-deo-ma-phuc/
+!/canh-thang-hen/
 !/thu-vien-cao-bang/
 
 # Khóa và thông tin riêng
@@ -63,6 +64,12 @@ __pycache__/
 /canh-deo-ma-phuc/anh-mau/
 /canh-deo-ma-phuc/phien-ban/
 /canh-deo-ma-phuc/hinh-duyet/
+
+# Hồ Thang Hen: khung nháp; ghi chú tư liệu có tên và link ảnh của người khác
+/canh-thang-hen/ban-nhap/*
+!/canh-thang-hen/ban-nhap/.gitkeep
+/canh-thang-hen/tu-lieu.md
+/canh-thang-hen/3-goc-phac.jpg
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/
