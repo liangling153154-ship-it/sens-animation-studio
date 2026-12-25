@@ -8,9 +8,12 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `tap-1-nguon/` | Tập 1: mẹo đi xe máy ở Cao Bằng (dự án HyperFrames). **Chỉ đọc**, vì tập Mắt Thần dùng lại xe, homestay, phông chữ và âm thanh ở đây |
 | `tap-2-mac-kham/` | Tập 2 "Anh bán mắm và quả mắc kham" (V6, 58,6 giây): kịch bản, nhân vật, cảnh, giọng đọc, lệnh xuất phim |
 | `tap-3-mat-than/` | Tập "Đi núi Mắt Thần mà không về được?": nhân vật, cảnh, chữ, giọng đọc, lệnh xuất phim |
+| `tap-4-dap-nhim/` | Tập hạt dẻ "Đập nhím" (V7, 57,3 giây): vườn dẻ Trùng Khánh, ông bà, trâu, đoạn kết nhà Sen's |
+| `canh-ngoc-con/` | Cảnh thung lũng Ngọc Côn theo bản đồ thật, đường leo đá vôi, mỏm ngắm bình minh; kèm clip thử 10 giây Nam leo núi |
+| `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
-**Giữ nguyên tên và vị trí bốn thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
+**Giữ nguyên tên và vị trí các thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
 
 ## Cài đặt trên máy mới
 
@@ -40,6 +43,31 @@ npm run xuat
 ```
 
 `npm run xuat` ra phim nháp 15 khung/giây ở `ban-nhap/phim-15fps.mp4`; bản 30 khung/giây là `npm run xuat -- 30`. Kịch bản ở `kich-ban.md`, lời và mốc giây ở `src/loi.mjs`, diễn biến và góc máy ở `src/phim.mjs`, thác Bản Giốc và suối Lê-nin ở `src/thac-suoi.mjs`, nhạc và tiếng động ở `scripts/tron-tieng.py`.
+
+## Dựng tập hạt dẻ "Đập nhím"
+
+```powershell
+cd tap-4-dap-nhim
+npm ci
+npm run tieng
+npm run xuat
+```
+
+`npm run tieng` trộn tiếng cả phim (V7). `npm run xuat` ra `ban-nhap/phim-15fps.mp4`. Xem nhanh vài khung: `node scripts/xem-moc.mjs thu 6 330 0 8.5 20.6 55`. Kịch bản ở `kich-ban.md`, mốc từng câu ở `src/loi.mjs`, góc máy ở `src/phim.mjs`.
+
+Dùng lại cho tập mới: nhà Sen's `src/nha.mjs`, vườn dẻ `src/vuon-de.mjs`, ông bà và khách `src/nguoi.mjs`. Giọng Nam nói "À lối nỏ!" đã duyệt là `giong/n9.wav`; nói gọn, liền một hơi, nhấn vào "lối".
+
+## Dựng cảnh Ngọc Côn
+
+```powershell
+cd canh-ngoc-con
+npm ci
+npm run xem
+```
+
+Ra ba ảnh trong `ban-nhap/`. Ảnh mẫu để so nằm ở `hinh-duyet/`. Clip thử 10 giây: `node scripts/thu-leo.mjs phan 0 150`, `python scripts/tieng-leo.py`, `bash scripts/ghep-leo.sh`. Cách gọi cảnh này từ phim khác ghi ở `kich-ban.md`.
+
+Phim nào có cảnh Ngọc Côn thì khi đăng phải ghi: "© OpenStreetMap contributors".
 
 ## Dựng tập Mắt Thần
 

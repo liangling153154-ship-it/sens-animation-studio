@@ -1,0 +1,10 @@
+// node scripts/xuat.mjs → dựng 3 giây × 15 hình vào ban-nhap/khung/ rồi ghép với ban-nhap/tieng.wav. Hai tiến trình chạy song song. node scripts/xuat.mjs thu → bảng xem nhanh ban-nhap/bang.jpg
+import fs from 'node:fs'; import { spawn, spawnSync } from 'node:child_process'; import { moTrang, anh, proj } from './may-chup.mjs';
+const thu = process.argv[2] === 'thu', fps = 15, DAI = 3, d = `${proj}/ban-nhap/${thu ? 'thu' : 'khung-mo'}`, buoc = thu ? 4 : 1; fs.mkdirSync(d, { recursive: true }); const t0 = Date.now(); let k = 0;
+const CHI = process.env.CHI?.split('-').map(Number); // CHI=31-52: chỉ dựng lại các khung ấy
+const phan = process.argv[2] === 'phan' ? +process.argv[3] : -1, ve = (a, b) => moTrang('phim.html', async (p) => { for (let i = a; i < DAI * fps; i += b) { if (CHI && (i < CHI[0] || i > CHI[1])) continue; fs.writeFileSync(`${d}/${String(i / buoc).padStart(5, '0')}.jpg`, anh(await p.evaluate((t, w, h, n) => window.khung(t, w, h, 0.95, n), i / fps, thu ? 270 : 1080, thu ? 480 : 1920, thu ? 1 : 1.5))); k++; } if (a === 0) console.log('hở bánh (m)', await p.evaluate(() => window.hoBanh())); });
+if (phan >= 0) process.exit(await ve(phan, 2) ? 1 : 0);
+const loi = thu ? await ve(0, buoc) : (await Promise.all([0, 1].map((q) => new Promise((x) => spawn(process.execPath, [process.argv[1], 'phan', q], { stdio: 'inherit' }).on('exit', x))))).some(Boolean);
+if (loi) process.exit(1); const vf = 'scale=in_range=full:out_range=tv:out_color_matrix=bt709,format=yuv420p';
+const a = thu ? ['-i', `${d}/%05d.jpg`, '-vf', 'tile=12x1', '-frames:v', '1', '-q:v', '2', `${proj}/ban-nhap/bang.jpg`] : ['-framerate', '15', '-i', `${d}/%05d.jpg`, '-i', `${proj}/ban-nhap/tieng-mo.wav`, '-vf', vf, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-c:a', 'aac', '-b:a', '192k', '-t', '3', '-movflags', '+faststart', `${proj}/ban-nhap/mo-dau.mp4`];
+const e = spawnSync('ffmpeg', ['-v', 'error', '-y', ...a], { stdio: 'inherit' }); console.log(e.status ? 'HỎNG' : 'XONG', k, 'khung', ((Date.now() - t0) / 1000).toFixed(0), 'giây'); process.exit(e.status);

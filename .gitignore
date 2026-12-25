@@ -6,6 +6,9 @@
 !/tap-1-nguon/
 !/tap-2-mac-kham/
 !/tap-3-mat-than/
+!/tap-4-dap-nhim/
+!/canh-ngoc-con/
+!/canh-deo-ma-phuc/
 !/thu-vien-cao-bang/
 
 # Khóa và thông tin riêng
@@ -35,6 +38,31 @@ __pycache__/
 /tap-2-mac-kham/phien-ban/
 /tap-2-mac-kham/anh-mau/
 /tap-2-mac-kham/hinh-duyet/
+
+# Tập 4 Đập nhím: khung nháp, bản cũ, ảnh chụp thật, bản thu gốc, clip mẫu của người khác, mẫu giọng không dùng
+/tap-4-dap-nhim/ban-nhap/*
+!/tap-4-dap-nhim/ban-nhap/.gitkeep
+/tap-4-dap-nhim/phien-ban/
+/tap-4-dap-nhim/anh-mau/
+/tap-4-dap-nhim/giong/tho/
+/tap-4-dap-nhim/giong/mau/
+/tap-4-dap-nhim/giong/chon/*
+!/tap-4-dap-nhim/giong/chon/v4/
+/tap-4-dap-nhim/giong/chon/v4/*
+!/tap-4-dap-nhim/giong/chon/v4/v4-cuoi-B.wav
+!/tap-4-dap-nhim/giong/chon/v7/
+/tap-4-dap-nhim/giong/chon/v7/*
+!/tap-4-dap-nhim/giong/chon/v7/dan-A.wav
+
+# Cảnh Ngọc Côn, đèo Mã Phục: khung nháp, bản cũ, ảnh của người khác chỉ để nhìn
+/canh-ngoc-con/ban-nhap/*
+!/canh-ngoc-con/ban-nhap/.gitkeep
+/canh-ngoc-con/tham-khao/
+/canh-deo-ma-phuc/ban-nhap/*
+!/canh-deo-ma-phuc/ban-nhap/.gitkeep
+/canh-deo-ma-phuc/anh-mau/
+/canh-deo-ma-phuc/phien-ban/
+/canh-deo-ma-phuc/hinh-duyet/
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/

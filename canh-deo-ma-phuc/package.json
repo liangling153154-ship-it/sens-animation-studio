@@ -1,0 +1,10 @@
+{
+  "name": "canh-deo-ma-phuc",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "xem": "node scripts/chup.mjs"
+  },
+  "dependencies": { "puppeteer-core": "^26.3.0" }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "tap-4-dap-nhim",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "xem-thu": "node scripts/xem-thu.mjs",
+    "tieng": "python scripts/tron-tieng.py && python scripts/tieng-v7.py A",
+    "xuat": "node scripts/xuat.mjs"
+  },
+  "dependencies": { "puppeteer-core": "^26.3.0" }
+}

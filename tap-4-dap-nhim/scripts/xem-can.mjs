@@ -1,0 +1,6 @@
+// CAT=w:h:x:y node scripts/xem-can.mjs tên cột rộng t1 t2 ... → như xem-moc nhưng cắt cận một vùng của khung 540x960; ảnh từng giây nằm ở ban-nhap/xc-<tên>/
+import fs from 'node:fs'; import { spawnSync } from 'node:child_process'; import { moTrang, anh, proj } from './may-chup.mjs';
+const [ten, cot, rong, ...ds] = process.argv.slice(2), d = `${proj}/ban-nhap/xc-${ten}`, w = +(process.env.W ?? 540), h = Math.round((w * 16) / 9); fs.mkdirSync(d, { recursive: true });
+const loi = await moTrang('phim.html', async (p) => { for (let i = 0; i < ds.length; i++) fs.writeFileSync(`${d}/${String(i).padStart(3, '0')}.jpg`, anh(await p.evaluate((t, w, h) => { try { return window.khung(t, w, h); } catch (e) { throw new Error('giây ' + t + ' ' + e.stack); } }, +ds[i], w, h))); });
+if (!loi) spawnSync('ffmpeg', ['-v', 'error', '-y', '-framerate', '1', '-i', `${d}/%03d.jpg`, '-vf', `trim=end_frame=${ds.length},${process.env.CAT ? `crop=${process.env.CAT},` : ''}scale=${rong}:-2:flags=lanczos,tile=${cot}x${Math.ceil(ds.length / cot)}:padding=4`, '-frames:v', '1', '-q:v', '2', `${proj}/ban-nhap/${ten}.jpg`], { stdio: 'inherit' });
+console.log(loi ? 'HỎNG' : `xong ${ten}`); process.exit(loi ? 1 : 0);

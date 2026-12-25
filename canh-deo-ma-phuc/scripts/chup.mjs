@@ -1,0 +1,7 @@
+// node scripts/chup.mjs <tên> <rộng> <góc> [góc...] → chụp các góc máy đặt tên trong src/phim.mjs vào ban-nhap/<tên>-<góc>.jpg; có hơn một góc thì ghép thêm ban-nhap/<tên>.jpg
+// NET=2: vẽ to gấp đôi rồi thu lại cho mịn. GOI='{"cam":[x,y,z],"nhin":[x,y,z],"fov":60}' với góc "tuy" → góc máy bất kỳ
+import fs from 'node:fs'; import { spawnSync } from 'node:child_process'; import { moTrang, anh, proj } from './may-chup.mjs';
+const [ten, rong, ...goc] = process.argv.slice(2), w = +rong, h = Math.round((w * 16) / 9), t0 = Date.now();
+const loi = await moTrang('phim.html', async (p) => { console.log('dựng xong sau', ((Date.now() - t0) / 1000).toFixed(1), 'giây', JSON.stringify(await p.evaluate(() => window.thongTin()))); for (const g of goc) { const t = Date.now(); fs.writeFileSync(`${proj}/ban-nhap/${ten}-${g}.jpg`, anh(await p.evaluate((g, w, h, tuy, net) => window.chup(g, w, h, 0.95, tuy, net), g, w, h, process.env.GOI ? JSON.parse(process.env.GOI) : null, +(process.env.NET ?? 1)))); console.log(g, Date.now() - t, 'ms', JSON.stringify(await p.evaluate(() => window.thongTin()))); } }, { w, h });
+if (!loi && goc.length > 1) spawnSync('ffmpeg', ['-v', 'error', '-y', ...goc.flatMap((g) => ['-i', `${proj}/ban-nhap/${ten}-${g}.jpg`]), '-filter_complex', `hstack=inputs=${goc.length}`, '-frames:v', '1', '-q:v', '2', `${proj}/ban-nhap/${ten}.jpg`], { stdio: 'inherit' });
+process.exit(loi ? 1 : 0);
