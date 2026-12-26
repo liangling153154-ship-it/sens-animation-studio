@@ -7,6 +7,8 @@
 !/tap-2-mac-kham/
 !/tap-3-mat-than/
 !/tap-4-dap-nhim/
+!/tap-6-phong-chill/
+!/tap-8-phong-cam/
 !/canh-ngoc-con/
 !/canh-deo-ma-phuc/
 !/canh-thang-hen/
@@ -57,6 +59,12 @@ __pycache__/
 !/tap-4-dap-nhim/giong/chon/v7/
 /tap-4-dap-nhim/giong/chon/v7/*
 !/tap-4-dap-nhim/giong/chon/v7/dan-A.wav
+
+# Hai tập phòng Sen's (tập 6, tập 8): khung nháp, bản thu giọng gốc chưa cắt
+/tap-6-phong-chill/ban-nhap/
+/tap-6-phong-chill/giong/tho/
+/tap-8-phong-cam/ban-nhap/
+/tap-8-phong-cam/giong/tho/
 
 # Cảnh Ngọc Côn, đèo Mã Phục: khung nháp, bản cũ, ảnh của người khác chỉ để nhìn
 /canh-ngoc-con/ban-nhap/*

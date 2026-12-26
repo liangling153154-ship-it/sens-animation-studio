@@ -9,6 +9,8 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `tap-2-mac-kham/` | Tập 2 "Anh bán mắm và quả mắc kham" (V6, 58,6 giây): kịch bản, nhân vật, cảnh, giọng đọc, lệnh xuất phim |
 | `tap-3-mat-than/` | Tập "Đi núi Mắt Thần mà không về được?": nhân vật, cảnh, chữ, giọng đọc, lệnh xuất phim |
 | `tap-4-dap-nhim/` | Tập hạt dẻ "Đập nhím" (V7, 57,3 giây): vườn dẻ Trùng Khánh, ông bà, trâu, đoạn kết nhà Sen's |
+| `tap-6-phong-chill/` | Tập 6 (23,2 giây): anh Nam và trâu nằm lì trong phòng Sen's xem máy chiếu; mô hình phòng gỗ thông dùng lại được. Bản xem thử, chờ duyệt |
+| `tap-8-phong-cam/` | Tập 8 (26,8 giây): anh Nam và bé nghé nằm phòng tường cam xem máy chiếu; mô hình phòng cam, bé nghé, bộ làm mượt nhân vật. Bản xem thử, chờ duyệt |
 | `canh-ngoc-con/` | Cảnh thung lũng Ngọc Côn theo bản đồ thật, đường leo đá vôi, mỏm ngắm bình minh; kèm clip thử 10 giây Nam leo núi |
 | `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
 | `canh-thang-hen/` | Hồ Thang Hen: bè tre, thuyền, xích đu, vòm lá, khúc cua; trời sáng, chiều, hoàng hôn; kèm clip thử 8 giây |
@@ -60,6 +62,19 @@ npm run xuat
 `npm run tieng` trộn tiếng cả phim (V7). `npm run xuat` ra `ban-nhap/phim-15fps.mp4`. Xem nhanh vài khung: `node scripts/xem-moc.mjs thu 6 330 0 8.5 20.6 55`. Kịch bản ở `kich-ban.md`, mốc từng câu ở `src/loi.mjs`, góc máy ở `src/phim.mjs`.
 
 Dùng lại cho tập mới: nhà Sen's `src/nha.mjs`, vườn dẻ `src/vuon-de.mjs`, ông bà và khách `src/nguoi.mjs`. Giọng Nam nói "À lối nỏ!" đã duyệt là `giong/n9.wav`; nói gọn, liền một hơi, nhấn vào "lối".
+
+## Dựng hai tập phòng Sen's (tập 6, tập 8)
+
+```powershell
+cd tap-8-phong-cam      # hoặc tap-6-phong-chill
+npm install
+npm run tieng
+npm run xuat -- 15 1
+```
+
+Cần Python và `numpy` như tập Mắc Kham. Phim nháp ra ở `ban-nhap/phim-15fps.mp4`; số thứ hai là số Chrome chạy cùng lúc, máy yếu để 1. Xem nhanh vài khung: `node scripts/xem-moc.mjs thu 3 400 0.9 5.3 12.7`. Hình trên màn chiếu đã dựng sẵn trong `phim-chieu/`.
+
+Dùng lại cho tập mới: phòng cam `tap-8-phong-cam/src/phong.mjs`, bé nghé `src/nghe.mjs`, bộ làm mượt `src/muot.mjs` (gọi `lamMuot(THREE, nam.group)` sau khi nhân vật vào dáng, không phải sửa tệp nhân vật); phòng gỗ thông `tap-6-phong-chill/src/phong.mjs`.
 
 ## Dựng cảnh Ngọc Côn
 
