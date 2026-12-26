@@ -1,0 +1,10 @@
+{
+  "name": "canh-ba-quang",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "xem": "node scripts/chup.mjs xem 1080x1920 ngam cochay duong song leu may"
+  },
+  "dependencies": { "puppeteer-core": "^26.3.0" }
+}
