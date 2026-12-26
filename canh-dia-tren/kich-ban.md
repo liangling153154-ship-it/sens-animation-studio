@@ -1,6 +1,6 @@
 # Sân khấu làng giấy bản Dìa Trên
 
-Trạng thái: **ảnh tĩnh lần 2 đã chụp (`hinh-duyet/lan-2/`), dựng lại theo clip làm giấy thật, chờ duyệt.** Có clip nháp 8 giây ở ván băm, chưa có lời.
+Trạng thái: **cảnh đã duyệt**, dựng theo clip làm giấy thật, ảnh mẫu ở `hinh-duyet/lan-2/`. Có clip nháp 8 giây ở ván băm, chưa có lời.
 
 Mức dựng đã chọn: làng, núi, ruộng dựng đơn giản; cụm xưởng giấy và ngõ chuối dựng kỹ.
 

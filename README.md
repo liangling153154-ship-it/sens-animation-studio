@@ -104,7 +104,7 @@ npm ci
 npm run xem
 ```
 
-Ảnh thử ra ở `ban-nhap/`, ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách gọi cảnh từ phim khác và cách làm clip thử ghi ở `kich-ban.md` của từng thư mục. Hai cảnh này đang chờ duyệt.
+Ảnh thử ra ở `ban-nhap/`, ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách gọi cảnh từ phim khác và cách làm clip thử ghi ở `kich-ban.md` của từng thư mục. Cảnh làng giấy đã duyệt, cảnh đồi cỏ đang chờ duyệt.
 
 ## Dựng tập Mắt Thần
 
