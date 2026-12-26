@@ -13,6 +13,8 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
 | `canh-thang-hen/` | Hồ Thang Hen: bè tre, thuyền, xích đu, vòm lá, khúc cua; trời sáng, chiều, hoàng hôn; kèm clip thử 8 giây |
 | `canh-ban-gioc/` | Thác Bản Giốc và sông Quây Sơn: bãi sỏi, bè, cột mốc 836 (2), bậc đá lên tầng 2 ngay sau cột mốc, hồ nhỏ, chỗ ngắm tầng 2; kèm clip thử 15 giây |
+| `canh-dia-tren/` | Làng giấy bản Dìa Trên: cổng làng, ruộng lúa, ngõ chuối, xưởng giấy (băm vỏ cây, máng giấy, giàn ép, tường phơi); kèm clip thử 8 giây |
+| `canh-ba-quang/` | Đồi cỏ Ba Quáng hai mùa cỏ: lối mòn, dãy lều, ngựa trắng, biển mây, nhà sàn mái đỏ có hiên, gác, sàn ngắm; kèm clip thử 8 giây |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
 **Giữ nguyên tên và vị trí các thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
@@ -93,6 +95,16 @@ bash scripts/ghep-quay.sh
 ```
 
 Cách đặt Nam vào từng chỗ và lưu ý khi viết lời nằm trong `canh-ban-gioc/kich-ban.md`.
+
+## Dựng cảnh làng giấy Dìa Trên, đồi cỏ Ba Quáng
+
+```powershell
+cd canh-dia-tren      # hoặc canh-ba-quang
+npm ci
+npm run xem
+```
+
+Ảnh thử ra ở `ban-nhap/`, ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách gọi cảnh từ phim khác và cách làm clip thử ghi ở `kich-ban.md` của từng thư mục. Hai cảnh này đang chờ duyệt.
 
 ## Dựng tập Mắt Thần
 

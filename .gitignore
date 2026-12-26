@@ -11,6 +11,8 @@
 !/canh-deo-ma-phuc/
 !/canh-thang-hen/
 !/canh-ban-gioc/
+!/canh-dia-tren/
+!/canh-ba-quang/
 !/thu-vien-cao-bang/
 
 # Khóa và thông tin riêng
@@ -77,6 +79,23 @@ __pycache__/
 !/canh-ban-gioc/ban-nhap/.gitkeep
 /canh-ban-gioc/tu-lieu.md
 /canh-ban-gioc/4-goc-phac.jpg
+
+# Làng giấy Dìa Trên: khung nháp; ghi chú tư liệu có link ảnh, clip của người khác; ảnh lần 1 và sơ đồ đã lỗi thời; kịch bản phim chưa duyệt
+/canh-dia-tren/ban-nhap/*
+!/canh-dia-tren/ban-nhap/.gitkeep
+/canh-dia-tren/tu-lieu.md
+/canh-dia-tren/so-do-lang.png
+/canh-dia-tren/kich-ban-phim*.md
+/canh-dia-tren/hinh-duyet/2-cong-lang.jpg
+/canh-dia-tren/hinh-duyet/5-san-gia-bot.jpg
+/canh-dia-tren/hinh-duyet/6-mang-giay.jpg
+/canh-dia-tren/hinh-duyet/7-tuong-phoi.jpg
+/canh-dia-tren/hinh-duyet/8-xuong-giay.jpg
+
+# Đồi cỏ Ba Quáng: khung nháp; ghi chú tư liệu có link ảnh của người khác
+/canh-ba-quang/ban-nhap/*
+!/canh-ba-quang/ban-nhap/.gitkeep
+/canh-ba-quang/tu-lieu.md
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/
