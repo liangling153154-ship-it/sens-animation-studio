@@ -133,7 +133,7 @@ npm run xuat-hd
 | Anh Nam | `src/nam-moi.mjs`, mặt ở `src/mat-nam.mjs` |
 | Núi Mắt Thần | `src/nui-mat-than.mjs` (công tắc `NUI_MOI` ở `src/san-khau.mjs`) |
 | Con dốc, bãi xe, quán | `thu-vien-cao-bang/src/scenes/10-doc-mat-than.mjs` |
-| Chị Linh lễ tân (đang làm, chưa có trong phim) | `src/chi-linh.mjs`, `src/mat-linh.mjs` |
+| Chị Linh lễ tân (đã chốt: khăn thổ cẩm, sơ mi trắng ngà, quần chàm, bảng tên gỗ) | `src/chi-linh.mjs`, `src/mat-linh.mjs`. Gọi `taoChiLinh(THREE)`; dáng: `don`, `traoKhoa`, `chao`, `moi`, `goi`, `di`, `dung`. Đồ cũ: `{ khan: false, soMi: false }`. Xem ảnh: `node scripts/soi-linh.mjs xem-truoc` |
 | Lời và mốc giọng đọc | `loi-doc.txt`, `scripts/doc-puck.mjs` |
 | Nhạc, tiếng động | `scripts/tron-tieng.mjs` |
 

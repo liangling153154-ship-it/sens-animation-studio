@@ -19,9 +19,10 @@ sun.position.set(2.2, 4.2, 4); sun.castShadow = true; sun.shadow.mapSize.set(204
 Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 2.4, bottom: -1.2, near: 0.5, far: 12 }); fill.position.set(-4, 3, -2);
 const san = new THREE.Mesh(new THREE.CircleGeometry(6, 48), new THREE.MeshStandardMaterial({ color: 0xb9c0bd, roughness: 1 })); san.rotation.x = -Math.PI / 2; san.receiveShadow = true;
 scene.add(sun, sun.target, fill, new THREE.HemisphereLight(L.hemiSky, L.hemiGround, L.hemiIntensity), san);
-const env = taoPhanChieu(THREE, r), m = taoChiLinh(THREE), nam = taoNamMoi(THREE); scene.add(m.group, nam.group); for (const a of [m, nam]) ganPhanChieu(a.group, env);
+const env = taoPhanChieu(THREE, r), m1 = taoChiLinh(THREE), m2 = taoChiLinh(THREE, { khan: true, tapDe: true }), nam = taoNamMoi(THREE); let m = m1; scene.add(m1.group, m2.group, nam.group); m2.group.visible = false; for (const a of [m1, m2, nam]) ganPhanChieu(a.group, env);
 const cam = new THREE.PerspectiveCamera(24, 1, 0.05, 50), phang = () => 0;
-function chup(w, h, { goc = 0, cao = 1.0, nhin = 0.92, xa = 5.0, fov = 24, mat = false, tam = null, coNam = false, dang = () => m.don() }) {
+function chup(w, h, { goc = 0, cao = 1.0, nhin = 0.92, xa = 5.0, fov = 24, mat = false, tam = null, coNam = false, haiThu = false, dang = () => m.don() }) {
+  m = haiThu ? m2 : m1; m1.group.visible = !haiThu; m2.group.visible = haiThu;
   m.dat(phang, coNam ? 0.42 : 0, 0, coNam ? -0.12 : 0); dang(); nam.group.visible = coNam;
   if (coNam) { nam.dat(phang, -0.42, 0, 0.12); nam.mu(false); nam.dung({ expression: 'happy' }); }
   const t = new THREE.Vector3(0, nhin, 0), a = (goc * Math.PI) / 180;
@@ -34,12 +35,25 @@ const TAM = {
   than: [5, 768, [{}, { goc: 35 }, { goc: 90 }, { goc: 180 }, { goc: -30, dang: () => m.dung() }]],
   mat: [4, 480, [{ ...MAT }, { ...MAT, goc: 30, dang: bc('cuoi') }, { ...MAT, goc: 90 }, { ...MAT, goc: 160, cao: 0.15 }, { ...MAT, goc: -18, dang: bc('noi') }, { ...MAT, goc: 14, dang: bc('ngac') }, { ...MAT, goc: -14, dang: bc('lo') }, { ...MAT, goc: 12, dang: bc('cuoiTit') }]],
   can: [3, 640, [{ mat: true, cao: 0.0, xa: 1.25, goc: 22, dang: bc('mim') }, { tam: [0, 1.22, 0], cao: 0.06, xa: 1.3, goc: 8 }, { tam: [0, 0.08, 0.03], cao: 0.3, xa: 1.1, goc: 40 }]],
+  tapde: [4, 640, [{ tam: [0, 0.78, 0], cao: 0.12, xa: 1.9, goc: 12, dang: () => m.dung() }, { tam: [0, 0.78, 0], cao: 0.12, xa: 1.9, goc: 75, dang: () => m.dung() }, { tam: [0, 0.78, 0], cao: 0.12, xa: 1.9, goc: 165, dang: () => m.dung() }, { tam: [0, 0.78, 0], cao: 0.12, xa: 1.9, goc: 30 },
+    ...[0, 0.19, 0.376, 0.56].map((s, i) => ({ goc: [40, 40, 70, 0][i], nhin: 0.75, xa: 4, dang: () => m.di(s) }))]],
+  khan: [4, 640, [{ ...MAT, xa: 1.9 }, { ...MAT, xa: 1.9, goc: 40, dang: bc('cuoi') }, { ...MAT, xa: 1.9, goc: 90 }, { ...MAT, xa: 1.9, goc: 180, cao: 0.15 }, { ...MAT, xa: 1.9, goc: -140, cao: 0.2 }, { goc: 12 }, { goc: 35, dang: () => m.di(0.3) }, { goc: 12, haiThu: true, dang: () => m.dung({ expression: 'cuoi' }) }]],
   dang: [5, 700, [{ goc: 12, dang: () => m.chao() }, { goc: 15, dang: () => m.moi() }, { goc: -30, dang: () => m.goi() }, { goc: 35, dang: () => m.di(0.3, { expression: 'mim' }) }, { goc: 0, xa: 6.2, coNam: true, dang: () => m.don({ expression: 'cuoi' }) }]],
 };
 window.dsTam = Object.keys(TAM);
 window.tam = (ten) => {
   const [cot, H, ds] = TAM[ten], W = Math.floor(1920 / cot), c = document.createElement('canvas'); c.width = W * cot; c.height = H * Math.ceil(ds.length / cot); const x = c.getContext('2d');
   ds.forEach((o, i) => x.drawImage(chup(W, H, o), (i % cot) * W, Math.floor(i / cot) * H)); return c.toDataURL('image/jpeg', 0.93);
+};
+/** Một ảnh xem trước bộ đồ: toàn thân đưa chìa khoá, cận nửa người, đứng cạnh Nam. */
+window.xemTruoc = () => {
+  const c = document.createElement('canvas'); c.width = 1920; c.height = 1200; const x = c.getContext('2d');
+  x.drawImage(chup(800, 1200, { goc: 14, nhin: 0.85, cao: 1.0, xa: 4.6, dang: () => m.traoKhoa() }), 0, 0);
+  x.drawImage(chup(1120, 700, { tam: [0, 1.29, 0.05], goc: 8, cao: 0.05, xa: 2.45, dang: () => m.traoKhoa() }), 800, 0);
+  x.drawImage(chup(560, 500, { tam: [0, 0.9, 0], xa: 5.2, cao: 0.2, coNam: true, dang: () => m.don({ expression: 'cuoi' }) }), 800, 700);
+  x.drawImage(chup(560, 500, { tam: [0, 0.82, 0], xa: 4.6, cao: 0.2, goc: 50, dang: () => m.di(0.3) }), 1360, 700);
+  x.fillStyle = '#fff'; x.fillRect(797, 0, 6, 1200); x.fillRect(800, 697, 1120, 6); x.fillRect(1357, 700, 6, 500);
+  return c.toDataURL('image/jpeg', 0.94);
 };
 /** Ảnh gửi duyệt. */
 window.duyet = () => {

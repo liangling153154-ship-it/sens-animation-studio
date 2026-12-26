@@ -1,6 +1,7 @@
 /**
  * Chị Linh, lễ tân Sen's Homestay. Cùng kiểu dựng với Nam: đầu to, mắt lồi có mí, tay có ngón, chân tay liền khớp.
  * Tóc đen búi cao, mái bay ôm mặt, môi đỏ, dây chuyền mảnh; mặc đồ thường ngày: áo hồng nhạt thêu hoa sen, quần jean sáng, giày thể thao trắng.
+ * Tuỳ chọn: soMi = sơ mi trắng ngà cổ tàu, quần chàm ống suông, bảng tên gỗ (false: áo thun hồng, quần jean); khan = khăn thổ cẩm kẻ ô trùm đầu có tua (che búi tóc), tapDe = tạp dề chàm ngắn viền thổ cẩm.
  * Hệ toạ độ trong: +X trước, +Y lên, +Z phải. Lớp bọc ngoài: +Z trước, -X phải (như Nam).
  */
 import { khop2, banChan } from './nhan-vat.mjs';
@@ -42,10 +43,11 @@ const KIEU = {
   nam: { g: [1.35, 1.52], x: 0, cai: [[0.62, -0.62, -0.48], [0.42, -0.5, 0.76]] },
   xoe: { g: [0.05, 0.08], x: 0.12, cai: [[0.6, -0.06, -0.8], [0.72, -0.06, -0.69]] },
   moi: { g: [0.1, 0.16], x: 0.03, cai: [[0.72, 0.06, -0.69], [0.86, 0.06, -0.5]] },
+  kep: { g: [1.0, 1.0], x: 0, cai: [[0.74, -0.67, 0.02], [0.74, -0.67, 0.08]] },
   cam: { g: [0.62, 0.78], x: 0.02, cai: [[0.74, -0.52, -0.42], [0.9, -0.34, -0.26]] },
 };
 
-export function taoChiLinh(THREE) {
+export function taoChiLinh(THREE, { khan = true, tapDe = false, soMi = true } = {}) {
   const M = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.85, metalness: 0, ...o }), D = { side: THREE.DoubleSide };
   const DA = '#f8cfb8';
   const mat = {
@@ -53,7 +55,9 @@ export function taoChiLinh(THREE) {
     ao: M(0xf0b3ae, D), aoVien: M(0xe39c98, D), theu: M(0xfff6ee), quan: M(0x86a8cf), gau: M(0xb9cfe6, D), giay: M(0xf8f6f0, { roughness: 0.55, ...D }), de: M(0xe9e3d6), nhan: M(0xf0b3ae), day: M(0xffffff),
     vang: M(0xd9a441, { roughness: 0.32, metalness: 0.45 }), ngoc: M(0xfaf5ea, { roughness: 0.25 }), dtMay: M(0x20242b, { roughness: 0.35 }), manHinh: new THREE.MeshBasicMaterial({ color: 0xa9dcf0 }),
   };
-  const T = (cha, L, m, k) => them(THREE, cha, L, m, k);
+  if (soMi) { mat.ao.color.set(0xf8f1e4); mat.aoVien.color.set(0xeadfca); mat.theu.color.set(0xd42f58); mat.quan.color.set(0x2f3c60); mat.nhan.color.set(0xd42f58); }
+  const go = M(0xb07a45, { roughness: 0.7 }), goToi = M(0x7d5230, { roughness: 0.7 });
+  const T = (cha, L, m, k) => them(THREE, cha, L, m, k), T0 = (cha, L, m, k, UV) => them(THREE, cha, L, m, k, UV);
   const nhom = (cha, p = [0, 0, 0]) => { const g = new THREE.Group(); g.position.set(...p); cha.add(g); return g; };
   const group = new THREE.Group(); group.name = 'ChiLinh'; group.rotation.order = 'YXZ';
   const inner = nhom(group), than = nhom(inner); inner.rotation.y = -PI / 2; inner.scale.setScalar(CAO);
@@ -128,7 +132,7 @@ export function taoChiLinh(THREE) {
       lon(mat.toc2, [[s * 96, 10, 0.008, 0.006], [s * 99, -8, 0.009, 0.005], [s * 97, -28, 0.013, 0.003], [s * 92, -40, 0.017, 0.0004]], 0.45, 7); // tóc con trước tai
     }
     // búi cao hơi rối
-    const C = [-0.082, 0.182, 0], bui = nhom(dau, C); bui.rotation.z = 0.42;
+    const C = [-0.082, 0.182, 0], bui = nhom(dau, C); bui.rotation.z = 0.42; bui.visible = !khan;
     T(bui, khoiNgang([[-0.045, 0, 0.034, 0.036], [-0.026, 0, 0.055, 0.058], [0, 0, 0.061, 0.065], [0.026, 0, 0.051, 0.054], [0.043, 0, 0.026, 0.028]], 1, 12), mat.toc, 0.6);
     [[0.0, 0.5, 0.3, 0.059, 0], [1.9, 0.62, -0.35, 0.056, 1], [3.7, -0.5, 0.42, 0.054, 0], [5.1, 0.15, 0.85, 0.046, 1]].forEach(([p, nx, nz, r, k]) => {
       const e = new THREE.Euler(nx, 0, nz), q = Array.from({ length: 17 }, (_, i) => { const a = p + (i / 16) * 5.3, v = new THREE.Vector3(cos(a) * r, sin(a * 1.5 + p) * 0.012 + 0.008, sin(a) * r * 1.05).applyEuler(e); return v.toArray(); });
@@ -142,29 +146,148 @@ export function taoChiLinh(THREE) {
     T(bui, dai3(day, (i) => dv([day[i][0], 0, day[i][2]]), 0.0095, 0.009), mat.ao, 0.5);
   }
 
+  // ==================== KHĂN THỔ CẨM ====================
+  if (khan) {
+    const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+    x.fillStyle = '#d3203f'; x.fillRect(0, 0, N, N);
+    const SOC = [[0.02, 0.17, '#5b2a8c', 0.62], [0.2, 0.035, '#1f9a68', 0.85], [0.25, 0.012, '#f6d04a', 0.95], [0.3, 0.05, '#2c5cc4', 0.75], [0.37, 0.01, '#fff4e6', 0.95], [0.5, 0.1, '#ee3f86', 0.8], [0.63, 0.01, '#fff4e6', 0.95], [0.67, 0.05, '#1f9a68', 0.75], [0.74, 0.012, '#f6d04a', 0.95], [0.79, 0.035, '#2c5cc4', 0.85], [0.88, 0.05, '#8a1430', 0.7]];
+    for (const doc of [0, 1]) for (const [a, w, m, d] of SOC) { x.globalAlpha = d * (doc ? 0.72 : 1); x.fillStyle = m; if (doc) x.fillRect(a * N, 0, w * N, N); else x.fillRect(0, a * N, N, w * N); }
+    x.globalAlpha = 1;
+    const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+    const vaiK = M(0xffffff, { map: tex, roughness: 0.9, ...D }), O = 0.2, D2 = PI / 180;
+    /** Mảnh vải tĩnh: fn(u, v) → [điểm, toạ độ vải (m)]. */
+    const manh = (nu, nv, fn) => { const G = Array.from({ length: nv }, (_, i) => Array.from({ length: nu }, (_, j) => fn(j / (nu - 1), i / (nv - 1)))), UV = new Float32Array(G.flat().flatMap(([, t]) => [t[0] / O, t[1] / O])); return T0(dau, luoi(G.map((h) => h.map((p) => p[0])), { kin: false }), vaiK, 0.35, UV); };
+    // vải trùm từ trên trán ra sau, gom nếp về hai bên tai; ph: góc ngang quanh trục tai, th: góc từ trước ra sau
+    const T1 = 57, T2 = 196, PH = 17, RONG = 0.19, bung = dv([-0.5, 0.95, 0]);
+    const tren = (ph, th, them2 = 0) => {
+      const a = ph * D2, b = th * D2, d = [sin(a) * cos(b), sin(a) * sin(b), cos(a)], gan2 = Math.acos(kep(cham(d, bung), -1, 1));
+      const nep = 0.0042 * sin(th * 0.21 + 1.2 * cos(a)) * (1 - 0.55 * sin(a)) * ss(0, 14, th - T1);
+      return d.map((v) => v * (tia(d) + lerp(lerp(0.031, 0.026, ss(T1, 95, th)), lerp(0.045, 0.037, ss(T1, 95, th)), ss(0.28, 0.72, sin(a))) + 0.046 * Math.exp(-((gan2 / 0.62) ** 2)) + nep + them2));
+    };
+    const DAI = 0.185, duoi = (ph, t) => { const p2 = 90 + (ph - 90) * (1 - t ** 1.15), p = tren(p2, T2); return [p[0] - 0.012 * sin(PI * t) + 0.004 * sin(p2 * 0.16) * t, p[1] - DAI * t, p[2]]; };
+    manh(27, 30, (u, v) => { const ph = lerp(PH, 180 - PH, u), th = lerp(T1, T2, v); return [tren(ph, th), [(ph - 90) * D2 * RONG, th * D2 * RONG]]; });
+    manh(27, 10, (u, v) => { const ph = lerp(PH, 180 - PH, u), p2 = 90 + (ph - 90) * (1 - v ** 1.15); return [duoi(ph, v), [(p2 - 90) * D2 * RONG, T2 * D2 * RONG + DAI * v]]; });
+    const vienT = Array.from({ length: 31 }, (_, i) => tren(lerp(PH, 180 - PH, i / 30), T1, -0.001));
+    T(dau, dai3(vienT, (i) => dv(vienT[i]), 0.0042, 0.003), M(0xb81a3c, D), 0.4);
+    // tua vải nhiều màu, gộp theo màu cho nhẹ
+    const MAU = ['#e0245c', '#d3203f', '#1f9a68', '#ee3f86', '#5b2a8c', '#d3203f', '#2c5cc4', '#f2c33c'], gom = MAU.map(() => ({ V: [], I: [] }));
+    const tua = (p, huongT, l, i) => {
+      const lac = (bam(i, 3) - 0.5) * 0.012, q = [0, 0.5, 1].map((k) => cong(cong(p, [0, -1, 0], l * k * (0.85 + 0.3 * bam(i, 7))), huongT, 0.009 * k + lac * k * k)), S = dai3(q, () => dv([-1, 0, 0.35 * sign0(p[2])]), (u) => lerp(0.0025, 0.0013, u), 0.002), g = gom[i % MAU.length], n = g.V.length / 3;
+      g.V.push(...S.V); g.I.push(...S.I.map((e) => e + n));
+    }, sign0 = (v) => (v < 0 ? -1 : 1);
+    for (const s of [-1, 1]) for (let i = 0; i < 36; i++) { const t = (i + 0.5) / 36, p = duoi(s < 0 ? PH : 180 - PH, t); tua(p, [0, 0, sign0(p[2]) * (1 - t)], 0.042, i + (s > 0 ? 40 : 0)); }
+    // hai đầu khăn buộc sau tai, rủ xuống hai bên cổ
+    for (const s of [-1, 1]) {
+      const g = tren(s > 0 ? PH : 180 - PH, 186), z0 = abs(g[2]), truc = [[g[0] + 0.004, g[1] + 0.012, z0 - 0.004], [g[0] - 0.004, g[1] - 0.03, z0 + 0.007], [g[0] - 0.003, g[1] - 0.075, z0 + 0.004], [g[0] + 0.004, g[1] - 0.118, z0 + 0.006]], ben = (u, v) => { const [a, b, c] = muot(truc, v), w = lerp(0.009, 0.031, ss(0.1, 1, v)), k = u * 2 - 1; return [a + k * w * 0.72, b - 0.006 * (1 - k * k) * v, s * (c - k * w * 0.62 + 0.005 * cos(k * 5) * v)]; };
+      manh(9, 9, (u, v) => [ben(u, v), [0.07 + (u - 0.5) * 0.062, 0.02 + v * 0.13]]);
+      for (let i = 0; i < 16; i++) tua(ben((i + 0.5) / 16, 1), [(i - 7.5) * 0.06, 0, s * (7.5 - i) * 0.05], 0.042, i + (s > 0 ? 90 : 120));
+      cau(dau, 0.0125, M(0xb81a3c), [g[0] + 0.001, g[1] - 0.004, s * (z0 + 0.003)], [1.05, 0.85, 0.7], 8);
+    }
+    gom.forEach((g, i) => { if (g.V.length) T(dau, { V: new Float32Array(g.V), I: g.I }, M(MAU[i]), 0.6); });
+  }
+
   // ==================== THÂN ====================
   T(pelvisGroup, khoiNgang([[-0.138, 0, 0.045, 0.062], [-0.105, 0, 0.086, 0.12], [-0.06, 0, 0.103, 0.141], [-0.01, 0, 0.1, 0.135], [0.035, 0, 0.0925, 0.12], [0.07, 0, 0.0905, 0.1145]], 0.9, 20, 0.5), mat.quan, 0.55); // quần jean lưng cao
   T(torsoPivot, khoiNgang([[0.39, -0.003, 0.044, 0.048], [0.45, -0.003, 0.042, 0.044], [0.5, 0.001, 0.037, 0.038], [0.545, 0.006, 0.035, 0.0355], [0.61, 0.012, 0.034, 0.034]], 1, 12), mat.da, 0.35);
-  T(torsoPivot, raNgoai(luoi(THAN.map(([y, cx, rx, rz]) => bauDuc(y, cx, rx, rz, P_AO, 22, 0.5)), { dau: true, cuoi: true })), mat.ao, 0.5); // áo hồng nhạt, thả ngoài quần
-  const Y_CO = 0.4, nuaV = (y) => 0.95 * Math.sqrt(kep((y - Y_CO) / 0.084)); // cổ tròn
-  const HC = [0, 0.004, 0.012, 0.024, 0.038, 0.052, 0.068, 0.084].map((d) => Y_CO + d);
+  T(torsoPivot, raNgoai(luoi((soMi ? THAN.slice(0, -1) : THAN).map(([y, cx, rx, rz]) => bauDuc(y, cx, rx, rz, P_AO, 22, 0.5)), { dau: true, cuoi: true })), mat.ao, 0.5); // áo hồng nhạt, thả ngoài quần
+  const Y_CO = soMi ? 0.375 : 0.4, nuaV = soMi ? (y) => 0.6 * kep((y - Y_CO) / 0.109) ** 0.9 : (y) => 0.95 * Math.sqrt(kep((y - Y_CO) / 0.084)); // cổ xẻ nhỏ hoặc cổ tròn
+  const HC = (soMi ? [0, 0.012, 0.03, 0.05, 0.07, 0.09, 0.109] : [0, 0.004, 0.012, 0.024, 0.038, 0.052, 0.068, 0.084]).map((d) => Y_CO + d);
   T(torsoPivot, luoi(HC.map((y) => [-1, -0.66, -0.33, 0, 0.33, 0.66, 1].map((k) => diem(k * nuaV(y), y, 0.0035))), { kin: false }), M(DA, { roughness: 0.7, ...D }), 0.35);
-  { // viền cổ áo, vòng ra sau gáy
+  if (soMi) {
+    // cổ tàu đứng, hai mép xẻ, nẹp áo và khuy gỗ
+    const A1 = 0.56, nG = 24, G = Array.from({ length: nG + 1 }, (_, i) => A1 + ((2 * PI - 2 * A1) * i) / nG), mep = (a) => ss(A1 + 0.5, A1, min(a, 2 * PI - a)), vong = (rx, rz, y) => G.map((a) => [0.001 + cos(a) * rx, y - 0.012 * mep(a), sin(a) * rz]);
+    T(torsoPivot, luoi([G.map((a) => diem(a, 0.462, 0.0025)), vong(0.0525, 0.0575, 0.478), vong(0.049, 0.052, 0.506), vong(0.046, 0.049, 0.507), vong(0.045, 0.048, 0.478)], { kin: false }), mat.ao, 0.45);
+    for (const s of [-1, 1]) { const q = [0.0005, 0.02, 0.045, 0.07, 0.094].map((d) => diem(s * (nuaV(Y_CO + d) + 0.03), Y_CO + d, 0.0045)); T(torsoPivot, dai3(q, (i) => dv([q[i][0], 0.02, q[i][2]]), 0.0055, 0.0025), mat.aoVien, 0.4); }
+    const nep = Array.from({ length: 9 }, (_, i) => diem(0, lerp(Y_CO + 0.004, -0.002, i / 8), 0.0025)); T(torsoPivot, dai3(nep, () => [1, 0, 0], 0.0125, 0.0025), mat.aoVien, 0.45);
+    for (const y of [0.345, 0.275, 0.205, 0.135, 0.065, 0.005]) cau(torsoPivot, 0.0062, go, diem(0, y, 0.0052), [0.5, 1, 1], 10).castShadow = false;
+  } else { // viền cổ áo, vòng ra sau gáy
     const nua = [0.0005, 0.004, 0.012, 0.024, 0.038, 0.052, 0.066, 0.077].map((d) => diem(nuaV(Y_CO + d), Y_CO + d, 0.0045)), sau = [1.2, 1.65, 2.2, 2.7, PI].map((a) => diem(a, 0.481, 0.0035)), g = [...nua, ...sau];
     const q = [...g.slice().reverse().map(([x, y, z]) => [x, y, -z]), ...g], n = 48, m = Array.from({ length: n + 1 }, (_, i) => muot(q, i / n));
     T(torsoPivot, dai3(m, (i) => dv([m[i][0], lerp(0.02, 0.045, ss(0.44, 0.475, m[i][1])), m[i][2]]), 0.0042, 0.003), mat.aoVien, 0.35);
   }
   { // dây chuyền mảnh, mặt tròn
-    const q = Array.from({ length: 21 }, (_, i) => { const k = (i / 20) * 2 - 1, y = 0.414 + 0.071 * abs(k) ** 1.8; return diem(k * 0.86, y, lerp(0.0062, 0.0045, abs(k))); });
+    const q = Array.from({ length: 21 }, (_, i) => { const k = (i / 20) * 2 - 1, y = soMi ? 0.418 + 0.06 * abs(k) ** 1.7 : 0.414 + 0.071 * abs(k) ** 1.8; return diem(k * (soMi ? nuaV(y) * 0.96 : 0.86), y, lerp(0.0062, 0.0045, abs(k))); });
     T(torsoPivot, dai3(q, (i) => dv([q[i][0], 0, q[i][2]]), 0.0013, 0.0013), mat.vang, 0.3);
-    cau(torsoPivot, 0.0055, mat.vang, diem(0, 0.4085, 0.0085), [0.5, 1, 1], 12);
+    cau(torsoPivot, 0.0055, mat.vang, diem(0, soMi ? 0.4125 : 0.4085, 0.0085), [0.5, 1, 1], 12);
   }
   /** Đặt vật lên mặt áo ở góc a, cao y; trục X quay ra ngoài. */
   const gan = (o, a, y, off) => { const p = diem(a, y, off), q = tru(diem(a + 0.08, y, off), diem(a - 0.08, y, off)), n = dv([q[2], 0, -q[0]]), z = dv(cheo(n, [0, 1, 0])); o.position.set(...p); o.quaternion.setFromRotationMatrix(new THREE.Matrix4().makeBasis(new THREE.Vector3(...n), new THREE.Vector3(0, 1, 0), new THREE.Vector3(...z))); };
   { // hoa sen trắng thêu nhỏ bên ngực trái
     const sen = nhom(torsoPivot);
     for (const [g, l] of [[-74, 0.014], [-38, 0.0175], [0, 0.02], [38, 0.0175], [74, 0.014]]) { const a = (g * PI) / 180, d = [0, cos(a), sin(a)], q = [0, 0.35, 0.7, 1].map((k) => cong([0.0005 - abs(g) * 0.00001, 0, 0], d, l * k)); T(sen, dai3(q, () => [1, 0, 0], (u) => 0.0043 * sin(PI * kep(u * 0.86 + 0.1)) + 0.0003, 0.0012), mat.theu, 0.4).castShadow = false; }
-    sen.scale.setScalar(1.5); gan(sen, -0.6, 0.285, 0.004);
+    sen.scale.setScalar(1.5); gan(sen, soMi ? 0.6 : -0.6, 0.285, 0.004);
+  }
+  if (soMi) { // bảng tên gỗ bên ngực trái
+    const W = 512, H = 224, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const x = cv.getContext('2d');
+    x.fillStyle = '#c08a52'; x.fillRect(0, 0, W, H); x.strokeStyle = 'rgba(112,68,34,.35)'; x.lineWidth = 5;
+    for (let i = 0; i < 7; i++) { x.beginPath(); x.moveTo(0, 14 + i * 34); x.bezierCurveTo(W * 0.3, 2 + i * 36, W * 0.6, 34 + i * 32, W, 12 + i * 35); x.stroke(); }
+    x.strokeStyle = '#7d5230'; x.lineWidth = 12; x.strokeRect(6, 6, W - 12, H - 12);
+    x.fillStyle = '#fff8ea'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = "800 150px 'Be Vietnam Pro', sans-serif"; x.fillText('Linh', W / 2, H / 2 + 8);
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    const the = nhom(torsoPivot), w = 0.071, h = 0.031, hop = new THREE.Mesh(new THREE.BoxGeometry(0.006, h, w), go), chu = new THREE.Mesh(new THREE.PlaneGeometry(w, h), M(0xffffff, { map: t, roughness: 0.65 }));
+    hop.castShadow = true; chu.rotation.y = PI / 2; chu.position.x = 0.0032; the.add(hop, chu); gan(the, -0.62, 0.288, 0.0065);
+  }
+
+  // ==================== TẠP DỀ CHÀM ====================
+  const CHAM = '#2a3450', CHAM2 = '#3a4767';
+  /** Vẽ vải chàm có dải hoa văn thổ cẩm (hình thoi, răng cưa); dai: [mép dưới, mép trên] tính từ gấu, 0..1; so: số hình thoi. */
+  const veVai = (nen, dai, so, vien) => {
+    const N = 1024, cv = document.createElement('canvas'); cv.width = cv.height = N; const x = cv.getContext('2d');
+    x.fillStyle = nen; x.fillRect(0, 0, N, N);
+    const y1 = N * (1 - dai[0]), y0 = N * (1 - dai[1]), h = y1 - y0, w = N / so, DO = '#c43a40', VANG = '#ecba52', TRANG = '#fbf3e4';
+    x.fillStyle = DO; x.fillRect(0, y0, N, h);
+    x.fillStyle = VANG; x.fillRect(0, y0, N, h * 0.07); x.fillRect(0, y1 - h * 0.07, N, h * 0.07);
+    const thoi = (cx, cy, a, b, m) => { x.fillStyle = m; x.beginPath(); x.moveTo(cx - a, cy); x.lineTo(cx, cy - b); x.lineTo(cx + a, cy); x.lineTo(cx, cy + b); x.closePath(); x.fill(); };
+    for (let i = 0; i < so; i++) {
+      const cx = (i + 0.5) * w, cy = (y0 + y1) / 2;
+      thoi(cx, cy, w * 0.44, h * 0.34, TRANG); thoi(cx, cy, w * 0.29, h * 0.22, nen); thoi(cx, cy, w * 0.14, h * 0.11, VANG);
+      for (const [y, d] of [[y0 + h * 0.07, 1], [y1 - h * 0.07, -1]]) { x.fillStyle = nen; x.beginPath(); x.moveTo(cx + w * 0.22, y); x.lineTo(cx + w * 0.5, y + d * h * 0.2); x.lineTo(cx + w * 0.78, y); x.closePath(); x.fill(); if (!i) { x.beginPath(); x.moveTo(0, y); x.lineTo(0, y + d * h * 0.2); x.lineTo(w * 0.28, y); x.closePath(); x.fill(); } }
+    }
+    if (vien) { x.fillStyle = CHAM2; x.fillRect(0, 0, N * 0.028, N); x.fillRect(N * 0.972, 0, N * 0.028, N); }
+    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return M(0xffffff, { map: t, roughness: 0.92, ...D });
+  };
+  const Y_EO = tapDe ? 0.066 : 0, Y_GAU = tapDe ? -0.262 : -0.136, GOC_TD = tapDe ? 1.12 : 1.45, NU = 25, NV = tapDe ? 15 : 9;
+  const TD = !tapDe ? THAN.map(([y, cx, rx, rz]) => [y, cx, rx + 0.0012, rz + 0.0012]) : [[Y_GAU, 0, 0.137, 0.17], [-0.135, 0, 0.133, 0.171], [-0.08, 0, 0.127, 0.164], [-0.03, 0, 0.116, 0.148], [0.02, 0, 0.105, 0.132], [0.075, 0.001, 0.099, 0.1225]];
+  /** Lưới nu × nv điểm phẳng, có toạ độ vải, chờ xếp hình mỗi khung. */
+  const vai = (nu, nv, m) => {
+    const Lg = luoi(Array.from({ length: nv }, () => Array.from({ length: nu }, () => [0, 0, 0])), { kin: false }), UV = new Float32Array(nu * nv * 2);
+    for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) { UV[(i * nu + j) * 2] = j / (nu - 1); UV[(i * nu + j) * 2 + 1] = 1 - i / (nv - 1); }
+    const me = T0(than, Lg, m, 0.35, UV); me.frustumCulled = false;
+    return (fn) => { for (let i = 0; i < nv; i++) for (let j = 0; j < nu; j++) Lg.V.set(fn(j / (nu - 1), i / (nv - 1)), (i * nu + j) * 3); me.geometry.userData.lam(); };
+  };
+  const xepTD = vai(NU, NV, tapDe ? veVai(CHAM, [0.045, 0.265], 9, true) : mat.ao), xepTui = tapDe ? vai(9, 7, veVai(CHAM2, [0.7, 0.98], 5, false)) : null, xepNep = soMi && !tapDe ? vai(3, 9, mat.aoVien) : null;
+  if (tapDe) { // dây buộc quanh eo, nơ sau lưng
+    const q = Array.from({ length: 41 }, (_, i) => diem(-PI + (i / 40) * 2 * PI, Y_EO + 0.004, 0.007)), dayTD = M(CHAM2, D), xs = diem(PI, Y_EO, 0.014)[0];
+    T(torsoPivot, dai3(q, (i) => dv([q[i][0], 0, q[i][2]]), 0.0135, 0.0045), dayTD, 0.45);
+    for (const s of [-1, 1]) {
+      T(torsoPivot, dai3([[0, 0, 0.004], [-0.011, 0.012, 0.024], [-0.014, 0.015, 0.046], [-0.007, 0.007, 0.062]].map(([x, y, z]) => [xs + x, Y_EO + 0.004 + y, s * z]), () => [-1, 0, 0], (u) => 0.0055 + 0.0135 * sin(PI * kep(u * 0.8 + 0.08)), 0.007), dayTD, 0.6);
+      T(torsoPivot, dai3([[0, 0, 0.003], [-0.012, -0.034, 0.014], [-0.021, -0.075, 0.021], [-0.026, -0.118, 0.031]].map(([x, y, z]) => [xs + x, Y_EO + y - (s > 0 ? 0 : 0.012 * -y * 8), s * z]), () => [-1, 0, 0], (u) => lerp(0.007, 0.0115, u), 0.003), dayTD, 0.6);
+    }
+    cau(torsoPivot, 0.0125, dayTD, [xs - 0.006, Y_EO + 0.004, 0], [0.75, 1, 0.9], 8);
+  }
+  const R_DUI = [[-0.2, 0.05, 0.047], [-0.07, 0.071, 0.06], [0.12, 0.0855, 0.0735], [0.36, 0.0775, 0.071], [0.64, 0.066, 0.0625], [1, 0.0555, 0.0535], [2, 0.057, 0.0545]], luoiTD = Array.from({ length: NV }, () => []);
+  /** Vải rủ từ eo, tựa lên mặt trước hai đùi; chan: [hông, gối, cổ chân] mỗi bên. */
+  function ruTapDe(chan) {
+    const goc = (a, y) => { const [, cx, rx, rz] = tra(TD, y); return [cx + mu(cos(a), P_AO) * rx, y, mu(sin(a), P_AO) * rz]; };
+    for (let i = 0; i < NV; i++) {
+      const v = i / (NV - 1), y = lerp(Y_EO, Y_GAU, v), yb = max(y, -0.05);
+      for (let j = 0; j < NU; j++) {
+        const a = lerp(-GOC_TD, GOC_TD, j / (NU - 1)), g = goc(a, y), p = v3([g[0], yb, g[2]]).applyMatrix4(MT).toArray(); p[1] += y - yb;
+        if (tapDe) p[0] += 0.0035 * sin(j * 1.05) * ss(0.35, 1, v);
+        for (const [A, E, C] of chan) {
+          const tren = p[1] > E[1], P = tren ? A : E, Q = tren ? E : C, s = (P[1] - p[1]) / max(0.05, P[1] - Q[1]), [, rx, rz] = tra(R_DUI, s + (tren ? 0 : 1));
+          const d = (p[2] - lerp(P[2], Q[2], s)) / (rz * 1.3), nghieng = max(0.45, abs(dv(tru(Q, P))[1]));
+          if (abs(d) < 1) p[0] = max(p[0], lerp(P[0], Q[0], s) + (rx * Math.sqrt(1 - d * d)) / nghieng + 0.012 * (1 - d * d) + 0.002);
+        }
+        if (i && tapDe) p[0] = max(p[0], luoiTD[i - 1][j][0] - 0.004); // vải buông thẳng, không hút vào chân
+        luoiTD[i][j] = p;
+      }
+      for (let l = 0; l < 2 && v > 0.3 && tapDe; l++) { const x = luoiTD[i].map((p) => p[0]); for (let j = 1; j < NU - 1; j++) luoiTD[i][j][0] = max(x[j], (x[j - 1] + x[j + 1]) / 2); }
+    }
+    const lay = (u, v) => { const x = u * (NU - 1), y = v * (NV - 1), j = min(NU - 2, Math.floor(x)), i = min(NV - 2, Math.floor(y)), a = x - j, b = y - i, G = luoiTD; return [0, 1, 2].map((k) => lerp(lerp(G[i][j][k], G[i][j + 1][k], a), lerp(G[i + 1][j][k], G[i + 1][j + 1][k], a), b)); };
+    xepTD((u, v) => lay(u, v));
+    xepNep?.((u, v) => { const p = lay(0.5 + (u - 0.5) * 0.085, v); return [p[0] + 0.003, p[1], p[2]]; });
+    xepTui?.((u, v) => { const p = lay(lerp(0.31, 0.69, u), lerp(0.24, 0.6, v) - (v === 1 && (u === 0 || u === 1) ? 0.02 : 0)), mep = (u === 0 || u === 1 || v === 1); return [p[0] + (mep ? 0.0015 : 0.0075), p[1], p[2]]; });
   }
 
   // ==================== TAY, CHÂN ====================
@@ -199,14 +322,25 @@ export function taoChiLinh(THREE) {
   }
   const chi = (s) => ({
     tay: taoOng(THREE, than, mat.da, [[0.35, 0.033], [0.5, 0.0325], [0.8, 0.0318], [1, 0.0312], [1.14, 0.032], [1.36, 0.0298], [1.66, 0.0245, 0.0258], [1.88, 0.0192, 0.0222], [2.0, 0.0172, 0.0205]], { n: 10, k: 0.35 }),
-    ao: taoOng(THREE, than, mat.ao, [[-0.2, 0.014], [-0.15, 0.033], [-0.06, 0.047], [0.06, 0.056], [0.26, 0.0605], [0.46, 0.061], [0.62, 0.055]], { n: 10, k: 0.62, cuoi: false }),
-    gau: taoOng(THREE, than, mat.aoVien, [[0.585, 0.048], [0.59, 0.0545], [0.665, 0.0535], [0.67, 0.051], [0.665, 0.03]], { n: 10, k: 0.6, dau: false }),
-    quan: taoOng(THREE, than, mat.quan, [[-0.225, 0.028, 0.028], [-0.17, 0.046, 0.042], [-0.07, 0.071, 0.06], [0.12, 0.0855, 0.0735], [0.36, 0.0775, 0.071], [0.64, 0.066, 0.0625], [0.86, 0.0575, 0.0555], [1, 0.0555, 0.0535], [1.14, 0.0555, 0.053], [1.4, 0.0575, 0.054], [1.66, 0.057, 0.0545], [1.76, 0.057, 0.0545]], { n: 12, k: 0.55, cuoi: false }),
+    ao: taoOng(THREE, than, mat.ao, [[-0.2, 0.014], [-0.15, 0.033], [-0.06, 0.047], ...(soMi ? [[0.08, 0.054], [0.32, 0.0545], [0.6, 0.053], [0.84, 0.052]] : [[0.06, 0.056], [0.26, 0.0605], [0.46, 0.061], [0.62, 0.055]])], { n: 10, k: 0.62, cuoi: false }),
+    gau: taoOng(THREE, than, mat.aoVien, soMi ? [[0.79, 0.047], [0.795, 0.0555], [0.935, 0.0565], [0.94, 0.053], [0.935, 0.03]] : [[0.585, 0.048], [0.59, 0.0545], [0.665, 0.0535], [0.67, 0.051], [0.665, 0.03]], { n: 10, k: 0.6, dau: false }),
+    quan: taoOng(THREE, than, mat.quan, [[-0.225, 0.028, 0.028], [-0.17, 0.046, 0.042], [-0.07, 0.071, 0.06], [0.12, 0.0855, 0.0735], ...(soMi ? [[0.36, 0.081, 0.073], [0.64, 0.0745, 0.0695], [0.86, 0.07, 0.0665], [1, 0.0685, 0.0655], [1.14, 0.0685, 0.0655], [1.4, 0.0705, 0.067], [1.66, 0.0725, 0.0685], [1.85, 0.074, 0.0695], [1.856, 0.069, 0.065], [1.82, 0.03]] : [[0.36, 0.0775, 0.071], [0.64, 0.066, 0.0625], [0.86, 0.0575, 0.0555], [1, 0.0555, 0.0535], [1.14, 0.0555, 0.053], [1.4, 0.0575, 0.054], [1.66, 0.057, 0.0545], [1.76, 0.057, 0.0545]])], { n: 12, k: 0.55, cuoi: false }),
     lai: taoOng(THREE, than, mat.gau, [[1.69, 0.0555, 0.053], [1.695, 0.061, 0.0585], [1.79, 0.062, 0.0595], [1.795, 0.058, 0.0555], [1.78, 0.03]], { n: 12, k: 0.55, dau: false }),
     coChan: taoOng(THREE, than, mat.da, [[1.7, 0.032], [1.85, 0.0285], [2.02, 0.03]], { n: 10, k: 0.35 }),
     ban: dungBanTay(s), giay: dungGiay(s),
   });
   const L = { left: chi(-1), right: chi(1) };
+  if (soMi) L.left.lai.visible = L.right.lai.visible = false;
+  // chìa khoá phòng: vòng, chìa đồng, thẻ gỗ khắc hoa sen; luôn treo thẳng xuống
+  const chia = nhom(than); chia.scale.setScalar(1.6);
+  {
+    const vongN = (r, d, m, p, cha = chia) => { const o = new THREE.Mesh(new THREE.TorusGeometry(r, d, 7, 20), m); o.rotation.y = PI / 2; o.position.set(...p); o.castShadow = true; cha.add(o); return o; }, hop = (cha, p, s, m) => { const o = new THREE.Mesh(new THREE.BoxGeometry(...s), m); o.position.set(...p); o.castShadow = o.receiveShadow = true; cha.add(o); };
+    vongN(0.0125, 0.0014, mat.vang, [0, -0.011, 0]);
+    const the = nhom(chia, [0.002, -0.022, 0.003]), ck = nhom(chia, [-0.003, -0.022, -0.004]); the.rotation.x = -0.2; ck.rotation.x = 0.36;
+    T(the, khoiNgang([[-0.0032, 0, 0.034, 0.0165], [0.0032, 0, 0.034, 0.0165]], 0.55, 16, 0.5), go, 0.7).rotation.z = PI / 2; the.children[0].position.set(0, -0.031, 0);
+    for (const [g, l] of [[-70, 0.0085], [-36, 0.011], [0, 0.0125], [36, 0.011], [70, 0.0085]]) { const a = (g * PI) / 180, q = [0, 0.35, 0.7, 1].map((k) => [0.0036, -0.039 + cos(a) * l * k, sin(a) * l * k]); T(the, dai3(q, () => [1, 0, 0], (u) => 0.0029 * sin(PI * kep(u * 0.86 + 0.1)) + 0.0002, 0.0008), mat.theu, 0.4).castShadow = false; }
+    vongN(0.0088, 0.0026, mat.vang, [0, -0.009, 0], ck); hop(ck, [0, -0.036, 0], [0.0042, 0.038, 0.0046], mat.vang); hop(ck, [0, -0.045, 0.0055], [0.0034, 0.0045, 0.009], mat.vang); hop(ck, [0, -0.0525, 0.0045], [0.0034, 0.0045, 0.0068], mat.vang);
+  }
   const vongTay = taoOng(THREE, than, mat.vang, [[1.875, 0.0205, 0.0235], [1.878, 0.0222, 0.0252], [1.895, 0.0222, 0.0252], [1.898, 0.0205, 0.0235]], { n: 12, k: 0.3 });
   const phone = nhom(than);
   T(phone, khoiNgang([[-0.0048, 0, 0.079, 0.0385], [0.0048, 0, 0.079, 0.0385]], 0.32, 16, 0.5), mat.dtMay, 0.7);
@@ -229,19 +363,21 @@ export function taoChiLinh(THREE) {
   /** Dáng tự do, cùng tham số chính với Nam; ban: {left|right: tên kiểu tay hoặc {F, P, kieu, neo}}; phone: 'tai' = áp máy vào tai phải. */
   function dang({
     t = 0, expression = 'mim', headYaw = 0, headPitch = 0, headRoll = 0, nod = 0, eyeLookY = 0, eyeLookZ = 0, pelvis = [0, 0.892, 0], pelvisLean = 0, pelvisYaw = 0, lean = 0, twist = 0, roll = 0,
-    hands = {}, elbows = {}, feet = {}, knees = {}, phone: dt = null, gioiHan = 9, ban = {},
+    hands = {}, elbows = {}, feet = {}, knees = {}, phone: dt = null, gioiHan = 9, ban = {}, khoa = null,
   } = {}) {
     const dat = (o, f) => ({ left: o.left ?? f(-1), right: o.right ?? f(1) }), kh = (y) => kep(y, -gioiHan, gioiHan);
     hands = dat(hands, (s) => [0.03 + pelvis[0], pelvis[1] - 0.12, s * 0.205]); elbows = dat(elbows, (s) => [-0.9, -0.2, s * 0.3]); knees = dat(knees, (s) => [0.95, 0.12, s * 0.12]); feet = dat(feet, (s) => [s > 0 ? 0.02 : -0.015, 0, s * 0.082, 0, 0.14]);
-    api.spec = { t, expression, headYaw, headPitch, headRoll, nod, eyeLookY, eyeLookZ, pelvis, pelvisLean, pelvisYaw, lean, twist, roll, hands, elbows, feet, knees, phone: dt, gioiHan, ban };
+    api.spec = { t, expression, headYaw, headPitch, headRoll, nod, eyeLookY, eyeLookZ, pelvis, pelvisLean, pelvisYaw, lean, twist, roll, hands, elbows, feet, knees, phone: dt, gioiHan, ban, khoa }; chia.visible = Boolean(khoa);
     pelvisGroup.position.set(...pelvis); pelvisGroup.rotation.set(0, pelvisYaw, pelvisLean); torsoPivot.rotation.set(roll, twist, lean);
     headPivot.rotation.set(headRoll, headYaw, headPitch - (nod ? abs(sin(t * 6.5)) * 0.18 * nod : 0)); phone.visible = Boolean(dt);
     pelvisGroup.updateMatrix(); torsoPivot.updateMatrix(); headPivot.updateMatrix(); MT.multiplyMatrices(pelvisGroup.matrix, torsoPivot.matrix); MD.multiplyMatrices(MT, headPivot.matrix);
     const trongNguc = (p) => v3(p).applyMatrix4(MT).toArray(), huongNguc = (d) => v3(d).transformDirection(MT).toArray(), trongDau = (p) => v3(p).applyMatrix4(MD).toArray(), huongDau = (d) => v3(d).transformDirection(MD).toArray();
+    const chan = [];
     for (const side of ['left', 'right']) {
       const s = side === 'left' ? -1 : 1, l = L[side], q = feet[side], [fy, fa] = banChan((d) => kh(ground(q[0] + d, q[2])), 0.06, 0.15), an = [q[0], 0.084 + q[1] + fy, q[2]];
       const A = v3([HONG[0], HONG[1], s * HONG[2]]).applyMatrix4(pelvisGroup.matrix), E = khop2(THREE, A, v3(an), DUI, CANG, v3(knees[side]).normalize()).toArray(), a0 = A.toArray(), tr = dv(tru(an, a0));
       for (const o of ['quan', 'lai', 'coChan']) l[o].userData.dat(a0, E, an, dv(cong(tru(E, a0), tr, -cham(tru(E, a0), tr))));
+      chan.push([a0, E, an]);
       l.giay.position.set(...an); l.giay.rotation.set(0, -s * (q[4] ?? 0.1), (q[3] ?? 0) + fa * max(0, 1 - q[1] * 12));
       // tay
       const vao = huongNguc([0, 0, -s]), k = ban[side], H = hands[side];
@@ -259,7 +395,9 @@ export function taoChiLinh(THREE) {
       for (const o of ['tay', 'ao', 'gau']) l[o].userData.dat(a, e, b, u2);
       if (s < 0) vongTay.userData.dat(a, e, b, u2);
       l.ban.g.position.copy(W); quay(l.ban.g.quaternion, F, td.P); l.ban.dat(td.kieu);
+      if (khoa === side) { l.ban.g.updateMatrix(); chia.position.set(0.081, -0.056, -0.012 * s).applyMatrix4(l.ban.g.matrix); chia.rotation.x = 0.1 * sin(t * 2.6); }
     }
+    ruTapDe(chan);
     datMat({ t, expression, eyeLookY, eyeLookZ });
   }
   const dy = (x, z) => ground(x, z), nhip = (t) => sin(t * 1.9) * 0.0035; // nhịp thở
@@ -275,6 +413,8 @@ export function taoChiLinh(THREE) {
     dung(o = {}) { const lo = min(0, dy(0.02, 0.082), dy(-0.015, -0.082)); dang({ pelvis: [0, 0.892 + lo + nhip(o.t ?? 0), 0], ...o }); },
     /** Đứng đón khách: hai tay đan nhẹ trước bụng. */
     don(o = {}) { api.dung({ hands: { left: [0.178, 0.985, -0.012], right: [0.158, 0.962, 0.02] }, elbows: { left: [-0.55, -0.45, -0.72], right: [-0.55, -0.45, 0.72] }, ban: { left: { F: [0.18, -0.42, 0.88], P: [-1, -0.1, 0] }, right: { F: [0.18, -0.42, -0.88], P: [-1, -0.1, 0] } }, ...o }); },
+    /** Đưa chìa khoá phòng cho khách. */
+    traoKhoa(o = {}) { api.dung({ khoa: 'right', expression: 'cuoi', headRoll: 0.04, hands: { right: [0.27, 1.19, 0.235], left: [0.17, 0.99, -0.02] }, elbows: { right: [-0.35, -0.85, 0.42], left: [-0.55, -0.45, -0.72] }, ban: { right: { F: [0.8, 0.22, -0.2], P: [0.1, -0.9, -0.42], kieu: 'kep' }, left: { F: [0.2, -0.3, 0.9], P: [-1, -0.1, 0] } }, ...o }); },
     /** Vẫy tay chào. */
     chao(o = {}) { const w = sin((o.t ?? 0) * 8) * 0.045; api.dung({ expression: 'cuoi', headRoll: 0.05, hands: { right: [0.17, 1.47, 0.335 + w] }, elbows: { right: [-0.2, -0.85, 0.55] }, ban: { right: 'xoe' }, ...o }); },
     /** Đưa tay mời vào. */
