@@ -1,0 +1,12 @@
+{
+  "name": "tap-7-lang-giay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "xem": "node scripts/xem-moc.mjs thu 6 330 0.5 4 10 24 32 57",
+    "tieng": "python scripts/tron-tieng.py",
+    "xuat": "node scripts/xuat.mjs"
+  },
+  "dependencies": { "puppeteer-core": "^26.3.0" }
+}

@@ -1,0 +1,5 @@
+/** Trang thử riêng đoạn đèo: khung(u) vẽ giây u của đoạn. */
+import { napPhong } from '/tap-3-mat-than/src/dong-ho.mjs'; await napPhong();
+const { r, W, H } = await import('./chung.mjs'), C = await import('./chu.mjs'), D = await import('./deo.mjs'); const cv = document.createElement('canvas'), x = cv.getContext('2d');
+window.khung = (u, w = W, h = H, chat = 0.93) => { if (r.domElement.width !== w) r.setSize(w, h, false); cv.width = w; cv.height = h; D.veDeo(u, w, h, 0); x.drawImage(r.domElement, 0, 0, w, h); x.save(); x.scale(w / W, h / H); if (u < D.CAT_DEO) C.nhanNho(x, 'Đèo Mã Phục', { co: 54, y: 250, u }); C.watermark(x); x.restore(); return cv.toDataURL('image/jpeg', chat); };
+window.DAI = 4.8; window.thongTin = () => ({ tam: r.info.render.triangles, geo: r.info.memory.geometries, tex: r.info.memory.textures }); window.ready = true;

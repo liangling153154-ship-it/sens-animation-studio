@@ -10,6 +10,7 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `tap-3-mat-than/` | Tập "Đi núi Mắt Thần mà không về được?": nhân vật, cảnh, chữ, giọng đọc, lệnh xuất phim |
 | `tap-4-dap-nhim/` | Tập hạt dẻ "Đập nhím" (V7, 57,3 giây): vườn dẻ Trùng Khánh, ông bà, trâu, đoạn kết nhà Sen's |
 | `tap-6-phong-chill/` | Tập 6 (23,2 giây): anh Nam và trâu nằm lì trong phòng Sen's xem máy chiếu; mô hình phòng gỗ thông dùng lại được. Bản xem thử, chờ duyệt |
+| `tap-7-lang-giay/` | Tập 7 "Anh Nam nghỉ việc, lên đây làm gì?" (58,8 giây): Nam ra làng giấy Dìa Trên đập vỏ cây, seo giấy, khâu sổ cùng bà; bối cảnh lấy từ `canh-dia-tren/`. Đã duyệt |
 | `tap-8-phong-cam/` | Tập 8 (26,8 giây): anh Nam và bé nghé nằm phòng tường cam xem máy chiếu; mô hình phòng cam, bé nghé, bộ làm mượt nhân vật. Bản xem thử, chờ duyệt |
 | `canh-ngoc-con/` | Cảnh thung lũng Ngọc Côn theo bản đồ thật, đường leo đá vôi, mỏm ngắm bình minh; kèm clip thử 10 giây Nam leo núi |
 | `canh-deo-ma-phuc/` | Cảnh chân đèo Mã Phục, đường giữa ruộng dong riềng. Cảnh Ngọc Côn dùng phần nắng và bóng ở đây |
@@ -75,6 +76,17 @@ npm run xuat -- 15 1
 Cần Python và `numpy` như tập Mắc Kham. Phim nháp ra ở `ban-nhap/phim-15fps.mp4`; số thứ hai là số Chrome chạy cùng lúc, máy yếu để 1. Xem nhanh vài khung: `node scripts/xem-moc.mjs thu 3 400 0.9 5.3 12.7`. Hình trên màn chiếu đã dựng sẵn trong `phim-chieu/`.
 
 Dùng lại cho tập mới: phòng cam `tap-8-phong-cam/src/phong.mjs`, bé nghé `src/nghe.mjs`, bộ làm mượt `src/muot.mjs` (gọi `lamMuot(THREE, nam.group)` sau khi nhân vật vào dáng, không phải sửa tệp nhân vật); phòng gỗ thông `tap-6-phong-chill/src/phong.mjs`.
+
+## Dựng tập làng giấy (tập 7)
+
+```powershell
+cd tap-7-lang-giay
+npm install
+npm run tieng
+npm run xuat -- 15 1
+```
+
+Cần Python và `numpy` như tập Mắc Kham. Phim nháp ra ở `ban-nhap/phim-15fps.mp4`; bản đăng là `npm run xuat -- 30 1`. Xem nhanh vài khung: `node scripts/xem-moc.mjs thu 6 330 0.5 4 10 24 32 57`. Lời và mốc giây ở `src/loi.mjs`, đoạn mở và đoạn kết trước nhà Sen's ở `src/sen.mjs`, đoạn qua đèo ở `src/deo.mjs`, các cảnh trong làng ở `src/lang.mjs`, chữ ở `src/chu.mjs`, nhạc và tiếng động ở `scripts/tron-tieng.py`. Các đoạn nhạc nền trong `am-thanh/nhac-moi/` tự soạn bằng `scripts/soan-nhac.py` và `scripts/soan-nhac-2.py`.
 
 ## Dựng cảnh Ngọc Côn
 

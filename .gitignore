@@ -8,6 +8,7 @@
 !/tap-3-mat-than/
 !/tap-4-dap-nhim/
 !/tap-6-phong-chill/
+!/tap-7-lang-giay/
 !/tap-8-phong-cam/
 !/canh-ngoc-con/
 !/canh-deo-ma-phuc/
@@ -65,6 +66,12 @@ __pycache__/
 /tap-6-phong-chill/giong/tho/
 /tap-8-phong-cam/ban-nhap/
 /tap-8-phong-cam/giong/tho/
+
+# Tập 7 làng giấy: khung nháp và bản cũ, phim đã xuất, bản thu giọng gốc chưa cắt
+/tap-7-lang-giay/ban-nhap/*
+!/tap-7-lang-giay/ban-nhap/.gitkeep
+/tap-7-lang-giay/ban-dang/
+/tap-7-lang-giay/giong/tho/
 
 # Cảnh Ngọc Côn, đèo Mã Phục: khung nháp, bản cũ, ảnh của người khác chỉ để nhìn
 /canh-ngoc-con/ban-nhap/*
