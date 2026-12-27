@@ -15,6 +15,7 @@ Kho này chỉ có mã nguồn, mô hình 3D và âm thanh cần để dựng ph
 | `canh-ban-gioc/` | Thác Bản Giốc và sông Quây Sơn: bãi sỏi, bè, cột mốc 836 (2), bậc đá lên tầng 2 ngay sau cột mốc, hồ nhỏ, chỗ ngắm tầng 2; kèm clip thử 15 giây |
 | `canh-dia-tren/` | Làng giấy bản Dìa Trên: cổng làng, ruộng lúa, ngõ chuối, xưởng giấy (băm vỏ cây, máng giấy, giàn ép, tường phơi); kèm clip thử 8 giây |
 | `canh-ba-quang/` | Đồi cỏ Ba Quáng hai mùa cỏ: lối mòn, dãy lều, ngựa trắng, biển mây, nhà sàn mái đỏ có hiên, gác, sàn ngắm; kèm clip thử 8 giây |
+| `canh-nguom-bang/` | Hang Ngườm Bang có đường xuyên núi, thời nay và thời xưa, bản Bang; kèm phim "Bản khác" (nháp V10, 62,8 giây) |
 | `thu-vien-cao-bang/` | Thư viện cảnh Cao Bằng: mã dựng cảnh (`src/`) và 8 mô hình `.glb` |
 
 **Giữ nguyên tên và vị trí các thư mục này.** Mã nguồn gọi chéo nhau theo đúng các đường dẫn đó.
@@ -105,6 +106,16 @@ npm run xem
 ```
 
 Ảnh thử ra ở `ban-nhap/`, ảnh mẫu để so nằm ở `hinh-duyet/`. Các chỗ cho Nam diễn, cách gọi cảnh từ phim khác và cách làm clip thử ghi ở `kich-ban.md` của từng thư mục. Cảnh làng giấy đã duyệt, cảnh đồi cỏ đang chờ duyệt.
+
+## Dựng cảnh hang Ngườm Bang, phim "Bản khác"
+
+```powershell
+cd canh-nguom-bang
+npm ci
+npm run xem
+```
+
+Ảnh thử ra ở `ban-nhap/`. Cách dựng cả phim, bảng tệp cần sửa và những việc đang chờ ghi ở `canh-nguom-bang/kich-ban.md`. Cảnh đã duyệt, phim đang là bản nháp.
 
 ## Dựng tập Mắt Thần
 

@@ -1,0 +1,26 @@
+# Mountain Village Chase
+> This is a playful, bouncy, and cheeky slapstick comedy score blending traditional northern Vietnamese folk instruments with animated orchestral textures in G major pentatonic at 112 BPM, with no vocals. The track is led by a nimble Vietnamese bamboo flute (sao truc) and a percussive plucked long-neck gourd lute, accompanied by a bamboo xylophone (t'rung), pizzicato strings, a bouncy upright bass, crisp wood blocks, small frame drums, and hand claps. The composition features sharp comedic stops, pitch slides, and dynamic rhythmic interplay tailored for slapstick animation. The arrangement moves from a wondrous opening into an energetic slapstick theme, an accelerating galloping build, a stealthy pizzicato variation, and a punchy comedic button finish. The production is clean, crisp, and high-fidelity, featuring a focused, centered mix with dry, upfront percussion and controlled natural room ambiance.
+> is_full_song: false
+> is_instrumental: true
+> duration_secs: 68
+> bpm: 112
+
+## A [0:00]
+
+> A soft, shimmering plucked long-neck gourd lute accompanies an evocative solo bamboo flute (sao truc) playing a gentle pentatonic motif full of wonder.
+
+## B [0:10]
+
+> A punchy downbeat introduces the full comedic ensemble with a jaunty, singable bamboo flute theme answered by the gourd lute, bouncy upright bass, t'rung, and clapping frame drums.
+
+## C [0:29]
+
+> Wood blocks and frame drums launch into a galloping horse rhythm that accelerates in density alongside rising flute lines, climaxing in a sharp hit and one second of dead silence at [0:43].
+
+## D [0:44]
+
+> The texture drops to a sneaky, mischievous dynamic featuring only plucked gourd lute and crisp pizzicato strings tiptoeing through a curious variation of the melody.
+
+## B [0:56]
+
+> The full ensemble bursts back in with the bright main slapstick theme on bamboo flute, ending abruptly on an accented, clean final button chord at [1:08].

@@ -13,6 +13,7 @@
 !/canh-ban-gioc/
 !/canh-dia-tren/
 !/canh-ba-quang/
+!/canh-nguom-bang/
 !/thu-vien-cao-bang/
 
 # Khóa và thông tin riêng
@@ -96,6 +97,17 @@ __pycache__/
 /canh-ba-quang/ban-nhap/*
 !/canh-ba-quang/ban-nhap/.gitkeep
 /canh-ba-quang/tu-lieu.md
+
+# Hang Ngườm Bang và phim "Bản khác": khung nháp (giữ ảnh chụp chung vì phim cần), bản thu gốc, mẫu giọng, nhạc không dùng, ghi chú tư liệu, các bản kịch bản cũ, ảnh duyệt đã lỗi thời
+/canh-nguom-bang/ban-nhap/*
+!/canh-nguom-bang/ban-nhap/anh-nhom.jpg
+/canh-nguom-bang/giong/tho/
+/canh-nguom-bang/giong/chon/
+/canh-nguom-bang/nhac/lyria-a.*
+/canh-nguom-bang/tu-lieu.md
+/canh-nguom-bang/kich-ban-phim*.md
+/canh-nguom-bang/hinh-duyet/7-canh/
+/canh-nguom-bang/hinh-duyet/clip-v2/
 
 # Ảnh chụp thật dùng để so dáng cảnh
 /thu-vien-cao-bang/anh-so-sanh/
